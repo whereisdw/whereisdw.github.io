@@ -1,3 +1,7 @@
+User-agent: Yeti
+Disallow: /picknote/*/article/
+Allow: /
+
 User-agent: *
 Allow: /
 Sitemap: https://whereisdw.github.io/picknote/sitemap.xml
