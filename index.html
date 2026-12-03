@@ -35,9 +35,9 @@
     <div class="wrap">
       <div class="hero-top">
         <div>
-          <div class="eyebrow">공식 스토어 제공고시 · KC 인증 대조 · 13종 검증 완료</div>
+          <div class="eyebrow">공식 스토어 제공고시 · KC 인증 대조 · 17종 검증 완료</div>
           <h1>사기 전 10초,<br>우리 집 가로·깊이·높이부터 대조하세요</h1>
-          <p class="hero-sub">스펙표만 보면 다 비슷하지만 <strong>싱크대 높이 30mm·틈새 폭 23.2cm·직배수 타공·반품비 20만 원 고시</strong>에서 정답이 갈립니다.</p>
+          <p class="hero-sub">스펙표만 보면 다 비슷하지만 <strong>가열식 가습기 900W vs 462W·식세기 30mm·틈새 폭 23.2cm·반품비 20만 원 고시</strong>에서 정답이 갈립니다.</p>
         </div>
         <div class="hero-cta-box">
           <a class="btn btn-primary" href="https://cshop.naver.com/picknote_home" target="_blank" rel="noopener noreferrer">네이버 크리에이터 샵 바로가기</a>
@@ -56,12 +56,21 @@
   <main class="wrap no-print">
     <!-- Tab 1: 3D House-Fit Diagnostic -->
     <section id="tab-fit" class="panel active" aria-label="10초 3D 공간 진단">
+      <div class="hot-section">
+        <div class="hot-head">
+          <h2>12월 바로 사는 겨울·이사 검증 특가 <span class="hot-sub-pill">리뷰 1,076~4,488건 · 공식 스토어 직결</span></h2>
+          <a class="btn btn-secondary btn-sm" href="compare/heated-humidifier/">가열식 가습기 3종 비교표 보기 →</a>
+        </div>
+        <div id="winterHotStrip" class="hot-grid"></div>
+      </div>
+
       <div class="card" style="margin-bottom: 22px;">
         <div class="chips" id="catChips" role="group" aria-label="카테고리 필터">
-          <button class="chip active" type="button" data-cat="all">전체 보기 (13종)</button>
+          <button class="chip active" type="button" data-cat="all">전체 보기 (17종)</button>
+          <button class="chip" type="button" data-cat="humidifier">가열식 가습기 (3종)</button>
           <button class="chip" type="button" data-cat="dishwasher">식기세척기 (2종)</button>
           <button class="chip" type="button" data-cat="kimchi">김치냉장고 (2종)</button>
-          <button class="chip" type="button" data-cat="laundry">세탁·건조기 (4종)</button>
+          <button class="chip" type="button" data-cat="laundry">세탁·건조기 (5종)</button>
           <button class="chip" type="button" data-cat="robot">로봇청소기 (4종)</button>
           <button class="chip" type="button" data-cat="stick">무선청소기 (1종)</button>
         </div>
@@ -70,6 +79,7 @@
           <span class="preset-label">자주 묻는 설치 환경 빠른 선택:</span>
           <div class="chips preset-chips" id="presetChips" role="group" aria-label="집 구조 프리셋">
             <button class="chip chip-preset active" type="button" data-preset="free">자유 공간 (기본 105×95×205)</button>
+            <button class="chip chip-preset" type="button" data-preset="nursery-humidifier">아기방 협탁 가습기 (35×35×45)</button>
             <button class="chip chip-preset" type="button" data-preset="sink-dw">싱크대 하부장 식세기 (60×60×82)</button>
             <button class="chip chip-preset" type="button" data-preset="kimchi-slot">김치냉장고 틈새장 (75×70×185)</button>
             <button class="chip chip-preset" type="button" data-preset="laundry-window">세탁실 창문 아래 (80×95×115)</button>
@@ -254,6 +264,11 @@
       <p id="footerDisclosure"></p>
     </div>
   </footer>
+
+  <div class="mobile-sticky-cta no-print" role="region" aria-label="모바일 빠른 구매 바로가기">
+    <a class="btn btn-primary" style="flex:1;" href="https://cshop.naver.com/picknote_home" target="_blank" rel="noopener noreferrer">크리에이터 샵 17종 특가 보기 ↗</a>
+    <button class="btn btn-secondary" type="button" data-jump="tab-scale">도면 비교</button>
+  </div>
 
   <div id="toast" class="toast no-print" role="status" aria-live="polite"></div>
   <script src="app.js"></script>
