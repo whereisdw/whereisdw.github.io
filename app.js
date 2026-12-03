@@ -159,7 +159,7 @@ function evaluateFit(p) {
   }
 
   if (p.doorOpenDepthMm && level !== 'bad') {
-    checks.push(`문 완전 개방 시 전방 약 ${(p.doorOpenDepthMm / 10).toFixed(0)}cm 통로 필요`);
+    checks.push(`문 완전 개방 시 뒷벽 기준 총 약 ${(p.doorOpenDepthMm / 10).toFixed(0)}cm 깊이 필요`);
   }
 
   if (reasons.length === 0) {
