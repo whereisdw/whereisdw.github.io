@@ -2,11 +2,47 @@
   "meta": {
     "brand": "Picknote Decision OS",
     "creatorShopUrl": "https://cshop.naver.com/picknote_home",
-    "updatedAt": "2026-12-03",
+    "updatedAt": "2026-12-04",
     "disclosure": "이 페이지는 네이버 쇼핑 커넥트 활동의 일환으로, 링크를 통한 판매 발생 시 수수료를 제공받습니다.",
     "honestyNote": "직접 사용해 본 후기가 아니며, 공식 브랜드 스토어 상품정보제공고시·KC 인증·제조사 및 다나와 규격 가이드를 교차 대조해 작성했습니다. 판매가와 할인율은 시점에 따라 변동될 수 있습니다."
   },
   "comparisons": [
+    {
+      "id": "w7-heated-humidifier",
+      "slug": "heated-humidifier",
+      "defaultView": "front",
+      "badge": "Whale SC 7호 · 겨울 필수 가열식 가습기",
+      "title": "끌리젠 올스텐 6L(KLZ-HH01) vs 에어메이드 2.0(AMH-4502)",
+      "subtitle": "할인가 차이는 딱 1,000원(29.8만 vs 29.9만)인데 수조 용량(6.0L vs 4.5L)과 정격 소비전력(900W vs 462W)이 정반대로 갈립니다",
+      "leftId": "clizen-6l",
+      "rightId": "airmade-amh4502",
+      "youtubeLong": "https://youtu.be/0rUC5Z0qvw4",
+      "youtubeShort": "https://youtube.com/shorts/pO6YOwWHFR4",
+      "verdict": "큰 물통 6L·내일도착·단순 900W 빠른 가열이면 끌리젠(29.8만 · 리뷰 3,071), 164~462W 소비전력 절약·분무구 자동 건조 60분·리뷰 4,467건이면 에어메이드 2.0(29.9만), 10만 원대 가성비 대안은 주코 포그니 4L(11.9만)",
+      "tcoNote": "구매가 차이는 1,000원(298,000원 vs 299,000원)입니다. 끌리젠 900W vs 에어메이드 1단 164W~TURBO 418W(공식 사양표 OCR) · 정격 최대 462W(유통 사양표) 기준 매일 8시간 최대 가열 30일 상한 참고치는 216.0kWh(46,440원) vs 100.32~110.88kWh(21,569~23,839원)(215원/kWh 주택용 2단계 추정 참고치·실제 사용 시 가열 후 보온/습도 유지 전환에 따라 달라짐)입니다.",
+      "faq": [
+        {
+          "q": "끌리젠 6L과 에어메이드 2.0은 가격이 비슷한데 가장 큰 차이는 무엇인가요?",
+          "a": "2026-12-04 공식 브랜드 스토어 기준 298,000원 vs 299,000원(1,000원 차)으로 거의 같지만, 고시·사양상 끌리젠 KLZ-HH01은 6.0L 대용량·소비전력 900W(2026.10 출시), 에어메이드 AMH-4502는 4.5L·462W·자동건조 60분 지원(2025.10 출시)이 다릅니다."
+        },
+        {
+          "q": "10만 원대 스텐 가열식 가습기 가성비 대안이 있나요?",
+          "a": "주코 포그니 4L(ZH-LG901G, 119,000원 · 40% 할인 · 리뷰 1,076건 ★4.79)이 500W · 303×255×293mm · KC HU072283-24017로 크리에이터 샵에 함께 등록돼 있습니다."
+        },
+        {
+          "q": "단순변심 반품 시 배송비 고시는 어떻게 되나요?",
+          "a": "무료배송 상품 기준 끌리젠은 편도 5,000원(왕복 10,000원), 에어메이드는 편도 6,000원(왕복 12,000원), 주코 포그니는 편도 3,000원(왕복 6,000원)입니다."
+        }
+      ],
+      "diffRows": [
+        ["판매가 (12-04 공식몰)", "298,000원 (정가 대비 25% 할인)", "299,000원 (정가 대비 30% 할인)", true],
+        ["수조 용량 · 소재", "6.0 L · 올스텐", "4.5 L (-1.5L) · SUS316L", true],
+        ["소비전력 (정격)", "900 W (고시 표기)", "462 W (약 절반 수준)", true],
+        ["외관 규격 (고시/제원)", "고시 285 × 308 × 264 mm", "287 × 237 × 354 mm (무게 ~2.8kg)", true],
+        ["출시 · 배송 · 반품 고시", "2026.10 · 내일도착 · 반품 왕복 10,000원", "2025.10 · 오늘도착 · 반품 왕복 12,000원", true],
+        ["스토어 리뷰 · 평점", "3,071건 (★4.75) · 무료배송", "4,467건 (★4.84) · 무료배송", true]
+      ]
+    },
     {
       "id": "w6-samsung-dishwasher",
       "slug": "samsung-dishwasher",
@@ -176,18 +212,18 @@
       "slug": "samsung-ai-combo",
       "defaultView": "side",
       "badge": "Whale SC 1호 · 월 검색 3,590+",
-      "title": "삼성 비스포크 AI콤보 WD80H25THS vs 2단 세트 WF80H2422ACHS",
+      "title": "삼성 비스포크 AI콤보 WD80H25BHY vs 2단 세트 WF80H2422ACHS",
       "subtitle": "같은 330만 원대인데 높이 1,110mm vs 1,968mm(직렬) · 건조 1,000W vs 2,300W 차이",
-      "leftId": "samsung-combo",
+      "leftId": "samsung-combo-bhy",
       "rightId": "samsung-2tier",
       "youtubeLong": "https://youtu.be/gru1h1VG-z8",
       "youtubeShort": "https://youtube.com/shorts/rg7fSv9CjDk",
-      "verdict": "창문/선반 높이 제한(111cm) · 옮기기 없는 원스톱 세탁건조는 AI콤보, 대용량 동시 세탁건조·리뷰 검증은 2단 세트",
-      "tcoNote": "가격은 3,319,000원 vs 3,309,000원(1만 원 차)으로 거의 같지만, 2단 세트는 직렬 높이 1,968mm(상단 키트 1,998mm)로 다용도실 창문·상부장 간섭 리스크를 먼저 점검해야 합니다.",
+      "verdict": "창문/선반 높이 제한(111cm)·리뷰 4,488건 검증 원스톱 세탁건조는 AI콤보 WD80H25BHY(329.9만), 대용량 22kg 건조·동시 세탁건조는 2단 세트(330.9만)",
+      "tcoNote": "가격은 3,299,000원 vs 3,309,000원(1만 원 차)으로 거의 같지만, 2단 세트는 직렬 높이 1,968mm(상단 키트 1,998mm)로 다용도실 창문·상부장 간섭 리스크를 먼저 점검해야 합니다.",
       "faq": [
         {
           "q": "AI콤보와 2단 세트 중 창문 아래 설치가 가능한 모델은 무엇인가요?",
-          "a": "AI콤보 WD80H25THS는 높이 1,110mm(111cm)로 창문·상부 선반 아래 설치에 유리하며, 2단 세트 WF80H2422ACHS 직렬 높이는 1,968mm(키트 포함 1,998mm)입니다."
+          "a": "AI콤보 WD80H25BHY는 높이 1,110mm(111cm)로 창문·상부 선반 아래 설치에 유리하며, 2단 세트 WF80H2422ACHS 직렬 높이는 1,968mm(키트 포함 1,998mm)입니다."
         },
         {
           "q": "건조 용량과 소비전력 차이는 어떻게 되나요?",
@@ -195,12 +231,12 @@
         }
       ],
       "diffRows": [
-        ["판매가 (12-01 기준)", "3,319,000원 (정가 3,399,000원)", "3,309,000원 (정가 4,198,000원 · 21%↓)", true],
+        ["판매가 (12-04 삼성하나로)", "3,299,000원 (정가 3,399,000원)", "3,309,000원 (정가 4,198,000원 · 21%↓)", true],
         ["전체 높이 (직렬)", "1,110 mm (111.0 cm)", "1,968 mm (키트 포함 1,998 mm)", true],
-        ["가로 × 깊이", "686 × 875 mm (144 kg)", "686 × 840 mm 수준 (병렬 1,392 mm)", true],
+        ["가로 × 깊이", "686 × 875 mm", "686 × 840 mm 수준 (병렬 1,392 mm)", true],
         ["세탁 / 건조 용량", "25 kg / 18 kg", "24 kg / 22 kg (건조 +4kg)", true],
         ["소비전력 (가열/건조)", "2,100W / 1,000W (1등급)", "2,100W / 2,300W (1등급)", true],
-        ["출시 · 리뷰 · KC", "2026.11 · 리뷰 0 · HE07020-24167", "2026.03 · 리뷰 561(4.84) · HU072172-25024", true]
+        ["출시 · 리뷰 · KC", "2026.03 · 리뷰 4,488(★4.87) · HE07020-24167", "2026.03 · 리뷰 561(4.84) · HU072172-25024", true]
       ]
     }
   ],
@@ -553,6 +589,114 @@
       "installNote": "프리스탠딩 598×600×845mm · 개방 총 깊이 ~1,150mm · 2,050W · 단순변심 왕복 반품비 20만 원(고시)",
       "bestFor": "싱크대 옆 독립 배치 · 추후 이사/재배치 유연성 · 14인용 1등급",
       "tradeoff": "빌트인 대비 높이 +30mm(845mm)·깊이 +28mm(600mm) 커서 815~820mm 싱크대 상판 아래 바로 진입 시 상판/높이 점검 필요"
+    },
+    {
+      "id": "clizen-6l",
+      "name": "끌리젠 가열식 가습기 올스텐 6L (KLZ-HH01)",
+      "brand": "끌리젠 공식 브랜드스토어",
+      "category": "humidifier",
+      "categoryLabel": "가열식 가습기",
+      "price": 298000,
+      "originalPrice": 400000,
+      "discountPct": 25,
+      "priceDate": "2026-12-04",
+      "reviews": 3071,
+      "rating": 4.75,
+      "kc": "klz-hh01 (상세참고)",
+      "url": "https://naver.me/551FK32u",
+      "widthMm": 285,
+      "depthMm": 264,
+      "heightMm": 308,
+      "returnFeeWon": 10000,
+      "robotHeightMm": null,
+      "suctionPa": null,
+      "requiresPlumbing": false,
+      "requiresDrilling": false,
+      "plumbingMaxM": null,
+      "installNote": "6L 대용량 · 소비전력 900W(고시) · 2026.10 출시 · 내일도착 · 단순반품 왕복 1만 원",
+      "bestFor": "물 채우는 횟수를 줄이는 6L 올스텐 대용량 · 리뷰 3,071건 검증",
+      "tradeoff": "정격 소비전력 900W로 에어메이드(462W)보다 출력이 높으며 상부 스팀 여유 공간 필수"
+    },
+    {
+      "id": "airmade-amh4502",
+      "name": "에어메이드 더 위대한 가습기 2.0 (AMH-4502)",
+      "brand": "에어메이드 공식 브랜드스토어",
+      "category": "humidifier",
+      "categoryLabel": "가열식 가습기",
+      "price": 299000,
+      "originalPrice": 429000,
+      "discountPct": 30,
+      "priceDate": "2026-12-04",
+      "reviews": 4467,
+      "rating": 4.84,
+      "kc": "SU072082-24004",
+      "url": "https://naver.me/FDcygivk",
+      "widthMm": 287,
+      "depthMm": 237,
+      "heightMm": 354,
+      "returnFeeWon": 12000,
+      "robotHeightMm": null,
+      "suctionPa": null,
+      "requiresPlumbing": false,
+      "requiresDrilling": false,
+      "plumbingMaxM": null,
+      "installNote": "4.5L SUS316L · 1단 164W~TURBO 418W(공식 사양표 OCR) · 정격 최대 462W(유통 사양표) · 287×237×354mm(~2.8kg) · 분무구 자동 건조 60분 · 오늘도착 · 왕복 1.2만 원",
+      "bestFor": "리뷰 4,467건(★4.84) · 164~462W 전력 효율 · 자동세척 및 분무구 자동 건조 60분 선호 가정",
+      "tradeoff": "수조 4.5L(끌리젠 대비 -1.5L) · 높이 35.4cm(손잡이 기준 상단 공간 더 필요)"
+    },
+    {
+      "id": "zuko-4l",
+      "name": "주코 포그니 가열식 가습기 스텐 4L (ZH-LG901G)",
+      "brand": "이스트코퍼레이션",
+      "category": "humidifier",
+      "categoryLabel": "가열식 가습기",
+      "price": 119000,
+      "originalPrice": 199000,
+      "discountPct": 40,
+      "priceDate": "2026-12-04",
+      "reviews": 1076,
+      "rating": 4.79,
+      "kc": "HU072283-24017",
+      "url": "https://naver.me/GB3C8NNV",
+      "widthMm": 303,
+      "depthMm": 255,
+      "heightMm": 293,
+      "returnFeeWon": 6000,
+      "robotHeightMm": null,
+      "suctionPa": null,
+      "requiresPlumbing": false,
+      "requiresDrilling": false,
+      "plumbingMaxM": null,
+      "installNote": "4.0L 스텐 · 소비전력 500W · 303×255×293mm · 2024.11 출시 · 단순반품 왕복 6,000원",
+      "bestFor": "11만 원대(40% 할인) 입문 가열식 · 리뷰 1,076건 · 부담 적은 500W 출력",
+      "tradeoff": "6L 대형 대비 수조 용량이 작고(4.0L), 가로 30.3cm로 협탁 폭 확인 필요"
+    },
+    {
+      "id": "samsung-combo-bhy",
+      "name": "삼성 비스포크 AI콤보 26년형 25/18kg (WD80H25BHY)",
+      "brand": "삼성공식파트너 삼성하나로",
+      "category": "laundry",
+      "categoryLabel": "세탁건조기",
+      "price": 3299000,
+      "originalPrice": 3399000,
+      "discountPct": 2,
+      "priceDate": "2026-12-04",
+      "reviews": 4488,
+      "rating": 4.87,
+      "kc": "HE07020-24167",
+      "url": "https://naver.me/xAf0vYmm",
+      "widthMm": 686,
+      "depthMm": 875,
+      "heightMm": 1110,
+      "returnFeeWon": 80000,
+      "robotHeightMm": null,
+      "suctionPa": null,
+      "requiresPlumbing": true,
+      "requiresDrilling": false,
+      "plumbingMaxM": null,
+      "installNote": "25/18kg 1등급 · 가열 2,100W/건조 1,000W · 686×1,110×875mm · 단순변심 왕복 8만 원",
+      "bestFor": "높이 111cm 창문/선반 가림 ZERO · 리뷰 4,488건(★4.87) 최다 검증 일체형",
+      "tradeoff": "건조 용량 18kg(2단 대비 -4kg), 동시 세탁·건조 불가"
     }
   ]
 }
