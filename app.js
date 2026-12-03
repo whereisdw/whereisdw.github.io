@@ -9,8 +9,8 @@ let state = {
   plumbing: 'none',
   maxHeightCm: 120,
   budgetWan: 350,
-  compareId: 'w4-lg-washtower',
-  bundleIds: new Set(['dreame-x60-ultra', 'lg-w20wd'])
+  compareId: 'w5-samsung-kimchi',
+  bundleIds: new Set(['dreame-x60-ultra', 'samsung-kimchi-lid'])
 };
 
 function applyUrlParams() {
@@ -24,7 +24,7 @@ function applyUrlParams() {
     if (!qs.get('tab')) state.tab = 'tab-scale';
   }
   const cat = qs.get('cat');
-  if (cat && ['all', 'robot', 'laundry', 'stick'].includes(cat)) state.cat = cat;
+  if (cat && ['all', 'robot', 'laundry', 'kimchi', 'stick'].includes(cat)) state.cat = cat;
   const h = qs.get('housing');
   if (h && ['renter', 'owner'].includes(h)) state.housing = h;
 }
@@ -204,7 +204,7 @@ function renderScaleComparator() {
     <rect x="${lX}" y="${floorY - lH}" width="${lW}" height="${lH}" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.5"/>
     <text x="${lX + lW / 2}" y="${floorY - lH - 12}" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">높이 ${left.heightMm}mm (${(left.heightMm / 10).toFixed(1)}cm)</text>
     <text x="${lX + lW / 2}" y="${floorY + 20}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d4ed8">깊이 ${left.depthMm}mm · 폭 ${left.widthMm}mm</text>
-    <text x="${lX + lW / 2}" y="${floorY - Math.min(lH / 2, 26)}" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">${esc(left.name.split('(')[0].trim())}</text>
+    <text x="${lX + lW / 2}" y="${floorY - Math.min(lH / 2, 26)}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">${esc(left.name.replace(/^삼성 비스포크 |^삼성 |^LG 트롬 /g, '').split('(')[0].trim())}</text>
 
     <!-- Dashed comparison height line -->
     <line x1="${lX + lW}" y1="${floorY - lH}" x2="${rX}" y2="${floorY - lH}" stroke="#94a3b8" stroke-dasharray="5,5" stroke-width="1.5"/>
@@ -213,7 +213,7 @@ function renderScaleComparator() {
     <rect x="${rX}" y="${floorY - rH}" width="${rW}" height="${rH}" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="2.5"/>
     <text x="${rX + rW / 2}" y="${floorY - rH - 12}" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">높이 ${right.heightMm}mm (${(right.heightMm / 10).toFixed(1)}cm)</text>
     <text x="${rX + rW / 2}" y="${floorY + 20}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#059669">깊이 ${right.depthMm}mm · 폭 ${right.widthMm}mm</text>
-    <text x="${rX + rW / 2}" y="${floorY - Math.min(rH / 2, 22)}" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">${esc(right.name.split('(')[0].trim())}</text>
+    <text x="${rX + rW / 2}" y="${floorY - Math.min(rH / 2, 22)}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065f46">${esc(right.name.replace(/^삼성 비스포크 |^삼성 |^LG 트롬 /g, '').split('(')[0].trim())}</text>
   `;
 }
 
