@@ -8,7 +8,45 @@
   },
   "comparisons": [
     {
+      "id": "w6-samsung-dishwasher",
+      "slug": "samsung-dishwasher",
+      "defaultView": "side",
+      "badge": "Whale SC 6호 · 14인용 식기세척기",
+      "title": "삼성 비스포크 AI 식기세척기 14인용 빌트인(DW80F73X1UEW) vs 프리스탠딩(DW80F73Y1FEW)",
+      "subtitle": "용량(14인용)·소비전력(2,050W)·1등급은 동일하고 높이 30mm(815 vs 845mm)·깊이 28mm 차이와 단순변심 왕복 반품비 20만 원 고시가 갈림 포인트입니다",
+      "leftId": "samsung-dw-builtin",
+      "rightId": "samsung-dw-free",
+      "youtubeLong": "https://youtu.be/gijoUZ7vPjg",
+      "youtubeShort": "https://youtube.com/shorts/sYBZzZIyt4U",
+      "verdict": "싱크대 하부장 표준 매립 높이(815~820mm)에는 빌트인 DW80F73X1UEW(119만·리뷰 1,534), 독립 배치·걸레받이 리폼 여건 확인 시 프리스탠딩 DW80F73Y1FEW(124만)",
+      "tcoNote": "구매가 차이는 50,000원(119만 vs 124만)으로 작지만, 싱크장 높이·걸레받이(권장 깊이 80mm+) 미확인 오주문 시 고시상 단순변심 왕복 반품비 200,000원(편도 10만·최초 무료배송 시)이 부과됩니다.",
+      "faq": [
+        {
+          "q": "DW80F73X1UEW(빌트인)와 DW80F73Y1FEW(프리스탠딩)의 크기 차이는 얼마인가요?",
+          "a": "공식 상품정보 제공고시 기준 빌트인 DW80F73X1UEW는 595×572×815mm(가로×깊이×높이), 프리스탠딩 DW80F73Y1FEW는 598×600×845mm입니다. 높이가 30mm, 깊이가 28mm 다릅니다."
+        },
+        {
+          "q": "구매 전 싱크대 하부장에서 꼭 재야 할 수치는 무엇인가요?",
+          "a": "매립 공간 최소 가로 600mm·높이 815~820mm·깊이 575mm 이상과 걸레받이 깊이 80mm 이상 여부, 도어 완전 개방 시 전방 여유 약 1,150~1,200mm를 확인해야 합니다."
+        },
+        {
+          "q": "사이즈가 안 맞아 반품할 때 비용이 발생하나요?",
+          "a": "삼성공식파트너 문성전자 상품정보 제공고시 기준 단순변심 반품 시 편도 100,000원(최초 무료배송인 경우 왕복 200,000원)이 부과됩니다."
+        }
+      ],
+      "diffRows": [
+        ["판매가 (12-03 문성전자)", "1,190,000원 (정가 대비 21% 할인)", "1,240,000원 (정가 대비 7% 할인)", true],
+        ["설치 형태 · 도어 개방", "빌트인 전용 · 전방 ~1,150mm", "프리스탠딩 · 전방 ~1,150mm", true],
+        ["가로 × 깊이 × 높이", "595 × 572 × 815 mm", "598 × 600 × 845 mm (높이 +30mm · 깊이 +28mm)", true],
+        ["용량 · 소비전력 · 등급", "14인용 · 2,050W · 1등급", "14인용 · 2,050W · 1등급 (동일)", false],
+        ["KC 인증 · 출시", "XU070169-24003 · 2025.02", "XU070169-24003 · 2025.02 (동일)", false],
+        ["스토어 리뷰 · 반품 고시", "1,534건 (★4.9) · 반품 편도 10만(왕복 20만)", "87건 (★4.95) · 반품 편도 10만(왕복 20만)", true]
+      ]
+    },
+    {
       "id": "w5-samsung-kimchi",
+      "slug": "samsung-kimchi",
+      "defaultView": "front",
       "badge": "Whale SC 5호 · 월 검색 148,100+",
       "title": "삼성 김치냉장고 뚜껑형 221L(RP22C3111Z3) vs 스탠드형 328L",
       "subtitle": "용량이 107L 더 큰 328L 스탠드형이 오히려 가로 폭은 23.2cm 더 좁고(693 vs 925mm), 뚜껑형은 41만 원 더 싸고 1등급(10.1kWh)입니다",
@@ -17,6 +55,17 @@
       "youtubeLong": "https://youtu.be/8Udcoh1sIvY",
       "youtubeShort": "https://youtube.com/shorts/janRIpMEv0I",
       "verdict": "가로 폭 92.5cm 확보 · 41만 원 절약 · 에너지 1등급이면 뚜껑형 RP22C3111Z3(88.9만), 주방 틈새 폭 69.3cm · 서랍 편리성이면 스탠드형 328L(129.9만)",
+      "tcoNote": "초기 구매가 차이 410,000원 + 월 소비전력 4.3kWh 차(10.1 vs 동급 3등급 14.4kWh 참고치) 기준 5년 전기요금 약 55,470원(215원/kWh 주택용 2단계 추정 참고치) 합산 시 약 465,470원 차이입니다.",
+      "faq": [
+        {
+          "q": "221L 뚜껑형과 328L 스탠드형 중 어느 쪽이 아파트 틈새장에 잘 들어가나요?",
+          "a": "용량이 107L 더 큰 스탠드 328L 모델(가로 693mm)이 뚜껑형 RP22C3111Z3(가로 925mm)보다 가로 폭이 23.2cm(232mm) 더 좁아 폭 70cm대 틈새장에 유리합니다."
+        },
+        {
+          "q": "뚜껑형 RP22C3111Z3의 가격과 에너지등급 장점은 무엇인가요?",
+          "a": "2026-12-03 삼성공식파트너 현성전자 기준 889,000원으로 스탠드형(1,299,000원)보다 41만 원 저렴하며 에너지 1등급(10.1 kWh/월)입니다."
+        }
+      ],
       "diffRows": [
         ["판매가 (12-03 현성전자)", "889,000원 (정가 대비 19% 할인)", "1,299,000원 (정가 대비 27% 할인)", true],
         ["용량 · 도어 타입", "221 L · 뚜껑형 2도어", "328 L (+107L) · 스탠드 3도어", true],
@@ -28,6 +77,8 @@
     },
     {
       "id": "w4-lg-washtower",
+      "slug": "lg-washtower",
+      "defaultView": "side",
       "badge": "Whale SC 4호 · 월 검색 30,260+",
       "title": "LG 트롬 오브제 워시타워 W20WD(20kg) vs W21WAM(21kg)",
       "subtitle": "크기(700×1,890×830mm)·소비전력(3,500W)·세탁(24kg)·트루스팀은 같고 건조 1kg 차이에 652,100원 갈림",
@@ -36,6 +87,17 @@
       "youtubeLong": "https://youtu.be/Xc-5xKTP3s8",
       "youtubeShort": "https://youtube.com/shorts/_9dpl-HWbQE",
       "verdict": "건조 1kg보다 65만 원대 가격 절약이 중요하면 W20WD(250.5만), 21kg 최대 건조 용량이 필수면 W21WAM(315.8만)",
+      "tcoNote": "두 모델의 외관 크기(700×830×1,890mm)·소비전력(3,500W)·트루스팀·KC 인증 기반은 동일하며 건조 1kg 차이에 구매가 652,100원 차이가 납니다. 문 열림 깊이 1,410mm와 220V 단독 접지 콘센트 미확인 시 고시상 반품비 5~10만 원이 발생합니다.",
+      "faq": [
+        {
+          "q": "워시타워 W20WD와 W21WAM은 크기나 전기요금 차이가 있나요?",
+          "a": "두 모델 모두 700×830×1,890mm, 정격 소비전력 3,500W(세탁 2,100W + 건조 1,400W), 세탁 24kg로 동일하며 건조 용량만 20kg vs 21kg(1kg 차이)입니다."
+        },
+        {
+          "q": "설치 전 가장 자주 놓치는 조건은 무엇인가요?",
+          "a": "본체 깊이 830mm와 별도로 도어 개방 시 깊이 1,410mm, 상부 권장 높이 200cm(2,000mm), 그리고 멀티탭이 아닌 220V 단독 접지 콘센트가 필요합니다."
+        }
+      ],
       "diffRows": [
         ["판매가 (12-03 야코 기준)", "2,505,900원 (정가 대비 25% 할인)", "3,158,000원 (정가 대비 11% 할인)", true],
         ["세탁 / 건조 용량", "세탁 24 kg / 건조 20 kg", "세탁 24 kg / 건조 21 kg (+1kg)", true],
@@ -47,6 +109,8 @@
     },
     {
       "id": "w3-dreame-x60",
+      "slug": "dreame-x60",
+      "defaultView": "side",
       "badge": "Whale SC 3호 · 월 검색 8,800+",
       "title": "드리미 X60 Ultra 일반형 vs X60 Master 직배수",
       "subtitle": "10만 원 차이에 도크 높이가 49.9cm → 24.9cm 절반, 대신 폭 +26mm·깊이 +19mm 증가",
@@ -55,6 +119,17 @@
       "youtubeLong": "https://youtu.be/VgJHKe5Nk-U",
       "youtubeShort": "https://youtube.com/shorts/F-RzJnKws3g",
       "verdict": "전월세·도크 이동이 필요하면 99만 원 X60 Ultra, 싱크대 수전 1.5m 이내·24.9cm 빌트인이면 109만 원 X60 Master",
+      "tcoNote": "본체 청소 스펙(79.5mm·35,000Pa)은 동일하며 제품 가격 차이는 100,000원입니다. 단 직배수 Master는 수전·배수 1.5m 이내(수압 0.14~0.8MPa)와 하부장 타공/가구 리폼 여부에 따라 별도 시공비가 발생할 수 있습니다.",
+      "faq": [
+        {
+          "q": "드리미 X60 Ultra와 Master는 로봇 본체 성능도 다른가요?",
+          "a": "로봇 본체 높이(79.5mm), 흡입력(35,000Pa), 문턱 등반 스펙은 동일하며 스테이션 크기(높이 499 vs 249mm, 폭 390 vs 416mm)와 직배수 여부만 다릅니다."
+        },
+        {
+          "q": "직배수 Master 설치 조건은 어떻게 되나요?",
+          "a": "도크 높이 24.9cm로 싱크대 하부장 빌트인에 적합하지만 수전·배수 거리 1.5m 이내와 수압 0.14~0.8 MPa 조건, 가구 리폼 필요 여부를 확인해야 합니다."
+        }
+      ],
       "diffRows": [
         ["판매가 (12-02 기준)", "990,000원 (정가 대비 37% 할인)", "1,090,000원 (정가 대비 35% 할인)", true],
         ["도크 높이", "499 mm (49.9 cm)", "249 mm (24.9 cm, 절반 수준)", true],
@@ -66,6 +141,8 @@
     },
     {
       "id": "w2-roborock-s10",
+      "slug": "roborock-s10",
+      "defaultView": "side",
       "badge": "Whale SC 2호 · 월 검색 3,550+",
       "title": "로보락 S10 MaxV Slim 일반 물통형 vs 직배수형",
       "subtitle": "본체 7.98cm·36,000Pa는 동일 — 도크 높이 18.8cm(48.8 vs 30.0cm)와 배수 제약으로 갈림",
@@ -74,6 +151,17 @@
       "youtubeLong": "https://youtu.be/JmwO2mYqJ1U",
       "youtubeShort": "https://youtube.com/shorts/a46_JBEG7_4",
       "verdict": "타공 불가·이동 설치·15만 원 절약은 일반 물통형, 배수 50cm 이하·6m 이내 직배수 환경이면 직배수형",
+      "tcoNote": "제품 가격 차이는 150,000원(149만 vs 164만)이며 직배수형은 공식 고시상 '설치 환경과 타공 진행에 따라 비용 추가'가 명시되어 있어 시공 견적을 함께 봐야 합니다.",
+      "faq": [
+        {
+          "q": "로보락 S10 MaxV Slim 직배수형은 수전이 멀어도 설치되나요?",
+          "a": "공식 고시상 급배수 6m 이내·배수관 높이 50cm 이하 조건을 지원하며, 빌트인 권장 높이는 30.5cm 이상입니다."
+        },
+        {
+          "q": "일반형과 직배수형 도크 크기 차이는 무엇인가요?",
+          "a": "가로(381mm)와 깊이(475mm)는 동일하고 높이만 일반형 488mm(48.8cm) vs 직배수형 300mm(30.0cm)로 18.8cm 차이가 납니다."
+        }
+      ],
       "diffRows": [
         ["판매가 (12-02 기준)", "1,490,000원 (정가 대비 11% 할인)", "1,640,000원 (정가 대비 10% 할인)", true],
         ["도크 높이", "488 mm (48.8 cm)", "300 mm (30.0 cm · 권장 30.5cm+)", true],
@@ -85,6 +173,8 @@
     },
     {
       "id": "w1-samsung-combo",
+      "slug": "samsung-ai-combo",
+      "defaultView": "side",
       "badge": "Whale SC 1호 · 월 검색 3,590+",
       "title": "삼성 비스포크 AI콤보 WD80H25THS vs 2단 세트 WF80H2422ACHS",
       "subtitle": "같은 330만 원대인데 높이 1,110mm vs 1,968mm(직렬) · 건조 1,000W vs 2,300W 차이",
@@ -93,6 +183,17 @@
       "youtubeLong": "https://youtu.be/gru1h1VG-z8",
       "youtubeShort": "https://youtube.com/shorts/rg7fSv9CjDk",
       "verdict": "창문/선반 높이 제한(111cm) · 옮기기 없는 원스톱 세탁건조는 AI콤보, 대용량 동시 세탁건조·리뷰 검증은 2단 세트",
+      "tcoNote": "가격은 3,319,000원 vs 3,309,000원(1만 원 차)으로 거의 같지만, 2단 세트는 직렬 높이 1,968mm(상단 키트 1,998mm)로 다용도실 창문·상부장 간섭 리스크를 먼저 점검해야 합니다.",
+      "faq": [
+        {
+          "q": "AI콤보와 2단 세트 중 창문 아래 설치가 가능한 모델은 무엇인가요?",
+          "a": "AI콤보 WD80H25THS는 높이 1,110mm(111cm)로 창문·상부 선반 아래 설치에 유리하며, 2단 세트 WF80H2422ACHS 직렬 높이는 1,968mm(키트 포함 1,998mm)입니다."
+        },
+        {
+          "q": "건조 용량과 소비전력 차이는 어떻게 되나요?",
+          "a": "세탁/건조 용량은 AI콤보 25/18kg(건조 1,000W), 2단 세트 24/22kg(건조 2,300W)로 2단 세트가 건조 용량 4kg 크고 동시 가동이 가능합니다."
+        }
+      ],
       "diffRows": [
         ["판매가 (12-01 기준)", "3,319,000원 (정가 3,399,000원)", "3,309,000원 (정가 4,198,000원 · 21%↓)", true],
         ["전체 높이 (직렬)", "1,110 mm (111.0 cm)", "1,968 mm (키트 포함 1,998 mm)", true],
@@ -257,8 +358,8 @@
       "requiresDrilling": false,
       "plumbingMaxM": null,
       "installNote": "24/22kg 직렬 1,968mm(상단 키트 1,998mm) · 병렬 폭 1,392mm · 설치비 무료",
-      "bestFor": "직렬 높이 약 2m(1,998mm)로 다용도실 천장·상부 선반·창문 개폐 간섭 사전 실측 필수",
-      "tradeoff": "건조 22kg 대용량, 리뷰 561건 검증 완료"
+      "bestFor": "건조 22kg 대용량 · 리뷰 561건 검증 완료 · 동시 세탁/건조",
+      "tradeoff": "직렬 높이 약 2m(1,998mm)로 다용도실 천장·상부 선반·창문 개폐 간섭 사전 실측 필수"
     },
     {
       "id": "lg-w20wd",
@@ -277,6 +378,7 @@
       "widthMm": 700,
       "depthMm": 830,
       "heightMm": 1890,
+      "doorOpenDepthMm": 1410,
       "robotHeightMm": null,
       "suctionPa": null,
       "requiresPlumbing": true,
@@ -303,6 +405,7 @@
       "widthMm": 700,
       "depthMm": 830,
       "heightMm": 1890,
+      "doorOpenDepthMm": 1410,
       "robotHeightMm": null,
       "suctionPa": null,
       "requiresPlumbing": true,
@@ -329,6 +432,8 @@
       "widthMm": 130,
       "depthMm": 300,
       "heightMm": 800,
+      "annualConsumableWon": 29900,
+      "consumableNote": "더스트백 6매(1년치) 별매",
       "robotHeightMm": null,
       "suctionPa": null,
       "requiresPlumbing": false,
@@ -355,6 +460,7 @@
       "widthMm": 925,
       "depthMm": 702,
       "heightMm": 973,
+      "monthlyKwh": 10.1,
       "robotHeightMm": null,
       "suctionPa": null,
       "requiresPlumbing": false,
@@ -381,6 +487,8 @@
       "widthMm": 693,
       "depthMm": 649,
       "heightMm": 1797,
+      "monthlyKwh": 14.4,
+      "kwhNote": "동급 3등급 참고치",
       "robotHeightMm": null,
       "suctionPa": null,
       "requiresPlumbing": false,
@@ -389,6 +497,62 @@
       "installNote": "가로 69.3cm × 높이 179.7cm · 빌트인/상부 장 간섭 확인 · 3등급 · 무료배송/반품 무료(고시)",
       "bestFor": "주방 틈새(폭 70cm+) 설치 · 허리 굽힘 적은 스탠드 서랍 · 328L(+107L) 대용량",
       "tradeoff": "뚜껑형 대비 41만 원 높음 · 에너지 3등급 및 높이 179.7cm로 창문/상부장 간섭 확인 필요"
+    },
+    {
+      "id": "samsung-dw-builtin",
+      "name": "삼성 비스포크 AI 식기세척기 14인용 빌트인 (DW80F73X1UEW)",
+      "brand": "삼성공식파트너 문성전자",
+      "category": "dishwasher",
+      "categoryLabel": "식기세척기",
+      "price": 1190000,
+      "originalPrice": 1510000,
+      "discountPct": 21,
+      "priceDate": "2026-12-03",
+      "reviews": 1534,
+      "rating": 4.9,
+      "kc": "XU070169-24003",
+      "url": "https://naver.me/FORcUlrm",
+      "widthMm": 595,
+      "depthMm": 572,
+      "heightMm": 815,
+      "doorOpenDepthMm": 1150,
+      "returnFeeWon": 200000,
+      "robotHeightMm": null,
+      "suctionPa": null,
+      "requiresPlumbing": true,
+      "requiresDrilling": false,
+      "plumbingMaxM": null,
+      "installNote": "싱크대 매립 최소 600×575×815mm · 걸레받이 깊이 80mm+ · 문 열림 ~1,150mm · 2,050W · 단순변심 왕복 반품비 20만 원(고시)",
+      "bestFor": "싱크대 하부장 815~820mm 일체감 매립 · 리뷰 1,534건(★4.9) · 5만 원 저렴",
+      "tradeoff": "싱크장 높이/깊이/걸레받이(깊이 80mm 미만 시 커팅 필요) 사전 실측 필수"
+    },
+    {
+      "id": "samsung-dw-free",
+      "name": "삼성 비스포크 AI 식기세척기 14인용 프리스탠딩 (DW80F73Y1FEW)",
+      "brand": "삼성공식파트너 문성전자",
+      "category": "dishwasher",
+      "categoryLabel": "식기세척기",
+      "price": 1240000,
+      "originalPrice": 1340000,
+      "discountPct": 7,
+      "priceDate": "2026-12-03",
+      "reviews": 87,
+      "rating": 4.95,
+      "kc": "XU070169-24003",
+      "url": "https://naver.me/G0pv53Ce",
+      "widthMm": 598,
+      "depthMm": 600,
+      "heightMm": 845,
+      "doorOpenDepthMm": 1150,
+      "returnFeeWon": 200000,
+      "robotHeightMm": null,
+      "suctionPa": null,
+      "requiresPlumbing": true,
+      "requiresDrilling": false,
+      "plumbingMaxM": null,
+      "installNote": "프리스탠딩 598×600×845mm · 문 열림 ~1,150mm · 2,050W · 단순변심 왕복 반품비 20만 원(고시)",
+      "bestFor": "싱크대 옆 독립 배치 · 추후 이사/재배치 유연성 · 14인용 1등급",
+      "tradeoff": "빌트인 대비 높이 +30mm(845mm)·깊이 +28mm(600mm) 커서 815~820mm 싱크대 상판 아래 바로 진입 시 상판/높이 점검 필요"
     }
   ]
 }
