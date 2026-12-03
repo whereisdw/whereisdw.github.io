@@ -3,14 +3,31 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':
 
 let APP_DATA = null;
 let state = {
+  tab: 'tab-fit',
   cat: 'all',
   housing: 'renter',
   plumbing: 'none',
   maxHeightCm: 120,
   budgetWan: 350,
-  compareId: 'w3-dreame-x60',
-  bundleIds: new Set(['dreame-x60-ultra', 'samsung-combo'])
+  compareId: 'w4-lg-washtower',
+  bundleIds: new Set(['dreame-x60-ultra', 'lg-w20wd'])
 };
+
+function applyUrlParams() {
+  const qs = new URLSearchParams(window.location.search);
+  const tabMap = { fit: 'tab-fit', scale: 'tab-scale', planner: 'tab-planner' };
+  const t = tabMap[qs.get('tab')] || (qs.get('tab') && qs.get('tab').startsWith('tab-') ? qs.get('tab') : null);
+  if (t && document.getElementById(t)) state.tab = t;
+  const cmp = qs.get('cmp');
+  if (cmp && APP_DATA.comparisons.some((c) => c.id === cmp)) {
+    state.compareId = cmp;
+    if (!qs.get('tab')) state.tab = 'tab-scale';
+  }
+  const cat = qs.get('cat');
+  if (cat && ['all', 'robot', 'laundry', 'stick'].includes(cat)) state.cat = cat;
+  const h = qs.get('housing');
+  if (h && ['renter', 'owner'].includes(h)) state.housing = h;
+}
 
 function showToast(msg) {
   const el = document.getElementById('toast');
@@ -305,11 +322,28 @@ function wireEvents() {
     try { await navigator.clipboard.writeText(tpl); showToast('Picknote Pro 신청 양식을 클립보드에 복사했습니다.'); }
     catch { showToast('클립보드 복사에 실패했습니다.'); }
   });
+  document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b.getAttribute('data-tab') === state.tab));
+  document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('active', p.id === state.tab));
+  document.querySelectorAll('#catChips .chip').forEach((x) => x.classList.toggle('active', x.getAttribute('data-cat') === state.cat));
+  document.getElementById('housingType').value = state.housing;
+
+  const mailtoEl = document.getElementById('mailtoProBtn');
+  if (mailtoEl) {
+    mailtoEl.addEventListener('click', () => {
+      const picked = APP_DATA.products.filter((p) => state.bundleIds.has(p.id)).map((p) => p.name).join(', ') || '미선택';
+      const subj = encodeURIComponent('[Picknote Pro] 1:1 가전 도면 설계 리포트 신청');
+      const body = encodeURIComponent(
+        `입주 형태(자가/전월세): ${state.housing === 'owner' ? '자가' : '전월세'}\n검토 모델: ${picked}\n설치 공간 실측(가로x깊이x높이 mm): \n수전·배수 거리: \n`
+      );
+      mailtoEl.href = `mailto:picknote.channel@gmail.com?subject=${subj}&body=${body}`;
+    });
+  }
 }
 
 async function init() {
   const res = await fetch('data.json');
   APP_DATA = await res.json();
+  applyUrlParams();
   document.getElementById('disclosureTop').textContent = APP_DATA.meta.disclosure;
   document.getElementById('footerBrand').textContent = APP_DATA.meta.brand;
   document.getElementById('footerDate').textContent = APP_DATA.meta.updatedAt;
