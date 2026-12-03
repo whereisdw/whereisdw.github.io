@@ -16,14 +16,14 @@
       "rightId": "lg-w21wam",
       "youtubeLong": "https://www.youtube.com/@%EC%82%B4%EB%A6%BC%ED%85%9C%EC%A0%95%EB%A6%AC%EB%85%B8%ED%8A%B8/videos",
       "youtubeShort": "https://www.youtube.com/@%EC%82%B4%EB%A6%BC%ED%85%9C%EC%A0%95%EB%A6%AC%EB%85%B8%ED%8A%B8/shorts",
-      "verdict": "건조 1kg보다 65만 원대 가격 절약이 중요하면 W20WD(250.5만), 21kg 최대 건조·신형 스펙이 필요하면 W21WAM(315.8만)",
+      "verdict": "건조 1kg보다 65만 원대 가격 절약이 중요하면 W20WD(250.5만), 21kg 최대 건조 용량이 필수면 W21WAM(315.8만)",
       "diffRows": [
         ["판매가 (12-03 야코 기준)", "2,505,900원 (정가 대비 25% 할인)", "3,158,000원 (정가 대비 11% 할인)", true],
         ["세탁 / 건조 용량", "세탁 24 kg / 건조 20 kg", "세탁 24 kg / 건조 21 kg (+1kg)", true],
         ["외관 규격 (가로×높이×깊이)", "700 × 1,890 × 830 mm (문열림 1,410mm)", "700 × 1,890 × 830 mm (동일)", false],
         ["소비전력 · 트루스팀", "총 3,500W(2,100+1,400W) · 트루스팀 O", "총 3,500W(2,100+1,400W) · 트루스팀 O", false],
         ["설치·반품 고시(야코)", "220V 단독 · 권장 높이 200cm · 반품 5~10만", "220V 단독 · 권장 높이 200cm · 반품 5~10만", false],
-        ["스토어 리뷰 · KC", "리뷰 5건(★5.0) · SM07003-21005", "리뷰 1건(★5.0) · FX24WJAD+RD21WJAD", true]
+        ["스토어 리뷰 · KC", "리뷰 5건(★5.0) · SM07003-21005", "리뷰 1건(★5.0) · SM07003-21005 (FX24WJAD+RD21WJAD)", true]
       ]
     },
     {
@@ -279,7 +279,7 @@
       "priceDate": "2026-12-03",
       "reviews": 1,
       "rating": 5.0,
-      "kc": "FX24WJAD+RD21WJAD",
+      "kc": "SM07003-21005 (FX24WJAD+RD21WJAD)",
       "url": "https://naver.me/x2YZGjkf",
       "widthMm": 700,
       "depthMm": 830,
