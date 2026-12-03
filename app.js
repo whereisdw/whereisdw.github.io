@@ -3,6 +3,7 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':
 
 const ROOM_PRESETS = {
   free: { cat: 'all', w: 105, d: 95, h: 205, housing: 'renter', plumbing: 'none', budget: 350 },
+  'nursery-humidifier': { cat: 'humidifier', w: 35, d: 35, h: 45, housing: 'renter', plumbing: 'none', budget: 50 },
   'sink-dw': { cat: 'dishwasher', w: 60, d: 60, h: 82, housing: 'owner', plumbing: '1.5', budget: 350 },
   'kimchi-slot': { cat: 'kimchi', w: 75, d: 70, h: 185, housing: 'renter', plumbing: 'none', budget: 350 },
   'laundry-window': { cat: 'laundry', w: 80, d: 95, h: 115, housing: 'renter', plumbing: '1.5', budget: 350 },
@@ -21,10 +22,10 @@ let state = {
   maxDepthCm: 95,
   maxHeightCm: 205,
   budgetWan: 350,
-  compareId: 'w6-samsung-dishwasher',
-  viewMode: 'side',
+  compareId: 'w7-heated-humidifier',
+  viewMode: 'front',
   overlayRoom: true,
-  bundleIds: new Set(['samsung-dw-builtin', 'samsung-kimchi-stand']),
+  bundleIds: new Set(['airmade-amh4502', 'samsung-dw-builtin']),
   proMode: 'b2c'
 };
 
@@ -55,7 +56,7 @@ function applyUrlParams() {
   }
 
   const cat = qs.get('cat');
-  if (cat && ['all', 'dishwasher', 'kimchi', 'laundry', 'robot', 'stick'].includes(cat)) state.cat = cat;
+  if (cat && ['all', 'humidifier', 'dishwasher', 'kimchi', 'laundry', 'robot', 'stick'].includes(cat)) state.cat = cat;
   const h = qs.get('housing');
   if (h && ['renter', 'owner'].includes(h)) state.housing = h;
   const pl = qs.get('plumbing');
@@ -742,6 +743,32 @@ function wireEvents() {
   syncControlsFromState();
 }
 
+function renderWinterStrip() {
+  const host = document.getElementById('winterHotStrip');
+  if (!host || !APP_DATA) return;
+  const picks = [
+    ['clizen-6l', '6L 대용량 · 내일도착'],
+    ['airmade-amh4502', '리뷰 4,467 · 462W 절전'],
+    ['zuko-4l', '10만 원대 스텐 가성비'],
+    ['samsung-combo-bhy', '리뷰 4,488 · 111cm 일체형']
+  ];
+  host.innerHTML = picks.map(([id, tag]) => {
+    const p = APP_DATA.products.find((x) => x.id === id);
+    if (!p) return '';
+    return `
+      <div class="hot-card">
+        <div>
+          <div class="hot-card-tag">${esc(tag)}</div>
+          <div class="hot-card-title">${esc(p.name.split('(')[0].trim())}</div>
+          <div class="hot-card-price">${fmtWon(p.price)} <span class="discount-badge">-${p.discountPct}%</span></div>
+          <div class="hot-card-meta">리뷰 ${p.reviews.toLocaleString()}건 · ★${p.rating}</div>
+        </div>
+        <a class="btn btn-primary btn-sm" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">공식 스토어 특가 ↗</a>
+      </div>
+    `;
+  }).join('');
+}
+
 async function init() {
   const res = await fetch('data.json');
   APP_DATA = await res.json();
@@ -753,6 +780,7 @@ async function init() {
   document.getElementById('footerDisclosure').textContent = APP_DATA.meta.disclosure;
 
   wireEvents();
+  renderWinterStrip();
   renderFitCards();
   renderScaleComparator();
   renderPlanner();
