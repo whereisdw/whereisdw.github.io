@@ -78,12 +78,16 @@ html, body {
 }
 .shop-pill {
   color: #f3d285;
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
-  transition: opacity 0.18s var(--ease);
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(243, 210, 133, 0.35);
+  background: rgba(243, 210, 133, 0.08);
+  transition: opacity 0.18s var(--ease), background 0.18s var(--ease);
 }
-.shop-pill:hover { opacity: 0.82; text-decoration: underline; }
+.shop-pill:hover { opacity: 0.92; background: rgba(243, 210, 133, 0.18); text-decoration: none; }
 
 /* Sticky architectural top navigation */
 .topnav {
@@ -1176,6 +1180,41 @@ main { padding: 32px 0 96px; }
 }
 .cmp-breadcrumb a:hover { color: var(--accent); text-decoration: underline; }
 
+.cmp-quick-picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.cmp-quick-pick {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 11px;
+  border-radius: 9px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: var(--shadow-xs);
+  transition: border-color 0.16s var(--ease), transform 0.16s var(--ease);
+}
+.cmp-quick-pick:hover {
+  border-color: var(--deal);
+  transform: translateY(-1px);
+}
+.cmp-quick-pick .qp-disc {
+  color: var(--deal);
+  font-weight: 800;
+}
+.cmp-quick-pick.is-shop {
+  background: var(--deal-soft);
+  border-color: var(--deal-border);
+  color: var(--deal);
+}
+
 .cmp-cards-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -1376,10 +1415,19 @@ footer p { margin: 4px 0; }
 
 @media (max-width: 640px) {
   .wrap { padding: 0 16px; }
-  .topnav-inner { flex-wrap: wrap; padding: 10px 0; gap: 10px; }
+  .disclosure-bar { font-size: 11px; padding: 6px 0; }
+  .topnav-inner { flex-wrap: wrap; padding: 8px 0; gap: 8px; min-height: 54px; }
   .nav-search { flex: 1 0 100%; order: 3; max-width: none; width: 100%; }
-  .nav-actions .btn-primary { display: none; }
-  .hero { padding: 22px 0 20px; }
+  .nav-actions { gap: 6px; }
+  .nav-actions .btn { min-height: 36px; padding: 6px 11px; font-size: 12.5px; }
+  .nav-pill-btn { height: 34px; padding: 0 9px; font-size: 12px; }
+  .hero { padding: 18px 0 16px; }
+  h1 { font-size: 24px; margin-bottom: 8px; }
+  .hero-sub { font-size: 14px; margin-bottom: 14px; }
+  .hero-cta-box { gap: 8px; }
+  .hero-cta-box .btn { min-height: 40px; padding: 8px 13px; font-size: 13px; }
+  .cmp-quick-picks { margin-top: 10px; gap: 6px; }
+  .cmp-quick-pick { font-size: 12px; padding: 6px 9px; }
   .situation-grid { grid-template-columns: 1fr; }
   .hot-grid { grid-template-columns: 1fr; }
   .control-grid { grid-template-columns: 1fr; }
