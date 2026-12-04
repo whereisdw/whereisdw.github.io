@@ -3,7 +3,9 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':
 
 const ROOM_PRESETS = {
   free: { cat: 'all', w: 105, d: 95, h: 205, housing: 'renter', plumbing: 'none', budget: 350 },
+  'bath-heater': { cat: 'heater', w: 40, d: 25, h: 40, housing: 'renter', plumbing: 'none', budget: 30 },
   'nursery-humidifier': { cat: 'humidifier', w: 35, d: 35, h: 45, housing: 'renter', plumbing: 'none', budget: 50 },
+  'narrow-disposer': { cat: 'disposer', w: 25, d: 45, h: 50, housing: 'renter', plumbing: 'none', budget: 60 },
   'sink-dw': { cat: 'dishwasher', w: 60, d: 60, h: 82, housing: 'owner', plumbing: '1.5', budget: 350 },
   'kimchi-slot': { cat: 'kimchi', w: 75, d: 70, h: 185, housing: 'renter', plumbing: 'none', budget: 350 },
   'laundry-window': { cat: 'laundry', w: 80, d: 95, h: 115, housing: 'renter', plumbing: '1.5', budget: 350 },
@@ -16,18 +18,99 @@ let state = {
   tab: 'tab-fit',
   cat: 'all',
   preset: 'free',
+  search: '',
+  favOnly: false,
+  favIds: new Set(),
+  dailyHours: 8,
   housing: 'renter',
   plumbing: 'none',
   maxWidthCm: 105,
   maxDepthCm: 95,
   maxHeightCm: 205,
   budgetWan: 350,
-  compareId: 'w7-heated-humidifier',
+  compareId: 'w8-bathroom-heater',
   viewMode: 'front',
   overlayRoom: true,
-  bundleIds: new Set(['airmade-amh4502', 'samsung-dw-builtin']),
+  bundleIds: new Set(['batum-heater-4', 'airmade-amh4502']),
   proMode: 'b2c'
 };
+
+const ELEC_PROFILES = {
+  'w8-bathroom-heater': {
+    defaultHours: 0.5,
+    leftW: 2000,
+    leftLabel: '바툼 4.0 (2,000W 고시)',
+    rightW: 1800,
+    rightLabel: '신일 IPX4 (1,800W)'
+  },
+  'w7-heated-humidifier': {
+    defaultHours: 8,
+    leftW: 900,
+    leftLabel: '끌리젠 6L (900W 고시)',
+    rightW: 462,
+    rightLabel: '에어메이드 2.0 (정격 462W / TURBO 418W)'
+  },
+  'w9-food-waste-disposer': {
+    defaultHours: 3,
+    leftW: 900,
+    leftLabel: '미닉스 MAX 3L (900W 가동 기준)',
+    rightW: 650,
+    rightLabel: '쿠쿠 에코웨일 2L (650W · 린클 평균 40W)'
+  }
+};
+
+function loadFavs() {
+  try {
+    const raw = JSON.parse(localStorage.getItem('picknote_favs_v3') || '[]');
+    if (Array.isArray(raw)) state.favIds = new Set(raw);
+  } catch {}
+}
+
+function saveFavs() {
+  try { localStorage.setItem('picknote_favs_v3', JSON.stringify(Array.from(state.favIds))); } catch {}
+}
+
+function toggleFav(id) {
+  if (state.favIds.has(id)) {
+    state.favIds.delete(id);
+    showToast('찜 목록에서 제외했습니다.');
+  } else {
+    state.favIds.add(id);
+    showToast('찜 목록에 저장했습니다. 언제든 다시 비교할 수 있어요.');
+  }
+  saveFavs();
+  updateNavAndDock();
+  renderWinterStrip();
+  renderFitCards();
+}
+
+function updateNavAndDock() {
+  const favEl = document.getElementById('navFavCount');
+  const bunEl = document.getElementById('navBundleCount');
+  const favBtn = document.getElementById('favFilterBtn');
+  if (favEl) favEl.textContent = String(state.favIds.size);
+  if (bunEl) bunEl.textContent = String(state.bundleIds.size);
+  if (favBtn) {
+    favBtn.classList.toggle('active', state.favOnly);
+    favBtn.setAttribute('aria-pressed', state.favOnly ? 'true' : 'false');
+  }
+  if (!APP_DATA) return;
+  const picked = APP_DATA.products.filter((p) => state.bundleIds.has(p.id));
+  const total = picked.reduce((a, b) => a + b.price, 0);
+  const orig = picked.reduce((a, b) => a + b.originalPrice, 0);
+  const saved = Math.max(0, orig - total);
+  const dockTitle = document.getElementById('dockTitle');
+  const dockSub = document.getElementById('dockSub');
+  if (dockTitle && dockSub) {
+    if (picked.length > 0) {
+      dockTitle.textContent = `패키지 ${picked.length}종 · ${fmtWon(total)}`;
+      dockSub.textContent = `정가 대비 ${fmtWon(saved)} 절약 · 찜 ${state.favIds.size}개 저장됨`;
+    } else {
+      dockTitle.textContent = `25종 공식 제공고시 비교 스튜디오`;
+      dockSub.textContent = `원하는 모델을 담아 합산 할인가·설치 리스크 확인`;
+    }
+  }
+}
 
 function clampInt(raw, min, max, fallback) {
   const n = Number(raw);
@@ -56,7 +139,7 @@ function applyUrlParams() {
   }
 
   const cat = qs.get('cat');
-  if (cat && ['all', 'humidifier', 'dishwasher', 'kimchi', 'laundry', 'robot', 'stick'].includes(cat)) state.cat = cat;
+  if (cat && ['all', 'heater', 'humidifier', 'disposer', 'mat', 'dishwasher', 'kimchi', 'laundry', 'robot', 'stick'].includes(cat)) state.cat = cat;
   const h = qs.get('housing');
   if (h && ['renter', 'owner'].includes(h)) state.housing = h;
   const pl = qs.get('plumbing');
@@ -192,8 +275,15 @@ function syncControlsFromState() {
 function renderFitCards() {
   if (!APP_DATA) return;
   const wrap = document.getElementById('fitResults');
+  const q = state.search.trim().toLowerCase();
   const items = APP_DATA.products
     .filter((p) => state.cat === 'all' || p.category === state.cat)
+    .filter((p) => !state.favOnly || state.favIds.has(p.id))
+    .filter((p) => {
+      if (!q) return true;
+      const hay = `${p.name} ${p.brand} ${p.categoryLabel} ${p.installNote} ${p.bestFor} ${p.kc}`.toLowerCase();
+      return hay.includes(q);
+    })
     .map((p) => ({ p, fit: evaluateFit(p) }))
     .sort((a, b) => {
       const rank = { ok: 0, warn: 1, bad: 2 };
@@ -210,9 +300,32 @@ function renderFitCards() {
   `;
   document.getElementById('overlayRoomDimLabel').textContent = `${state.maxWidthCm}×${state.maxDepthCm}×${state.maxHeightCm}cm`;
 
+  if (items.length === 0) {
+    wrap.innerHTML = `<div class="card" style="grid-column:1/-1; text-align:center; padding:36px 20px;">
+      <strong style="display:block; font-size:16px; margin-bottom:6px;">조건에 맞는 상품이 없습니다</strong>
+      <p style="margin:0 0 14px; color:var(--muted); font-size:13.5px;">검색어나 찜 필터를 초기화하면 검증된 25종 전체를 바로 비교할 수 있습니다.</p>
+      <button id="resetEmptyFilterBtn" class="btn btn-secondary btn-sm" type="button">필터 초기화</button>
+    </div>`;
+    const rb = document.getElementById('resetEmptyFilterBtn');
+    if (rb) rb.addEventListener('click', () => {
+      state.search = '';
+      state.favOnly = false;
+      state.cat = 'all';
+      const inp = document.getElementById('globalSearchInput');
+      if (inp) inp.value = '';
+      document.getElementById('clearSearchBtn')?.classList.remove('show');
+      updateNavAndDock();
+      syncControlsFromState();
+      renderFitCards();
+    });
+    return;
+  }
+
   wrap.innerHTML = items.map(({ p, fit }) => {
     const dimText = `${p.widthMm}×${p.depthMm}×${p.heightMm}mm`;
     const revText = p.reviews > 0 ? `리뷰 ${p.reviews.toLocaleString()}건${p.rating ? ` · ★${p.rating}` : ''}` : '신모델 · 리뷰 0건';
+    const isFav = state.favIds.has(p.id);
+    const cmpMatch = APP_DATA.comparisons.find((c) => c.leftId === p.id || c.rightId === p.id);
     return `
       <article class="product-card status-${fit.level}">
         <div>
@@ -222,7 +335,10 @@ function renderFitCards() {
               <h3 class="product-title">${esc(p.name)}</h3>
               <div class="product-brand">${esc(p.brand)} · KC ${esc(p.kc)}</div>
             </div>
-            <span class="status-pill pill-${fit.level}">${esc(fit.label)}</span>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <button class="fav-icon-btn ${isFav ? 'is-fav' : ''}" type="button" data-fav-id="${esc(p.id)}" aria-label="찜하기">${isFav ? '★' : '☆'}</button>
+              <span class="status-pill pill-${fit.level}">${esc(fit.label)}</span>
+            </div>
           </div>
 
           <div class="price-row" style="margin: 12px 0;">
@@ -236,7 +352,7 @@ function renderFitCards() {
             <span class="spec-pill">${p.requiresDrilling ? '타공·직배수형' : (p.requiresPlumbing ? '급배수 연결' : '무타공 일반형')}</span>
             ${p.suctionPa ? `<span class="spec-pill">${p.suctionPa.toLocaleString()}Pa</span>` : ''}
             ${p.doorOpenDepthMm ? `<span class="spec-pill">문열림 ${(p.doorOpenDepthMm / 10).toFixed(0)}cm</span>` : ''}
-            ${p.returnFeeWon ? `<span class="spec-pill">단순반품 ${(p.returnFeeWon / 10000).toFixed(0)}만 원</span>` : ''}
+            ${p.returnFeeWon ? `<span class="spec-pill">단순반품 ${(p.returnFeeWon / 10000).toFixed(p.returnFeeWon % 10000 === 0 ? 0 : 1)}만 원</span>` : ''}
           </div>
 
           <div class="fit-box">
@@ -247,12 +363,27 @@ function renderFitCards() {
         </div>
 
         <div class="card-actions">
-          <a class="btn btn-primary" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">공식 스토어 할인가 확인 ↗</a>
-          <button class="btn btn-secondary" type="button" data-add-bundle="${esc(p.id)}">${state.bundleIds.has(p.id) ? '담김 ✓' : '패키지 담기'}</button>
+          <a class="btn btn-primary" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">공식 스토어 특가 ↗</a>
+          ${cmpMatch ? `<button class="btn btn-secondary btn-sm" type="button" data-open-cmp="${esc(cmpMatch.id)}">도면 비교</button>` : ''}
+          <button class="btn btn-secondary btn-sm" type="button" data-add-bundle="${esc(p.id)}">${state.bundleIds.has(p.id) ? '담김 ✓' : '+ 패키지'}</button>
         </div>
       </article>
     `;
   }).join('');
+
+  wrap.querySelectorAll('[data-fav-id]').forEach((btn) => {
+    btn.addEventListener('click', () => toggleFav(btn.getAttribute('data-fav-id')));
+  });
+
+  wrap.querySelectorAll('[data-open-cmp]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.compareId = btn.getAttribute('data-open-cmp');
+      explicitViewOverride = false;
+      switchTab('tab-scale');
+      renderScaleComparator();
+      window.scrollTo({ top: 180, behavior: 'smooth' });
+    });
+  });
 
   wrap.querySelectorAll('[data-add-bundle]').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -328,7 +459,7 @@ function renderScaleComparator() {
     : '';
   document.getElementById('cmpLinks').innerHTML = `
     <a class="btn btn-primary" href="${esc(left.url)}" target="_blank" rel="noopener noreferrer">${esc(left.name)} (${fmtWon(left.price)}) ↗</a>
-    <a class="btn btn-primary" style="background:#0f172a;" href="${esc(right.url)}" target="_blank" rel="noopener noreferrer">${esc(right.name)} (${fmtWon(right.price)}) ↗</a>
+    <a class="btn btn-deal" href="${esc(right.url)}" target="_blank" rel="noopener noreferrer">${esc(right.name)} (${fmtWon(right.price)}) ↗</a>
     ${ytBtn}
     ${staticPageBtn}
   `;
@@ -398,30 +529,73 @@ function renderScaleComparator() {
   svg.innerHTML = `
     <defs>
       <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
-        <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#e2e8f0" stroke-width="0.8"/>
+        <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#e5e0d6" stroke-width="0.8"/>
       </pattern>
     </defs>
-    <rect x="0" y="0" width="760" height="315" rx="12" fill="url(#grid)" />
-    <line x1="36" y1="${floorY}" x2="724" y2="${floorY}" stroke="#475569" stroke-width="2"/>
-    <text x="28" y="28" font-size="12.5" fill="#475569" font-weight="700">${esc(viewTitle)}</text>
-    <text x="732" y="28" text-anchor="end" font-size="13" fill="#1d4ed8" font-weight="800">${esc(primaryDiffLabel)}</text>
+    <rect x="0" y="0" width="760" height="315" rx="10" fill="url(#grid)" />
+    <line x1="36" y1="${floorY}" x2="724" y2="${floorY}" stroke="#6b655c" stroke-width="1.8"/>
+    <text x="28" y="28" font-size="12.5" fill="#6b655c" font-weight="700">${esc(viewTitle)}</text>
+    <text x="732" y="28" text-anchor="end" font-size="13" fill="#c24124" font-weight="800">${esc(primaryDiffLabel)}</text>
 
     <!-- Left Model -->
-    <rect x="${lX}" y="${floorY - lH}" width="${lW}" height="${lH}" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.5"/>
-    <text x="${lX + lW / 2}" y="${floorY - lH - 10}" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f172a">${ld.hLabel} ${ld.h}mm (${(ld.h / 10).toFixed(1)}cm)</text>
-    <text x="${lX + lW / 2}" y="${floorY + 19}" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">${ld.wLabel} ${ld.w}mm (${(ld.w / 10).toFixed(1)}cm)</text>
-    <text x="${lX + lW / 2}" y="${floorY - Math.min(lH / 2, 24)}" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">${esc(shortLeft)}</text>
+    <rect x="${lX}" y="${floorY - lH}" width="${lW}" height="${lH}" rx="6" fill="#ebf2ee" stroke="#1b3b2f" stroke-width="2.4"/>
+    <text x="${lX + lW / 2}" y="${floorY - lH - 10}" text-anchor="middle" font-size="12.5" font-weight="800" fill="#171614">${ld.hLabel} ${ld.h}mm (${(ld.h / 10).toFixed(1)}cm)</text>
+    <text x="${lX + lW / 2}" y="${floorY + 19}" text-anchor="middle" font-size="12" font-weight="700" fill="#1b3b2f">${ld.wLabel} ${ld.w}mm (${(ld.w / 10).toFixed(1)}cm)</text>
+    <text x="${lX + lW / 2}" y="${floorY - Math.min(lH / 2, 24)}" text-anchor="middle" font-size="11" font-weight="700" fill="#1b3b2f">${esc(shortLeft)}</text>
 
     <!-- Dashed comparison reference line -->
-    <line x1="${lX + lW}" y1="${floorY - lH}" x2="${rX}" y2="${floorY - lH}" stroke="#94a3b8" stroke-dasharray="5,5" stroke-width="1.5"/>
+    <line x1="${lX + lW}" y1="${floorY - lH}" x2="${rX}" y2="${floorY - lH}" stroke="#b8b0a3" stroke-dasharray="5,5" stroke-width="1.4"/>
 
     <!-- Right Model -->
-    <rect x="${rX}" y="${floorY - rH}" width="${rW}" height="${rH}" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="2.5"/>
-    <text x="${rX + rW / 2}" y="${floorY - rH - 10}" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f172a">${rd.hLabel} ${rd.h}mm (${(rd.h / 10).toFixed(1)}cm)</text>
-    <text x="${rX + rW / 2}" y="${floorY + 19}" text-anchor="middle" font-size="12" font-weight="700" fill="#059669">${rd.wLabel} ${rd.w}mm (${(rd.w / 10).toFixed(1)}cm)</text>
-    <text x="${rX + rW / 2}" y="${floorY - Math.min(rH / 2, 22)}" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">${esc(shortRight)}</text>
+    <rect x="${rX}" y="${floorY - rH}" width="${rW}" height="${rH}" rx="6" fill="#fdf1ee" stroke="#c24124" stroke-width="2.4"/>
+    <text x="${rX + rW / 2}" y="${floorY - rH - 10}" text-anchor="middle" font-size="12.5" font-weight="800" fill="#171614">${rd.hLabel} ${rd.h}mm (${(rd.h / 10).toFixed(1)}cm)</text>
+    <text x="${rX + rW / 2}" y="${floorY + 19}" text-anchor="middle" font-size="12" font-weight="700" fill="#c24124">${rd.wLabel} ${rd.w}mm (${(rd.w / 10).toFixed(1)}cm)</text>
+    <text x="${rX + rW / 2}" y="${floorY - Math.min(rH / 2, 22)}" text-anchor="middle" font-size="11" font-weight="700" fill="#9a3412">${esc(shortRight)}</text>
 
     ${roomOverlaySvg}
+  `;
+
+  renderElecSimulator(cmp.id);
+}
+
+function renderElecSimulator(cmpId) {
+  const box = document.getElementById('elecSimBox');
+  const grid = document.getElementById('elecSimGrid');
+  const rng = document.getElementById('dailyHoursRange');
+  const valEl = document.getElementById('dailyHoursVal');
+  if (!box || !grid || !rng || !valEl) return;
+  const prof = ELEC_PROFILES[cmpId];
+  if (!prof) {
+    box.style.display = 'none';
+    return;
+  }
+  box.style.display = 'block';
+  if (rng.dataset.forCmp !== cmpId) {
+    state.dailyHours = prof.defaultHours;
+    rng.value = String(prof.defaultHours);
+    rng.dataset.forCmp = cmpId;
+  }
+  const hrs = state.dailyHours;
+  valEl.textContent = `${hrs}시간 / 일`;
+  const calc = (w) => {
+    const kwh = (w * hrs * 30) / 1000;
+    const won = Math.round(kwh * 215);
+    return { kwh: kwh.toFixed(1), won };
+  };
+  const l = calc(prof.leftW);
+  const r = calc(prof.rightW);
+  const diffWon = Math.abs(l.won - r.won);
+  grid.innerHTML = `
+    <div class="elec-card">
+      <span>${esc(prof.leftLabel)}</span>
+      <strong>월 약 ${fmtWon(l.won)}</strong>
+      <small>월 최대 ${l.kwh} kWh 가정 (30일 기준)</small>
+    </div>
+    <div class="elec-card">
+      <span>${esc(prof.rightLabel)}</span>
+      <strong>월 약 ${fmtWon(r.won)}</strong>
+      <small>월 최대 ${r.kwh} kWh · 차액 약 ${fmtWon(diffWon)}/월</small>
+    </div>
   `;
 }
 
@@ -495,9 +669,9 @@ function renderPlanner() {
   listWrap.innerHTML = APP_DATA.products.map((p) => {
     const sel = state.bundleIds.has(p.id);
     return `
-      <label class="bundle-item ${sel ? 'selected' : ''}">
-        <div style="display:flex; align-items:center; gap:10px;">
-          <input type="checkbox" ${sel ? 'checked' : ''} data-bundle-id="${esc(p.id)}" style="width:18px; height:18px;">
+      <label class="bundle-item ${sel ? 'checked' : ''}">
+        <div class="bundle-left">
+          <input type="checkbox" ${sel ? 'checked' : ''} data-bundle-id="${esc(p.id)}">
           <div>
             <div style="font-weight:700; font-size:14.5px;">${esc(p.name)}</div>
             <div style="font-size:12.5px; color:var(--muted);">${esc(p.categoryLabel)} · 규격 ${p.widthMm}×${p.depthMm}×${p.heightMm}mm</div>
@@ -505,7 +679,7 @@ function renderPlanner() {
         </div>
         <div style="text-align:right; font-variant-numeric:tabular-nums;">
           <div style="font-weight:800; font-size:15px;">${fmtWon(p.price)}</div>
-          <div style="font-size:12px; color:var(--accent);">정가 대비 -${fmtWon(p.originalPrice - p.price)}</div>
+          <div style="font-size:12px; color:var(--deal);">정가 대비 -${fmtWon(p.originalPrice - p.price)}</div>
         </div>
       </label>
     `;
@@ -517,8 +691,10 @@ function renderPlanner() {
       if (cb.checked) state.bundleIds.add(id);
       else state.bundleIds.delete(id);
       renderPlanner();
+      renderWinterStrip();
       renderFitCards();
       renderPrintReport();
+      updateNavAndDock();
     });
   });
 
@@ -538,7 +714,7 @@ function renderPlanner() {
     riskBox.className = 'risk-summary-box clean';
     riskBox.innerHTML = `<strong>감지된 치수·타공 리스크 0건</strong> (${state.maxWidthCm}×${state.maxDepthCm}×${state.maxHeightCm}cm 기준)`;
   } else {
-    riskBox.className = 'risk-summary-box';
+    riskBox.className = 'risk-summary-box has-risk';
     riskBox.innerHTML = `<strong>설치 전 반드시 점검할 항목 (${risks.length}건)</strong><ul>${risks.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>`;
   }
 
@@ -741,35 +917,137 @@ function wireEvents() {
 
   switchTab(state.tab);
   syncControlsFromState();
+
+  // v3.0: Global search, Favorites, Situation Finder, Electricity Simulator, Floating Dock
+  const sInput = document.getElementById('globalSearchInput');
+  const sClear = document.getElementById('clearSearchBtn');
+  if (sInput) {
+    sInput.addEventListener('input', (e) => {
+      state.search = e.target.value;
+      sClear?.classList.toggle('show', state.search.length > 0);
+      if (state.tab !== 'tab-fit') switchTab('tab-fit');
+      renderFitCards();
+    });
+  }
+  if (sClear) {
+    sClear.addEventListener('click', () => {
+      state.search = '';
+      if (sInput) sInput.value = '';
+      sClear.classList.remove('show');
+      renderFitCards();
+    });
+  }
+  document.getElementById('favFilterBtn')?.addEventListener('click', () => {
+    state.favOnly = !state.favOnly;
+    if (state.tab !== 'tab-fit') switchTab('tab-fit');
+    updateNavAndDock();
+    renderFitCards();
+  });
+  const openPlanner = () => {
+    switchTab('tab-planner');
+    window.scrollTo({ top: 180, behavior: 'smooth' });
+  };
+  document.getElementById('navBundleBtn')?.addEventListener('click', openPlanner);
+  document.getElementById('dockOpenPlannerBtn')?.addEventListener('click', openPlanner);
+
+  document.getElementById('dailyHoursRange')?.addEventListener('input', (e) => {
+    state.dailyHours = Number(e.target.value);
+    renderElecSimulator(state.compareId);
+  });
+
+  const sitMap = {
+    bathroom: { tab: 'tab-scale', cmp: 'w8-bathroom-heater' },
+    humidifier: { tab: 'tab-scale', cmp: 'w7-heated-humidifier' },
+    disposer: { tab: 'tab-scale', cmp: 'w9-food-waste-disposer' },
+    mat: { tab: 'tab-scale', cmp: 'w10-carbon-mat' },
+    kitchen: { tab: 'tab-fit', preset: 'sink-dw' },
+    moving: { tab: 'tab-planner' }
+  };
+  document.querySelectorAll('#situationGrid [data-situation]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const cfg = sitMap[btn.getAttribute('data-situation')];
+      if (!cfg) return;
+      if (cfg.cmp) {
+        state.compareId = cfg.cmp;
+        explicitViewOverride = false;
+      }
+      if (cfg.preset && ROOM_PRESETS[cfg.preset]) {
+        const pr = ROOM_PRESETS[cfg.preset];
+        state.preset = cfg.preset;
+        state.cat = pr.cat;
+        state.maxWidthCm = pr.w;
+        state.maxDepthCm = pr.d;
+        state.maxHeightCm = pr.h;
+        state.housing = pr.housing;
+        state.plumbing = pr.plumbing;
+        state.budgetWan = pr.budget;
+        syncControlsFromState();
+        renderFitCards();
+      }
+      switchTab(cfg.tab);
+      if (cfg.tab === 'tab-scale') renderScaleComparator();
+      window.scrollTo({ top: 240, behavior: 'smooth' });
+    });
+  });
 }
 
 function renderWinterStrip() {
   const host = document.getElementById('winterHotStrip');
   if (!host || !APP_DATA) return;
   const picks = [
+    ['batum-heater-4', '오늘출발 · 2,000W 욕실 1위'],
     ['clizen-6l', '6L 대용량 · 내일도착'],
-    ['airmade-amh4502', '리뷰 4,467 · 462W 절전'],
-    ['zuko-4l', '10만 원대 스텐 가성비'],
-    ['samsung-combo-bhy', '리뷰 4,488 · 111cm 일체형']
+    ['airmade-amh4502', '리뷰 4,467 · 자동건조 60분'],
+    ['zuko-4l', '10만 원대 스텐 40% 특가'],
+    ['minix-max-3l', '리뷰 26,926 · 폭 19.5cm 3L'],
+    ['hanil-carbon-mat', '리뷰 23,222 · 6만 원대 매트']
   ];
   host.innerHTML = picks.map(([id, tag]) => {
     const p = APP_DATA.products.find((x) => x.id === id);
     if (!p) return '';
+    const isFav = state.favIds.has(p.id);
+    const inBun = state.bundleIds.has(p.id);
     return `
       <div class="hot-card">
         <div>
-          <div class="hot-card-tag">${esc(tag)}</div>
+          <div class="hot-card-top">
+            <span class="hot-card-tag">${esc(tag)}</span>
+            <button class="fav-icon-btn ${isFav ? 'is-fav' : ''}" type="button" data-hot-fav="${esc(p.id)}" aria-label="찜하기">${isFav ? '★' : '☆'}</button>
+          </div>
           <div class="hot-card-title">${esc(p.name.split('(')[0].trim())}</div>
-          <div class="hot-card-price">${fmtWon(p.price)} <span class="discount-badge">-${p.discountPct}%</span></div>
+          <div class="hot-card-price-row">
+            <span class="hot-card-price">${fmtWon(p.price)}</span>
+            <span class="hot-card-orig">${fmtWon(p.originalPrice)}</span>
+            <span class="discount-badge">-${p.discountPct}%</span>
+          </div>
           <div class="hot-card-meta">리뷰 ${p.reviews.toLocaleString()}건 · ★${p.rating}</div>
         </div>
-        <a class="btn btn-primary btn-sm" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">공식 스토어 특가 ↗</a>
+        <div class="hot-card-actions">
+          <a class="btn btn-primary btn-sm" data-product-id="${esc(p.id)}" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">공식 스토어 특가 ↗</a>
+          <button class="btn btn-secondary btn-sm" type="button" data-hot-bun="${esc(p.id)}">${inBun ? '담김 ✓' : '+ 담기'}</button>
+        </div>
       </div>
     `;
   }).join('');
+  host.querySelectorAll('[data-hot-fav]').forEach((b) => {
+    b.addEventListener('click', () => toggleFav(b.getAttribute('data-hot-fav')));
+  });
+  host.querySelectorAll('[data-hot-bun]').forEach((b) => {
+    b.addEventListener('click', () => {
+      const id = b.getAttribute('data-hot-bun');
+      if (state.bundleIds.has(id)) state.bundleIds.delete(id);
+      else state.bundleIds.add(id);
+      renderWinterStrip();
+      renderFitCards();
+      renderPlanner();
+      renderPrintReport();
+      updateNavAndDock();
+    });
+  });
 }
 
 async function init() {
+  loadFavs();
   const res = await fetch('data.json');
   APP_DATA = await res.json();
   applyUrlParams();
@@ -785,6 +1063,7 @@ async function init() {
   renderScaleComparator();
   renderPlanner();
   renderPrintReport();
+  updateNavAndDock();
 }
 
 init().catch((err) => {
