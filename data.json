@@ -237,6 +237,231 @@
       "youtubeLong": "https://youtu.be/Uj99raXk9eU"
     },
     {
+      "id": "w16-baby-formula-pot",
+      "slug": "baby-formula-pot",
+      "badge": "육아 가전 · 신생아 분유포트",
+      "title": "아이닉 자동출수 분유포트(1.6L) vs 브라비 스마트 유리 분유포트(1.2L)",
+      "subtitle": "7.4만 원 차이(16.9만 vs 9.5만) — 새벽 수유 한 손 자동출수·1.6L vs 가벼운 720g 유리 주전자·쿨링팬 대조",
+      "leftId": "inic-formula-pot",
+      "rightId": "bravi-formula-pot",
+      "defaultView": "front",
+      "verdict": "아기를 안고 한 손 정량 자동출수·1.6L 대용량·중탕 겸용이면 아이닉(16.9만·리뷰 4,978), 9.5만 원 실속·720g 가벼운 유리 포트·쿨링팬·★4.92면 브라비(9.5만·리뷰 3,071).",
+      "tcoNote": "분유포트는 하루 수차례 100℃ 끓임 후 40~45℃ 보온을 유지하는 구조입니다. 아이닉은 가로 32cm·높이 36.1cm, 브라비는 가로 23.7cm·높이 24.8cm이므로 젖병세척기 옆 상판 폭을 함께 재세요.",
+      "diffRows": [
+        [
+          "판매가 (12-04)",
+          "169,000원 (-43%)",
+          "95,000원 (-36%)",
+          true
+        ],
+        [
+          "출수 방식 · 용량",
+          "자동출수+주전자+중탕 · 1.6L",
+          "유리 주전자형+쿨링팬 · 1.2L",
+          true
+        ],
+        [
+          "크기 · 무게",
+          "320×157×361mm · 3.1kg",
+          "237×191×248mm · 720g",
+          true
+        ],
+        [
+          "소비전력",
+          "800 W (앱 연동)",
+          "850 W (316 스텐 열판)",
+          true
+        ],
+        [
+          "리뷰 · 평점",
+          "4,978건 (★4.88)",
+          "3,071건 (★4.92)",
+          false
+        ]
+      ],
+      "faq": [
+        {
+          "q": "아이닉 자동출수 분유포트와 브라비 유리 분유포트 중 새벽 수유에 더 편한 방식은?",
+          "a": "아기를 한 팔에 안고 버튼 한 번으로 정량 출수해야 한다면 아이닉 자동출수형(169,000원)이 편하고, 세척 단순성과 720g 가벼운 무게·9만 원대 예산을 중시하면 브라비(95,000원)가 유리합니다."
+        },
+        {
+          "q": "두 제품 모두 주방 젖병 존에 두기 전 무엇을 확인해야 하나요?",
+          "a": "아이닉은 높이 36.1cm(가로 32cm), 브라비는 높이 24.8cm(가로 23.7cm)이므로 상부장 아래 증기 배출 여유 10cm 이상을 함께 확보해 두세요."
+        }
+      ]
+    },
+    {
+      "id": "w15-air-purifier",
+      "slug": "air-purifier",
+      "badge": "겨울 미세먼지 · 평형별 공기청정기",
+      "title": "쿠쿠 인스퓨어 28평 vs 삼성 블루스카이 10평 vs 위닉스 제로S 13평 비교",
+      "subtitle": "원룸 15.9만·25.2만부터 거실 28평 51.9만까지 — 전용면적(10·13·28평)·소비전력(26~75W)·깊이 22cm 슬림 규격 대조",
+      "leftId": "cuckoo-inspure-28",
+      "rightId": "samsung-bluesky-3100",
+      "altIds": [
+        "winix-zeros-13"
+      ],
+      "defaultView": "front",
+      "verdict": "20~30평대 거실 메인·리뷰 4,840건이면 쿠쿠 28평(51.9만), 침실·아기방 SmartThings 앱 연동·26W 초저전력이면 삼성 블루스카이 10평(25.2만), 15만 원대 13평형 가성비·2등급이면 위닉스 제로S(15.9만).",
+      "tcoNote": "공기청정기는 하루 12~24시간 켜 두는 가전이라 정격 소비전력(26W·34W·75W)과 호환 필터 교체 주기가 5년 유지비를 좌우합니다. 26W~34W 소형은 24시간 가동해도 월 4~5천 원대 참고치 수준입니다.",
+      "diffRows": [
+        [
+          "판매가 (12-04)",
+          "519,000원 (-31%)",
+          "252,000원 (-21%)",
+          true
+        ],
+        [
+          "전용 청정면적",
+          "28평형 (93㎡)",
+          "10평형 (33.1㎡)",
+          true
+        ],
+        [
+          "소비전력 · 등급",
+          "75 W · 2등급",
+          "26 W · 3등급 (앱 연동)",
+          true
+        ],
+        [
+          "크기 · 무게",
+          "320×350×880mm · 15kg",
+          "349×236×499mm · 6.9kg",
+          true
+        ],
+        [
+          "15만대 13평 대안",
+          "위닉스 제로S (159,000원)",
+          "13평(43㎡) · 34W 2등급 · ★4.91",
+          true
+        ]
+      ],
+      "faq": [
+        {
+          "q": "10평 삼성 블루스카이(25.2만)와 13평 위닉스 제로S(15.9만)는 9.3만 원 차이가 왜 나나요?",
+          "a": "위닉스 제로S는 13평(43㎡)·2등급·15.9만 원 가성비가 강점이고, 삼성 블루스카이 3100은 SmartThings 스마트폰 앱 원격 제어와 26W 저전력·삼성 A/S 인프라가 강점입니다."
+        },
+        {
+          "q": "거실 전체를 한 대로 커버하려면 몇 평형을 사야 하나요?",
+          "a": "아파트 25~34평형 거실·주방 통합 공간은 10~13평형보다 전용면적 28평(93㎡) 쿠쿠 인스퓨어 헤리티지(519,000원·리뷰 4,840건)처럼 여유 평형을 고르는 편이 풍량 소음이 낮습니다."
+        }
+      ]
+    },
+    {
+      "id": "w14-coffee-machine",
+      "slug": "coffee-machine",
+      "badge": "홈카페 · 전자동 vs 캡슐 커피머신",
+      "title": "필립스 1200 전자동(EP1220/19) vs 쿠쿠 더크레마 18cm 슬림 (+카누 9.9만)",
+      "subtitle": "리뷰 9,894건 필립스(37.9만) vs 가로 6.3cm 좁은 쿠쿠 19bar(35.9만) vs 연말 선물 1위 카누 페블(9.9만)",
+      "leftId": "philips-1200-ep1220",
+      "rightId": "cuckoo-crema-2010",
+      "altIds": [
+        "kanu-barista-pebble"
+      ],
+      "defaultView": "front",
+      "verdict": "리뷰 9,894건 검증 입문 전자동·38% 할인이면 필립스 1200(37.9만), 좁은 홈카페장 가로 18.3cm 슬림·19bar면 쿠쿠 더크레마(35.9만), 가로 9.5cm 초슬림·9.9만 연말 선물은 카누 페블(★4.92).",
+      "tcoNote": "전자동(필립스·쿠쿠)은 원두 1kg당 추출 단가가 낮아 하루 2잔 이상 마시면 6~12개월 안에 캡슐 대비 유지비가 역전됩니다. 반면 주방 상판 깊이 43cm가 안 나오면 깊이 35cm·가로 9.5cm인 카누 페블이 유리합니다.",
+      "diffRows": [
+        [
+          "판매가 (12-04)",
+          "379,000원 (-38%)",
+          "359,000원 (-28%)",
+          true
+        ],
+        [
+          "가로 × 깊이 × 높이",
+          "246 × 433 × 371 mm",
+          "183 × 410 × 314 mm",
+          true
+        ],
+        [
+          "압력 · 소비전력",
+          "15 bar · 1,400 W",
+          "19 bar · 1,235 W",
+          true
+        ],
+        [
+          "리뷰 · 평점",
+          "9,894건 (★4.86)",
+          "676건 (★4.88)",
+          true
+        ],
+        [
+          "9만 원대 캡슐 대안",
+          "카누 페블 99,000원 (-33%)",
+          "95×350×241mm · 20bar · ★4.92",
+          true
+        ]
+      ],
+      "faq": [
+        {
+          "q": "필립스 1200과 쿠쿠 더크레마 전자동 중 좁은 주방에 더 유리한 모델은?",
+          "a": "쿠쿠 더크레마(CCM-CAE2010LB)는 가로 183mm로 필립스 1200(246mm)보다 6.3cm 좁고 높이도 5.7cm 낮아 좁은 홈카페 선반에 넣기 유리합니다."
+        },
+        {
+          "q": "10만 원 이하 연말·집들이 선물로 추천할 만한 모델은?",
+          "a": "카누 바리스타 페블 윈터 패키지(99,000원 · -33% · 리뷰 2,244건 ★4.92)가 가로 9.5cm 초슬림 규격에 20bar 압력을 지원합니다."
+        }
+      ]
+    },
+    {
+      "id": "w13-rice-cooker",
+      "slug": "rice-cooker",
+      "badge": "주방 가전 · 1등급 전기압력밥솥",
+      "title": "쿠첸 티탄X 6인용(CRT-XPD0640TETS) vs 쿠쿠 마스터셰프 6인용 (+10인 풀스텐)",
+      "subtitle": "같은 6인용 에너지 1등급 IH인데 할인가 21.5만 원 차이(47.3만 vs 68.8만) — 출력(1,400W vs 1,090W)·크기·10인용 대안을 대조했습니다",
+      "leftId": "cuchen-titan-6",
+      "rightId": "cuckoo-masterchef-6",
+      "altIds": [
+        "cuchen-123-10"
+      ],
+      "defaultView": "front",
+      "verdict": "21.5만 원 절약·1,400W 6인용 듀얼프레셔·★4.88이면 쿠첸 티탄X(47.3만), 25×33cm 더 콤팩트한 저소음 큐브·1,090W 저전력이면 쿠쿠 마스터셰프(68.8만), 4인 이상 가족 10인용 풀스텐 316Ti는 쿠첸 123(49.5만).",
+      "tcoNote": "세 모델 모두 에너지소비효율 1등급 IH 압력밥솥입니다. 밥솥장 슬라이드 선반에 넣을 경우 6인용은 깊이 36cm+, 10인용(쿠첸 123)은 깊이 41cm+·상부 뚜껑 개방 높이를 반드시 먼저 재세요.",
+      "diffRows": [
+        [
+          "판매가 (12-04)",
+          "473,000원 (-23%)",
+          "688,000원 (-4%)",
+          true
+        ],
+        [
+          "크기 (W×D×H)",
+          "259 × 359 × 278 mm",
+          "250 × 330 × 266 mm",
+          true
+        ],
+        [
+          "소비전력 · 등급",
+          "1,400 W · 1등급",
+          "1,090 W · 1등급",
+          true
+        ],
+        [
+          "리뷰 · 평점",
+          "818건 (★4.88)",
+          "872건 (★4.86)",
+          false
+        ],
+        [
+          "10인용 대안",
+          "쿠첸 123 316Ti (49.5만)",
+          "298×408×307mm · 1,700W",
+          true
+        ]
+      ],
+      "faq": [
+        {
+          "q": "쿠첸 티탄X 6인용과 쿠쿠 마스터셰프 6인용은 같은 1등급인데 왜 21.5만 원 차이가 나나요?",
+          "a": "2026-12-04 공식몰 기준 쿠첸 티탄X는 23% 할인(473,000원)·1,400W이며, 쿠쿠 마스터셰프 사일런스 큐브는 저소음 큐브 설계·더 작은 외형(250×330×266mm)·1,090W 프리미엄 라인(688,000원)으로 포지션이 다릅니다."
+        },
+        {
+          "q": "6인용 가격으로 10인용 풀스텐 밥솥을 살 수도 있나요?",
+          "a": "쿠첸 123 10인용 풀스테인리스 316Ti(CRT-XPD1070IEGI)가 495,000원(-14%·리뷰 1,059건)으로 6인용과 2.2만 원 차이이지만, 깊이가 40.8cm로 5cm 더 기니 밥솥장 선반 깊이를 확인해야 합니다."
+        }
+      ]
+    },
+    {
       "id": "w11-baby-bottle-washer",
       "slug": "baby-bottle-washer",
       "badge": "육아 가전 · 젖병세척기",
@@ -1572,6 +1797,330 @@
       "installNote": "1,100W 듀얼 BLDC 팬 · 외부 460×483×495mm · 62L · 11.3kg · 단순반품 왕복 8,000원(고시)",
       "bestFor": "듀얼 BLDC 팬 빠른 건조 · 리뷰 1,104건 ★4.89 최고 평점 · 왕복 반품비 8천 원",
       "tradeoff": "19.9만 기본형 대비 14만 원 높음 · 중형견(12kg+)은 내부 크기 실측 필요"
+    },
+    {
+      "id": "cuchen-titan-6",
+      "name": "쿠첸 티탄 컬렉션 X 듀얼프레셔 6인용 IH압력밥솥 (CRT-XPD0640TETS)",
+      "brand": "쿠첸 직영몰",
+      "category": "ricecooker",
+      "categoryLabel": "전기압력밥솥",
+      "price": 473000,
+      "originalPrice": 619000,
+      "discountPct": 23,
+      "priceDate": "2026-12-04",
+      "reviews": 818,
+      "rating": 4.88,
+      "kc": "상세페이지 참조",
+      "url": "https://naver.me/FJOjeWku",
+      "widthMm": 259,
+      "depthMm": 359,
+      "heightMm": 278,
+      "returnFeeWon": null,
+      "robotHeightMm": null,
+      "suctionPa": null,
+      "requiresPlumbing": false,
+      "requiresDrilling": false,
+      "plumbingMaxM": null,
+      "installNote": "6인용 · 에너지효율 1등급 · 소비전력 1,400W · 259×359×278mm · 듀얼프레셔 IH",
+      "bestFor": "47.3만(-23%) 1등급 6인용 듀얼프레셔 · 쿠쿠 대비 21.5만 원 실속 · 리뷰 818건 ★4.88",
+      "tradeoff": "소비전력 1,400W로 쿠쿠 마스터셰프(1,090W)보다 취사 정격 출력이 높으며 상부 증기 여유 공간 필요"
+    },
+    {
+      "id": "cuckoo-masterchef-6",
+      "name": "쿠쿠 미식컬렉션 마스터셰프 사일런스 큐브 6인용 (CRP-QHLRNL0610FGW)",
+      "brand": "쿠쿠전자 공식몰",
+      "category": "ricecooker",
+      "categoryLabel": "전기압력밥솥",
+      "price": 688000,
+      "originalPrice": 719000,
+      "discountPct": 4,
+      "priceDate": "2026-12-04",
+      "reviews": 872,
+      "rating": 4.86,
+      "kc": "에너지효율 1등급",
+      "url": "https://naver.me/xvCk2DBg",
+      "widthMm": 250,
+      "depthMm": 330,
+      "heightMm": 266,
+      "returnFeeWon": null,
+      "robotHeightMm": null,
+      "suctionPa": null,
+      "requiresPlumbing": false,
+      "requiresDrilling": false,
+      "plumbingMaxM": null,
+      "installNote": "6인용 · 에너지효율 1등급 · 소비전력 1,090W · 250×330×266mm · 사일런스 큐브 저소음 설계",
+      "bestFor": "250×330mm 더 콤팩트한 큐브 디자인 · 1,090W 저전력 1등급 · 리뷰 872건 ★4.86",
+      "tradeoff": "68.8만 원으로 쿠첸 6인용(47.3만) 대비 21.5만 원 높은 프리미엄 가격대"
+    },
+    {
+      "id": "cuchen-123-10",
+      "name": "쿠첸 123 글로시아이보리 10인용 풀스텐 316Ti (CRT-XPD1070IEGI)",
+      "brand": "쿠첸 직영몰",
+      "category": "ricecooker",
+      "categoryLabel": "전기압력밥솥",
+      "price": 495000,
+      "originalPrice": 579000,
+      "discountPct": 14,
+      "priceDate": "2026-12-04",
+      "reviews": 1059,
+      "rating": 4.81,
+      "kc": "에너지효율 1등급",
+      "url": "https://naver.me/xm0DAIFH",
+      "widthMm": 298,
+      "depthMm": 408,
+      "heightMm": 307,
+      "returnFeeWon": null,
+      "robotHeightMm": null,
+      "suctionPa": null,
+      "requiresPlumbing": false,
+      "requiresDrilling": false,
+      "plumbingMaxM": null,
+      "installNote": "10인용 · 에너지효율 1등급 · 소비전력 1,700W · 298×408×307mm · 풀스테인리스 316Ti 내솥",
+      "bestFor": "4인 이상 가족·손님용 10인용 풀스텐 316Ti · 49.5만 원대 · 리뷰 1,059건",
+      "tradeoff": "깊이 40.8cm·1,700W로 좁은 밥솥장 슬라이드 선반 치수 및 단독 콘센트 확인 필수"
+    },
+    {
+      "id": "philips-1200-ep1220",
+      "name": "필립스 1200시리즈 전자동 커피머신 라떼클래식 (EP1220/19)",
+      "brand": "필립스 생활가전코리아",
+      "category": "coffee",
+      "categoryLabel": "커피머신",
+      "price": 379000,
+      "originalPrice": 620000,
+      "discountPct": 38,
+      "priceDate": "2026-12-04",
+      "reviews": 9894,
+      "rating": 4.86,
+      "kc": "상세페이지 참조",
+      "url": "https://naver.me/FRomaNlF",
+      "widthMm": 246,
+      "depthMm": 433,
+      "heightMm": 371,
+      "returnFeeWon": null,
+      "robotHeightMm": null,
+      "suctionPa": null,
+      "requiresPlumbing": false,
+      "requiresDrilling": false,
+      "plumbingMaxM": null,
+      "installNote": "1,400W · 15bar · 246×433×371mm · 원두 포함 전자동 에스프레소 · 리뷰 9,894건",
+      "bestFor": "리뷰 9,894건 ★4.86 검증 입문 전자동 1위 · 37.9만(-38%) · 세라믹 그라인더",
+      "tradeoff": "가로 24.6cm·깊이 43.3cm로 좁은 주방 홈카페장에서는 쿠쿠(폭 18.3cm)보다 공간을 더 차지"
+    },
+    {
+      "id": "cuckoo-crema-2010",
+      "name": "쿠쿠 전자동 커피머신 더크레마 (CCM-CAE2010LB)",
+      "brand": "쿠쿠전자 공식몰",
+      "category": "coffee",
+      "categoryLabel": "커피머신",
+      "price": 359000,
+      "originalPrice": 499000,
+      "discountPct": 28,
+      "priceDate": "2026-12-04",
+      "reviews": 676,
+      "rating": 4.88,
+      "kc": "상세페이지 참조",
+      "url": "https://naver.me/5dh8r4Nn",
+      "widthMm": 183,
+      "depthMm": 410,
+      "heightMm": 314,
+      "returnFeeWon": null,
+      "robotHeightMm": null,
+      "suctionPa": null,
+      "requiresPlumbing": false,
+      "requiresDrilling": false,
+      "plumbingMaxM": null,
+      "installNote": "1,235W · 19bar · 초슬림 가로 183×410×314mm · 국내 쿠쿠 A/S",
+      "bestFor": "가로 18.3cm 초슬림 전자동(필립스 대비 6.3cm 좁음) · 19bar · 35.9만(-28%) · ★4.88",
+      "tradeoff": "리뷰 수(676건)는 필립스(9,894건) 대비 적으며 우유 스팀 전용 완드 유무 확인 필요"
+    },
+    {
+      "id": "kanu-barista-pebble",
+      "name": "카누 바리스타 캡슐 커피머신 페블 (윈터 패키지)",
+      "brand": "카누 공식 브랜드스토어",
+      "category": "coffee",
+      "categoryLabel": "커피머신",
+      "price": 99000,
+      "originalPrice": 149000,
+      "discountPct": 33,
+      "priceDate": "2026-12-04",
+      "reviews": 2244,
+      "rating": 4.92,
+      "kc": "상세페이지 참조",
+      "url": "https://naver.me/F05d92eu",
+      "widthMm": 95,
+      "depthMm": 350,
+      "heightMm": 241,
+      "returnFeeWon": null,
+      "robotHeightMm": null,
+      "suctionPa": null,
+      "requiresPlumbing": false,
+      "requiresDrilling": false,
+      "plumbingMaxM": null,
+      "installNote": "1,350W · 20bar · 가로 95×350×241mm 초슬림 · 리뷰 2,244건 ★4.92",
+      "bestFor": "9.9만(-33%) 연말·집들이 선물 최강 · 가로 9.5cm 틈새 배치 · ★4.92 고평점",
+      "tradeoff": "전용 캡슐 유지비가 들므로 하루 3잔 이상 마시는 다인가구는 원두 전자동 대비 장기 유지비 대조 필요"
+    },
+    {
+      "id": "cuckoo-inspure-28",
+      "name": "쿠쿠 인스퓨어 헤리티지 28평형 공기청정기 (AC-28AHNL20FNW)",
+      "brand": "쿠쿠전자 공식몰",
+      "category": "airpurifier",
+      "categoryLabel": "공기청정기",
+      "price": 519000,
+      "originalPrice": 759000,
+      "discountPct": 31,
+      "priceDate": "2026-12-04",
+      "reviews": 4840,
+      "rating": 4.86,
+      "kc": "에너지효율 2등급",
+      "url": "https://naver.me/5Z1WQxXd",
+      "widthMm": 320,
+      "depthMm": 350,
+      "heightMm": 880,
+      "returnFeeWon": null,
+      "robotHeightMm": null,
+      "suctionPa": null,
+      "requiresPlumbing": false,
+      "requiresDrilling": false,
+      "plumbingMaxM": null,
+      "installNote": "28평형(93㎡) · 75W(2등급) · 320×350×880mm · 15kg · PM1.0·TVOC 센서",
+      "bestFor": "거실·오픈형 주방 28평 대면적 커버 · 리뷰 4,840건 ★4.86 · 31% 할인",
+      "tradeoff": "높이 88cm·15kg으로 침실·원룸보다는 20~30평대 거실 메인 용도에 적합"
+    },
+    {
+      "id": "samsung-bluesky-3100",
+      "name": "삼성 블루스카이 3100 10평형 공기청정기 (AP70F03102RTD)",
+      "brand": "삼성 공식파트너",
+      "category": "airpurifier",
+      "categoryLabel": "공기청정기",
+      "price": 252000,
+      "originalPrice": 319000,
+      "discountPct": 21,
+      "priceDate": "2026-12-04",
+      "reviews": 1086,
+      "rating": 4.9,
+      "kc": "에너지효율 3등급",
+      "url": "https://naver.me/59lyrqfS",
+      "widthMm": 349,
+      "depthMm": 236,
+      "heightMm": 499,
+      "returnFeeWon": null,
+      "robotHeightMm": null,
+      "suctionPa": null,
+      "requiresPlumbing": false,
+      "requiresDrilling": false,
+      "plumbingMaxM": null,
+      "installNote": "10평형(33.1㎡) · 26W 초저전력 · 349×236×499mm · 6.9kg · SmartThings 연동",
+      "bestFor": "원룸·침실·아기방 10평 · 26W 초저전력 · SmartThings 앱 연동 · ★4.90",
+      "tradeoff": "10평형(33.1㎡) 전용이라 넓은 거실 단독 커버에는 부족"
+    },
+    {
+      "id": "winix-zeros-13",
+      "name": "위닉스 제로S 13평형 공기청정기 (AZSE430-LMK)",
+      "brand": "위닉스 공식파트너",
+      "category": "airpurifier",
+      "categoryLabel": "공기청정기",
+      "price": 159000,
+      "originalPrice": 219000,
+      "discountPct": 27,
+      "priceDate": "2026-12-04",
+      "reviews": 238,
+      "rating": 4.91,
+      "kc": "에너지효율 2등급",
+      "url": "https://naver.me/5ECXzBw6",
+      "widthMm": 384,
+      "depthMm": 220,
+      "heightMm": 597,
+      "returnFeeWon": null,
+      "robotHeightMm": null,
+      "suctionPa": null,
+      "requiresPlumbing": false,
+      "requiresDrilling": false,
+      "plumbingMaxM": null,
+      "installNote": "13평형(43㎡) · 34W(2등급) · 384×220×597mm · 7.9kg · 깊이 22cm 슬림 벽밀착",
+      "bestFor": "15.9만(-27%) 가성비 13평형 · 에너지 2등급 · 깊이 22cm 슬림 · ★4.91",
+      "tradeoff": "앱 원격제어(SmartThings 등)가 필요하면 삼성 블루스카이 3100 선택"
+    },
+    {
+      "id": "inic-formula-pot",
+      "name": "아이닉 자동출수 분유포트 올인원 (출수형+주전자형 1.6L)",
+      "brand": "아이닉 공식샵",
+      "category": "baby",
+      "categoryLabel": "육아 가전",
+      "price": 169000,
+      "originalPrice": 298000,
+      "discountPct": 43,
+      "priceDate": "2026-12-04",
+      "reviews": 4978,
+      "rating": 4.88,
+      "kc": "상세페이지 참조",
+      "url": "https://naver.me/G4dXf5s1",
+      "widthMm": 320,
+      "depthMm": 157,
+      "heightMm": 361,
+      "returnFeeWon": null,
+      "robotHeightMm": null,
+      "suctionPa": null,
+      "requiresPlumbing": false,
+      "requiresDrilling": false,
+      "plumbingMaxM": null,
+      "installNote": "1.6L · 800W · 320×157×361mm · 3.1kg · 자동출수+주전자+중탕 하이브리드 · 앱 연동",
+      "bestFor": "새벽 수유 한 손 자동출수 · 1.6L 대용량 · 리뷰 4,978건 ★4.88 · 43% 특가",
+      "tradeoff": "가로 32cm·높이 36.1cm로 주전자형(브라비 23.7×24.8cm)보다 상판 자리를 더 차지"
+    },
+    {
+      "id": "bravi-formula-pot",
+      "name": "브라비 국민 스마트 유리 분유포트 (1.2L 쿨링팬)",
+      "brand": "브라비 공식 스토어",
+      "category": "baby",
+      "categoryLabel": "육아 가전",
+      "price": 95000,
+      "originalPrice": 149000,
+      "discountPct": 36,
+      "priceDate": "2026-12-04",
+      "reviews": 3071,
+      "rating": 4.92,
+      "kc": "상세페이지 참조",
+      "url": "https://naver.me/x52Xsug1",
+      "widthMm": 237,
+      "depthMm": 191,
+      "heightMm": 248,
+      "returnFeeWon": null,
+      "robotHeightMm": null,
+      "suctionPa": null,
+      "requiresPlumbing": false,
+      "requiresDrilling": false,
+      "plumbingMaxM": null,
+      "installNote": "1.2L · 850W · 237×191×248mm · 720g · 316 스텐 열판 · 쿨링팬 · 1℃ 단위 조절",
+      "bestFor": "9.5만(-36%) 리뷰 3,071건 ★4.92 · 가벼운 720g 유리 주전자형 · 쿨링팬 탑재",
+      "tradeoff": "자동출수 없이 직접 따르는 주전자 방식이라 한 손 정량 출수는 아이닉이 유리"
+    },
+    {
+      "id": "hejhome-pet-feeder",
+      "name": "헤이홈 스마트 펫 자동급식기 (앱 연동·고양이/강아지)",
+      "brand": "헤이홈 공식 스토어",
+      "category": "pet",
+      "categoryLabel": "반려 펫가전",
+      "price": 128000,
+      "originalPrice": 149000,
+      "discountPct": 14,
+      "priceDate": "2026-12-04",
+      "reviews": 173,
+      "rating": 4.76,
+      "kc": "상세페이지 참조",
+      "url": "https://naver.me/xbK1VXtj",
+      "widthMm": 288,
+      "depthMm": 175,
+      "heightMm": 302,
+      "returnFeeWon": null,
+      "robotHeightMm": null,
+      "suctionPa": null,
+      "requiresPlumbing": false,
+      "requiresDrilling": false,
+      "plumbingMaxM": null,
+      "installNote": "288×175×302mm · 저전력 DC 5V · 앱 원격 급식 예약 · 최대할인가 115,200원(쿠폰)",
+      "bestFor": "외출·야근 많은 1인 집사 자동 정량 급식 · 앱 스케줄 제어 · 쿠폰가 11.5만",
+      "tradeoff": "습식·동결건조 대알갱이 사료는 걸림 여부를 상세페이지 권장 크기와 대조 필요"
     }
   ]
 }

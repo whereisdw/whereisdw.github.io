@@ -139,7 +139,7 @@ function applyUrlParams() {
   }
 
   const cat = qs.get('cat');
-  if (cat && ['all', 'heater', 'humidifier', 'disposer', 'mat', 'baby', 'pet', 'dishwasher', 'kimchi', 'laundry', 'robot', 'stick'].includes(cat)) state.cat = cat;
+  if (cat && ['all', 'heater', 'humidifier', 'disposer', 'mat', 'ricecooker', 'coffee', 'airpurifier', 'baby', 'pet', 'dishwasher', 'kimchi', 'laundry', 'robot', 'stick'].includes(cat)) state.cat = cat;
   const h = qs.get('housing');
   if (h && ['renter', 'owner'].includes(h)) state.housing = h;
   const pl = qs.get('plumbing');
