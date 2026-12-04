@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>사기 전 노트 (Picknote) — 우리 집 3D 치수·설치 10초 검증기</title>
-  <meta name="description" content="식기세척기·김치냉장고·세탁건조기·로봇청소기 사기 전, 우리 집 가로·깊이·높이·수전·예산 조건으로 10초 만에 설치 가능 여부를 검증하고 공식 스토어를 비교하세요.">
+  <meta name="naver-site-verification" content="9ff2d4d61c4e5f095ddf558d286bec88e35dd63d">
+  <title>사기 전 노트 (Picknote) — 실패 없는 가전 10초 실측·특가 비교</title>
+  <meta name="description" content="욕실 온풍기·가열식 가습기·음식물처리기·카본매트·식기세척기·김치냉장고 사기 전, 우리 집 가로·깊이·높이·소비전력·반품비까지 10초 만에 검증하고 공식 스토어 특가를 비교하세요.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="사기 전 노트 (Picknote) — 우리 집 3D 치수·설치 10초 검증기">
-  <meta property="og:description" content="공식 제공고시·KC·3면 실측 CAD 도면 기반 우리 집 맞춤 가전 10초 진단기">
+  <meta property="og:title" content="사기 전 노트 (Picknote) — 실패 없는 가전 10초 실측·특가 비교">
+  <meta property="og:description" content="공식 제공고시·KC·3면 건축 CAD 도면 기반 우리 집 맞춤 가전 10초 검증 스튜디오">
   <meta property="og:url" content="https://whereisdw.github.io/">
   <link rel="canonical" href="https://whereisdw.github.io/">
   <link rel="stylesheet" href="styles.css">
@@ -15,11 +16,11 @@
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    "name": "사기 전 노트 (Picknote Decision OS)",
+    "name": "사기 전 노트 (Picknote)",
     "url": "https://whereisdw.github.io/",
     "applicationCategory": "ShoppingApplication",
     "operatingSystem": "Web",
-    "description": "공식 스토어 제공고시·KC 인증·제조사 mm 치수 기반 우리 집 가전 3D 설치 적합성 10초 검증기"
+    "description": "공식 브랜드스토어 제공고시·KC 인증·제조사 mm 치수 기반 우리 집 가전 3D 설치 적합성·유지비 검증 도구"
   }
   </script>
 </head>
@@ -27,47 +28,148 @@
   <div class="disclosure-bar no-print">
     <div class="wrap">
       <span id="disclosureTop">이 페이지는 네이버 쇼핑 커넥트 활동의 일환으로, 링크를 통한 판매 발생 시 수수료를 제공받습니다.</span>
-      <a class="shop-pill" href="https://cshop.naver.com/picknote_home" target="_blank" rel="noopener noreferrer">크리에이터 샵 모음 보기 ↗</a>
+      <a class="shop-pill" href="https://cshop.naver.com/picknote_home" target="_blank" rel="noopener noreferrer">크리에이터 샵 25종 전체 특가 ↗</a>
     </div>
   </div>
 
-  <header class="hero no-print">
-    <div class="wrap">
-      <div class="hero-top">
-        <div>
-          <div class="eyebrow">공식 스토어 제공고시 · KC 인증 대조 · 17종 검증 완료</div>
-          <h1>사기 전 10초,<br>우리 집 가로·깊이·높이부터 대조하세요</h1>
-          <p class="hero-sub">스펙표만 보면 다 비슷하지만 <strong>가열식 가습기 900W vs 462W·식세기 30mm·틈새 폭 23.2cm·반품비 20만 원 고시</strong>에서 정답이 갈립니다.</p>
-        </div>
-        <div class="hero-cta-box">
-          <a class="btn btn-primary" href="https://cshop.naver.com/picknote_home" target="_blank" rel="noopener noreferrer">네이버 크리에이터 샵 바로가기</a>
-          <button class="btn btn-secondary" type="button" data-jump="tab-planner">이사·혼수 패키지 계산</button>
-        </div>
+  <nav class="topnav no-print" aria-label="주 탐색">
+    <div class="wrap topnav-inner">
+      <a class="brand-lockup" href="./">
+        <span class="brand-mark" aria-hidden="true">PN</span>
+        <span class="brand-text">
+          <span class="brand-name">사기 전 노트</span>
+          <span class="brand-sub">Picknote Spec Studio</span>
+        </span>
+      </a>
+
+      <div class="nav-search">
+        <span class="nav-search-icon" aria-hidden="true">⌕</span>
+        <input id="globalSearchInput" type="search" placeholder="모델명·키워드 검색 (예: 바툼, 6L, 미닉스, 815mm)" aria-label="모델명 및 키워드 검색">
+        <button id="clearSearchBtn" class="nav-search-clear" type="button" aria-label="검색어 지우기">✕</button>
       </div>
 
-      <nav class="tabs" aria-label="Picknote 기능 선택">
-        <button class="tab-btn active" type="button" data-tab="tab-fit">1. 10초 3D 공간 진단</button>
-        <button class="tab-btn" type="button" data-tab="tab-scale">2. 3면 실측 도면 · 유지비 비교</button>
-        <button class="tab-btn" type="button" data-tab="tab-planner">3. 혼수·이사 패키지 &amp; Pro/제휴</button>
-      </nav>
+      <div class="nav-actions">
+        <button id="favFilterBtn" class="nav-pill-btn" type="button" aria-pressed="false">
+          <span>★ 찜</span><span class="nav-count" id="navFavCount">0</span>
+        </button>
+        <button id="navBundleBtn" class="nav-pill-btn" type="button">
+          <span>패키지</span><span class="nav-count" id="navBundleCount">2</span>
+        </button>
+        <a class="btn btn-primary btn-sm" href="https://cshop.naver.com/picknote_home" target="_blank" rel="noopener noreferrer">공식 샵 ↗</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero no-print">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Official Spec Audit · 25 Models Verified</div>
+          <h1>사기 전 10초,<br>반품 없는 가전 한 대만 고르세요</h1>
+          <p class="hero-sub">상세페이지 마케팅 문구 대신 <strong>공식 제공고시 치수·소비전력·단순변심 반품비</strong>만 나란히 대조했습니다. 오늘 바로 사는 겨울 특가부터 신축·이사 빌트인 치수까지 한 화면에서 결정하세요.</p>
+
+          <div class="hero-metrics">
+            <div class="hero-metric">
+              <strong>25종</strong>
+              <span>공식 스토어 고시 대조</span>
+            </div>
+            <div class="hero-metric">
+              <strong>10개 비교</strong>
+              <span>3면 실측 CAD · 전기요금</span>
+            </div>
+            <div class="hero-metric">
+              <strong>12.9만+</strong>
+              <span>교차 확인 실구매 리뷰</span>
+            </div>
+          </div>
+
+          <div class="hero-cta-box">
+            <a class="btn btn-primary" href="https://cshop.naver.com/picknote_home" target="_blank" rel="noopener noreferrer">네이버 크리에이터 샵 25종 보기 ↗</a>
+            <button class="btn btn-secondary" type="button" data-jump="tab-scale">3면 CAD 도면 비교 열기</button>
+          </div>
+        </div>
+
+        <aside class="finder-panel" aria-label="상황별 3초 맞춤 추천">
+          <div class="finder-head">
+            <h2>지금 어떤 상황인가요?</h2>
+            <span>누르면 바로 비교표로 이동</span>
+          </div>
+          <div class="situation-grid" id="situationGrid">
+            <button class="situation-btn" type="button" data-situation="bathroom">
+              <span class="sit-tag">오늘출발 -46%</span>
+              <strong>화장실이 너무 추워요</strong>
+              <span>바툼 2,000W vs 신일 IPX4</span>
+            </button>
+            <button class="situation-btn" type="button" data-situation="humidifier">
+              <span class="sit-tag">겨울 아기방 1위</span>
+              <strong>가열식 가습기 고민 중</strong>
+              <span>끌리젠 6L vs 에어메이드 vs 주코</span>
+            </button>
+            <button class="situation-btn" type="button" data-situation="disposer">
+              <span class="sit-tag">리뷰 4.8만 건</span>
+              <strong>음식물 냄새 없애고 싶어요</strong>
+              <span>미닉스 3L vs 쿠쿠 2L vs 린클</span>
+            </button>
+            <button class="situation-btn" type="button" data-situation="mat">
+              <span class="sit-tag">6만 원대 ~ -52%</span>
+              <strong>침대가 차가워 매트 필요</strong>
+              <span>한일 6.9만 vs 쿠쿠 DC 20만</span>
+            </button>
+            <button class="situation-btn" type="button" data-situation="kitchen">
+              <span class="sit-tag">반품비 20만 주의</span>
+              <strong>식세기·김치장 자리 재기</strong>
+              <span>815 vs 845mm · 폭 23.2cm 차</span>
+            </button>
+            <button class="situation-btn" type="button" data-situation="moving">
+              <span class="sit-tag">패키지 절약 계산</span>
+              <strong>이사·혼수 여러 대 비교</strong>
+              <span>합산 할인가 · A4 실측 리포트</span>
+            </button>
+          </div>
+        </aside>
+      </div>
+
+      <div class="tabs-wrap">
+        <nav class="tabs" aria-label="Picknote 작업 모드">
+          <button class="tab-btn active" type="button" data-tab="tab-fit">1. 특가 · 3D 공간 진단</button>
+          <button class="tab-btn" type="button" data-tab="tab-scale">2. 3면 CAD · 전기요금</button>
+          <button class="tab-btn" type="button" data-tab="tab-planner">3. 패키지 · Pro 리포트</button>
+        </nav>
+        <div class="hot-links">
+          <a class="chip" href="compare/bathroom-heater/">욕실 온풍기 ↗</a>
+          <a class="chip" href="compare/heated-humidifier/">가열식 가습기 ↗</a>
+          <a class="chip" href="compare/food-waste-disposer/">음식물처리기 ↗</a>
+          <a class="chip" href="compare/carbon-mat/">카본매트 ↗</a>
+        </div>
+      </div>
     </div>
   </header>
 
   <main class="wrap no-print">
-    <!-- Tab 1: 3D House-Fit Diagnostic -->
-    <section id="tab-fit" class="panel active" aria-label="10초 3D 공간 진단">
+    <!-- Tab 1: Curated Hot Deals + 3D House-Fit Diagnostic -->
+    <section id="tab-fit" class="panel active" aria-label="특가 및 10초 3D 공간 진단">
       <div class="hot-section">
         <div class="hot-head">
-          <h2>12월 바로 사는 겨울·이사 검증 특가 <span class="hot-sub-pill">리뷰 1,076~4,488건 · 공식 스토어 직결</span></h2>
-          <a class="btn btn-secondary btn-sm" href="compare/heated-humidifier/">가열식 가습기 3종 비교표 보기 →</a>
+          <div>
+            <div class="hot-kicker">December Immediate Picks</div>
+            <h2>오늘 바로 사는 12월 최저가·고리뷰 TOP 6</h2>
+          </div>
+          <div class="hot-links">
+            <a class="btn btn-secondary btn-sm" href="compare/bathroom-heater/">욕실 온풍기 비교표</a>
+            <a class="btn btn-secondary btn-sm" href="compare/heated-humidifier/">가습기 3종 비교표</a>
+            <a class="btn btn-secondary btn-sm" href="compare/food-waste-disposer/">음처기 3대장 비교표</a>
+          </div>
         </div>
         <div id="winterHotStrip" class="hot-grid"></div>
       </div>
 
       <div class="card" style="margin-bottom: 22px;">
         <div class="chips" id="catChips" role="group" aria-label="카테고리 필터">
-          <button class="chip active" type="button" data-cat="all">전체 보기 (17종)</button>
+          <button class="chip active" type="button" data-cat="all">전체 보기 (25종)</button>
+          <button class="chip" type="button" data-cat="heater">욕실·미니 온풍기 (3종)</button>
           <button class="chip" type="button" data-cat="humidifier">가열식 가습기 (3종)</button>
+          <button class="chip" type="button" data-cat="disposer">음식물처리기 (3종)</button>
+          <button class="chip" type="button" data-cat="mat">겨울 카본매트 (2종)</button>
           <button class="chip" type="button" data-cat="dishwasher">식기세척기 (2종)</button>
           <button class="chip" type="button" data-cat="kimchi">김치냉장고 (2종)</button>
           <button class="chip" type="button" data-cat="laundry">세탁·건조기 (5종)</button>
@@ -76,10 +178,12 @@
         </div>
 
         <div class="preset-block">
-          <span class="preset-label">자주 묻는 설치 환경 빠른 선택:</span>
+          <span class="preset-label">자주 묻는 설치 환경 빠른 선택</span>
           <div class="chips preset-chips" id="presetChips" role="group" aria-label="집 구조 프리셋">
-            <button class="chip chip-preset active" type="button" data-preset="free">자유 공간 (기본 105×95×205)</button>
+            <button class="chip chip-preset active" type="button" data-preset="free">자유 공간 (105×95×205)</button>
+            <button class="chip chip-preset" type="button" data-preset="bath-heater">욕실 벽걸이 온풍기 (40×25×40)</button>
             <button class="chip chip-preset" type="button" data-preset="nursery-humidifier">아기방 협탁 가습기 (35×35×45)</button>
+            <button class="chip chip-preset" type="button" data-preset="narrow-disposer">좁은 주방 음처기 (25×45×50)</button>
             <button class="chip chip-preset" type="button" data-preset="sink-dw">싱크대 하부장 식세기 (60×60×82)</button>
             <button class="chip chip-preset" type="button" data-preset="kimchi-slot">김치냉장고 틈새장 (75×70×185)</button>
             <button class="chip chip-preset" type="button" data-preset="laundry-window">세탁실 창문 아래 (80×95×115)</button>
@@ -90,11 +194,11 @@
         <div class="control-grid">
           <div class="field">
             <label for="maxWidthRange">설치 가능 가로 폭 <span id="maxWidthVal">105 cm</span></label>
-            <input id="maxWidthRange" type="range" min="30" max="150" step="1" value="105">
+            <input id="maxWidthRange" type="range" min="20" max="150" step="1" value="105">
           </div>
           <div class="field">
             <label for="maxDepthRange">설치 가능 깊이 <span id="maxDepthVal">95 cm</span></label>
-            <input id="maxDepthRange" type="range" min="30" max="120" step="1" value="95">
+            <input id="maxDepthRange" type="range" min="20" max="120" step="1" value="95">
           </div>
           <div class="field">
             <label for="maxHeightRange">설치 가능 높이 <span id="maxHeightVal">205 cm</span></label>
@@ -117,15 +221,15 @@
           </div>
           <div class="field">
             <label for="budgetRange">1개당 최대 예산 <span id="budgetVal">350만 원</span></label>
-            <input id="budgetRange" type="range" min="30" max="360" step="10" value="350">
+            <input id="budgetRange" type="range" min="10" max="360" step="5" value="350">
           </div>
         </div>
 
         <div class="fit-toolbar">
           <div class="fit-counts" id="fitSummaryCounts">계산 중...</div>
           <div class="toolbar-btns">
-            <button id="copyShareUrlBtn" class="btn btn-secondary btn-sm" type="button">내 집 조건 공유 링크 복사 (카톡/가족)</button>
-            <button id="printReportBtn" class="btn btn-primary btn-sm" type="button">A4 실측 리포트 인쇄 / PDF</button>
+            <button id="copyShareUrlBtn" class="btn btn-secondary btn-sm" type="button">내 집 조건 링크 복사</button>
+            <button id="printReportBtn" class="btn btn-primary btn-sm" type="button">A4 실측 리포트 PDF</button>
           </div>
         </div>
       </div>
@@ -133,12 +237,12 @@
       <div id="fitResults" class="results-grid"></div>
     </section>
 
-    <!-- Tab 2: 3-View Interactive CAD SVG Comparator -->
+    <!-- Tab 2: 3-View Architectural CAD Studio & Electricity Simulator -->
     <section id="tab-scale" class="panel" aria-label="3면 실측 도면 비교">
       <div class="card">
         <div class="chips" id="compareChips" role="group" aria-label="인기 비교 세트 선택"></div>
-        <h2 id="cmpTitle" style="margin: 6px 0 4px; font-size: 21px;"></h2>
-        <p id="cmpSubtitle" style="margin: 0 0 14px; color: var(--muted); font-size: 14.5px;"></p>
+        <h2 id="cmpTitle" style="margin: 6px 0 6px; font-size: 22px; letter-spacing: -0.025em;"></h2>
+        <p id="cmpSubtitle" style="margin: 0 0 16px; color: var(--muted); font-size: 14.5px;"></p>
 
         <div class="verdict-banner" id="cmpVerdict"></div>
 
@@ -156,6 +260,18 @@
 
         <div class="svg-wrap">
           <svg id="scaleSvg" viewBox="0 0 760 315" width="100%" style="max-width: 760px; display: block; margin: 0 auto;" role="img" aria-label="3면 실측 비례 CAD 도면"></svg>
+        </div>
+
+        <div class="elec-sim" id="elecSimBox" style="display: none;">
+          <div class="elec-sim-head">
+            <h3>우리 집 하루 사용시간 기준 월 전기요금 참고 시뮬레이터</h3>
+            <span style="font-size:12px; color:var(--subtle);">주택용 2단계 추정 215원/kWh · 실제는 보온/습도 전환 시 감소</span>
+          </div>
+          <div class="field">
+            <label for="dailyHoursRange">하루 가동 시간 <span id="dailyHoursVal">8시간</span></label>
+            <input id="dailyHoursRange" type="range" min="0.5" max="14" step="0.5" value="8">
+          </div>
+          <div class="elec-sim-grid" id="elecSimGrid"></div>
         </div>
 
         <div class="tco-box" id="cmpTcoBox"></div>
@@ -181,28 +297,28 @@
     <section id="tab-planner" class="panel" aria-label="혼수 이사 패키지 및 Picknote Pro">
       <div class="planner-layout">
         <div class="card">
-          <h2 style="margin: 0 0 6px; font-size: 20px;">우리 집 가전 패키지 조합하기</h2>
-          <p style="margin: 0 0 16px; color: var(--muted); font-size: 14px;">같이 살 가전을 고르면 합산 할인가와 현재 집 치수 기준 감지된 설치 리스크·체크리스트가 바로 나옵니다.</p>
+          <h2 style="margin: 0 0 6px; font-size: 20px; letter-spacing: -0.025em;">우리 집 가전 패키지 조합하기</h2>
+          <p style="margin: 0 0 16px; color: var(--muted); font-size: 14px;">같이 살 가전을 고르면 합산 할인가와 현재 집 치수 기준 감지된 설치 리스크·체크리스트가 바로 계산됩니다.</p>
           <div id="bundleList"></div>
         </div>
 
         <div class="card" style="height: fit-content;">
-          <h3 style="margin: 0 0 12px; font-size: 18px;">예상 총액 &amp; 설치 체크리스트</h3>
-          <div style="background: var(--surface-soft); border-radius: 12px; padding: 14px; margin-bottom: 14px; font-variant-numeric: tabular-nums;">
+          <h3 style="margin: 0 0 12px; font-size: 18px; letter-spacing: -0.02em;">예상 총액 &amp; 설치 체크리스트</h3>
+          <div style="background: var(--surface-tint); border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin-bottom: 14px;">
             <div style="display:flex; justify-content:space-between; font-size:13.5px; color:var(--muted);">
               <span>선택 품목 수</span><strong id="bundleCount">0개</strong>
             </div>
             <div style="display:flex; justify-content:space-between; font-size:13.5px; color:var(--muted); margin-top:6px;">
-              <span>정가 합계 대비 절약</span><strong id="bundleSaved" style="color:var(--ok);">0원</strong>
+              <span>정가 합계 대비 절약</span><strong id="bundleSaved" style="color:var(--deal);">0원</strong>
             </div>
-            <div style="display:flex; justify-content:space-between; font-size:20px; font-weight:800; margin-top:10px; padding-top:10px; border-top:1px solid var(--line);">
+            <div style="display:flex; justify-content:space-between; font-size:21px; font-weight:800; margin-top:10px; padding-top:10px; border-top:1px solid var(--line);">
               <span>공식 스토어 합산가</span><strong id="bundleTotal" style="color:var(--accent);">0원</strong>
             </div>
           </div>
 
           <div id="bundleRiskBox" class="risk-summary-box"></div>
 
-          <h4 style="margin: 0 0 8px; font-size: 14px;">이사·설치 전 필수 실측 체크리스트</h4>
+          <h4 style="margin: 0 0 8px; font-size: 13.5px; color: var(--ink-2);">이사·설치 전 필수 실측 체크리스트</h4>
           <ul id="bundleChecklist" style="margin: 0 0 14px; padding-left: 18px; font-size: 13.5px; color: var(--ink);"></ul>
 
           <div style="display: flex; flex-direction: column; gap: 8px;">
@@ -224,7 +340,7 @@
 
         <div class="pro-grid">
           <div>
-            <div class="eyebrow" id="proEyebrow" style="background: rgba(59,130,246,0.2); color:#93c5fd; border-color: rgba(147,197,253,0.35);">Picknote Pro 사전 신청 · 이사/신축/혼수 전용</div>
+            <div class="eyebrow" id="proEyebrow" style="color: #f3d285;">Picknote Pro 사전 신청 · 이사/신축/혼수 전용</div>
             <h3 id="proHeading">도면·싱크대·다용도실 사진만 보내면 치수 간섭·반품 위약금 리스크를 24시간 내 리포트로 점검해 드립니다</h3>
             <p id="proDesc">걸레받이 리폼 누락·창문 높이 간섭·단독 콘센트 미비로 인한 반품비(최대 20만 원)와 추가 시공비를 막는 1:1 공간·고시 검증 리포트입니다(얼리버드 ₩29,000).</p>
             <ul class="pro-list" id="proBullets">
@@ -245,32 +361,40 @@
           </div>
 
           <div class="pro-cta-col">
-            <a id="mailtoProBtn" class="btn btn-primary" href="mailto:picknote.channel@gmail.com" style="background:#2563eb;">이메일로 신청 내용 바로 열기 ↗</a>
-            <button id="copyProBtn" class="btn btn-secondary" type="button" style="background:rgba(255,255,255,0.12); color:#ffffff; border-color:rgba(255,255,255,0.28);">작성된 신청서 클립보드 복사</button>
-            <a class="btn btn-secondary" href="https://cshop.naver.com/picknote_home" target="_blank" rel="noopener noreferrer" style="background:rgba(255,255,255,0.06); color:#e2e8f0; border-color:rgba(255,255,255,0.2);">검증 가전 13종 먼저 살펴보기 ↗</a>
+            <a id="mailtoProBtn" class="btn btn-deal" href="mailto:picknote.channel@gmail.com">이메일로 신청 내용 바로 열기 ↗</a>
+            <button id="copyProBtn" class="btn btn-secondary" type="button" style="background:rgba(255,255,255,0.08); color:#f5f2eb; border-color:rgba(255,255,255,0.2);">작성된 신청서 클립보드 복사</button>
+            <a class="btn btn-secondary" href="https://cshop.naver.com/picknote_home" target="_blank" rel="noopener noreferrer" style="background:rgba(255,255,255,0.04); color:#cfc9be; border-color:rgba(255,255,255,0.14);">검증 가전 25종 먼저 살펴보기 ↗</a>
           </div>
         </div>
       </section>
     </section>
   </main>
 
-  <!-- Printable A4 Report (hidden on screen, rendered cleanly in @media print) -->
+  <!-- Printable A4 Architectural Spec Report -->
   <section id="printReport" class="print-only" aria-label="A4 실측 체크 리포트"></section>
+
+  <!-- Floating Persistent Bottom Comparison Dock -->
+  <div class="floating-dock no-print" id="floatingDock" aria-label="선택 상품 빠른 이동">
+    <div class="dock-info">
+      <strong id="dockTitle">패키지 2개 선택됨 · 공식 스토어 직결</strong>
+      <span id="dockSub">네이버 크리에이터 샵 25종 특가</span>
+    </div>
+    <div class="dock-actions">
+      <button class="btn btn-secondary btn-sm" id="dockOpenPlannerBtn" type="button" style="background:rgba(255,255,255,0.1); color:#fff; border-color:rgba(255,255,255,0.2);">패키지 보기</button>
+      <a class="btn btn-deal btn-sm" href="https://cshop.naver.com/picknote_home" target="_blank" rel="noopener noreferrer">공식 샵 ↗</a>
+    </div>
+  </div>
 
   <footer class="no-print">
     <div class="wrap">
-      <p><strong id="footerBrand">Picknote Decision OS</strong> · 데이터 기준일 <span id="footerDate">2026-12-03</span></p>
+      <p><strong id="footerBrand">사기 전 노트 (Picknote)</strong> · 데이터 기준일 <span id="footerDate">2026-12-04</span></p>
       <p id="footerHonesty"></p>
       <p id="footerDisclosure"></p>
     </div>
   </footer>
 
-  <div class="mobile-sticky-cta no-print" role="region" aria-label="모바일 빠른 구매 바로가기">
-    <a class="btn btn-primary" style="flex:1;" href="https://cshop.naver.com/picknote_home" target="_blank" rel="noopener noreferrer">크리에이터 샵 17종 특가 보기 ↗</a>
-    <button class="btn btn-secondary" type="button" data-jump="tab-scale">도면 비교</button>
-  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <div id="toast" class="toast no-print" role="status" aria-live="polite"></div>
-  <script src="app.js"></script>
+  <script src="app.js" defer></script>
 </body>
 </html>
