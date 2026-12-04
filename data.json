@@ -61,6 +61,9 @@
           "318건 (★4.81)",
           true
         ]
+      ],
+      "altIds": [
+        "hanil-mini-ptc"
       ]
     },
     {
@@ -117,6 +120,9 @@
           "10,936건 (★4.83) · 왕복 1만",
           true
         ]
+      ],
+      "altIds": [
+        "reencle-easy"
       ]
     },
     {
@@ -125,12 +131,12 @@
       "defaultView": "top",
       "badge": "겨울 카본매트 · 쿠쿠 DC vs 한일",
       "title": "쿠쿠 DC 카본매트 싱글(CHM-CA10S) vs 한일의료기 프리즘 탄소매트",
-      "subtitle": "52% 할인 DC 프리미엄(20만 원)과 리뷰 23,222건 6만 원대 가성비 탄소매트(6.9만 원)의 가격·설계 차이 비교",
+      "subtitle": "똑같은 6만 9천 원 탄소매트(한일의료기 vs 이노크아든 70W)와 20만 원 쿠쿠 DC 카본매트, 가로 폭(67.5cm vs 95cm)과 전력·방식이 갈립니다",
       "leftId": "cuckoo-carbon-mat",
       "rightId": "hanil-carbon-mat",
       "youtubeLong": "",
       "youtubeShort": "",
-      "verdict": "DC 어댑터 저전압 설계·쿠쿠 A/S·52% 할인 프리미엄이면 쿠쿠 CHM-CA10S(200,000원 · 리뷰 3,068), 6만 원대 실속·리뷰 23,222건 검증이면 한일의료기 프리즘(69,000원 · ★4.87)",
+      "verdict": "DC 저전압·95cm 넉넉한 싱글 폭·52% 할인이면 쿠쿠 CHM-CA10S(20만), 리뷰 2.3만·평점 4.87 싱글이면 한일의료기 프리즘(6.9만), 70W 초저전력·67.5cm 미니싱글·리뷰 4.5만이면 이노크아든(6.9만)",
       "tcoNote": "두 모델 모두 1인용 싱글 침대·자취방 기준 즉시 설치 가능한 카본/탄소매트이며, 초기 구매가 차이는 131,000원(200,000원 vs 69,000원)입니다.",
       "faq": [
         {
@@ -167,6 +173,120 @@
           "기준 (6만 원대 즉시구매)",
           true
         ]
+      ],
+      "altIds": [
+        "inock-carbon-mat"
+      ]
+    },
+    {
+      "id": "w12-pet-dryroom",
+      "slug": "pet-dryroom",
+      "badge": "반려 가전 · 펫 드라이룸",
+      "title": "페페 펫드라이룸 DR-100PRO vs 디클펫 러브에어 (+듀얼팬 프로)",
+      "subtitle": "19.9만 입문형부터 33.9만 듀얼팬, 47.9만 페페 DR-100PRO까지 — 가격 28만 원 차이에 크기·출력·왕복 반품비(8천 vs 3.4만)가 갈립니다",
+      "leftId": "pepe-dr100-pro",
+      "rightId": "dclpet-loveair",
+      "altIds": [
+        "dclpet-loveair-pro"
+      ],
+      "defaultView": "front",
+      "verdict": "내부 43×50×45cm 넉넉한 공간·960W 안면 무풍·리뷰 2,406건이면 페페 DR-100PRO(47.9만), 20만 원 미만 입문·왕복 반품 8천 원이면 디클펫 러브에어(19.9만), 듀얼 BLDC 팬 빠른 건조·평점 4.89면 디클펫 러브에어 프로(33.9만).",
+      "tcoNote": "거실 한쪽 50×60cm 바닥 면적을 차지하는 중형 가전입니다. 단순변심 왕복 반품비가 페페 DR-100PRO는 34,000원(편도 17,000원), 디클펫은 8,000원(편도 4,000원)으로 4배 이상 차이 나므로 반려견 체중과 거실 자리를 먼저 대조하세요.",
+      "diffRows": [
+        [
+          "판매가 (12-04)",
+          "479,000원 (-46%)",
+          "199,000원 (-47%, 프로 33.9만)",
+          true
+        ],
+        [
+          "크기 · 무게",
+          "500×600×580mm · 13.5kg",
+          "460×483×495mm · 11.3kg(프로)",
+          true
+        ],
+        [
+          "소비전력",
+          "960W (PTC 히터)",
+          "1,100W 듀얼팬(프로 기준)",
+          true
+        ],
+        [
+          "리뷰 · 평점",
+          "2,406건 (★4.86)",
+          "2,211건 (★4.81) / 프로 ★4.89",
+          true
+        ],
+        [
+          "단순반품 고시",
+          "왕복 34,000원 (편도 1.7만)",
+          "왕복 8,000원 (편도 4천)",
+          true
+        ]
+      ],
+      "faq": [
+        {
+          "q": "페페 DR-100PRO와 디클펫 펫드라이룸은 단순 반품비 차이가 얼마나 나나요?",
+          "a": "2026-12-04 공식 스토어 상품정보제공고시 기준 페페 DR-100PRO는 단순변심 왕복 34,000원(편도 17,000원), 디클펫 러브에어·프로는 왕복 8,000원(편도 4,000원)입니다."
+        },
+        {
+          "q": "33.9만 원 디클펫 러브에어 프로는 19.9만 기본형과 무엇이 다른가요?",
+          "a": "러브에어 프로는 듀얼 BLDC 팬(1,100W)·62L 내부·11.3kg 사양으로 리뷰 1,104건 평점 4.89의 빠른 건조 상위 라인입니다."
+        }
+      ]
+    },
+    {
+      "id": "w11-baby-bottle-washer",
+      "slug": "baby-bottle-washer",
+      "badge": "육아 가전 · 젖병세척기",
+      "title": "오르테 4in1 젖병세척기 vs 소베맘 2세대 올인원(SBM-DW01)",
+      "subtitle": "같은 정가 599,000원·같은 25×34×41cm 상판 크기인데 할인가 3~5.5만 원·리뷰 5배(4,147 vs 800)·평점(4.84 vs 4.39)이 갈립니다",
+      "leftId": "orte-bottle-washer",
+      "rightId": "sobemom-bottle-washer",
+      "defaultView": "front",
+      "verdict": "36.9만(멤버십 34.4만)·리뷰 4,147건 ★4.84·무상 A/S 1년·왕복 반품 1만 원이면 오르테 4in1, 빨대노즐 기본 구성과 소베맘 브랜드 생태계면 소베맘 2세대(39.9만). 두 제품 모두 주문 전 최신 개선 부품·제조일자 확인을 권장합니다.",
+      "tcoNote": "두 모델 모두 싱크대 상판 250×340×410mm 공간을 차지해 상부장 아래 높이가 45cm 이상인지 먼저 재야 합니다. 630W 기준 1일 2회(회당 약 1.5h 가정) 사용 시 월 전력 부담은 크지 않으며, 단순변심 왕복 반품비는 오르테 10,000원 vs 소베맘 12,000원입니다.",
+      "diffRows": [
+        [
+          "판매가 (12-04)",
+          "369,000원 (-38%, 멤버십 34.4만)",
+          "399,000원 (-33%)",
+          true
+        ],
+        [
+          "크기 (W×D×H)",
+          "250 × 340 × 410 mm (4.5kg)",
+          "250 × 340 × 410 mm",
+          false
+        ],
+        [
+          "리뷰 · 평점",
+          "4,147건 (★4.84)",
+          "800건 (★4.39)",
+          true
+        ],
+        [
+          "보증 · 반품 고시",
+          "무상 A/S 1년 · 왕복 1.0만 원",
+          "빨대노즐 포함 · 왕복 1.2만 원",
+          true
+        ],
+        [
+          "공통 확인사항",
+          "개선 부품 적용·제조일자 확인",
+          "개선 부품 적용·제조일자 확인",
+          false
+        ]
+      ],
+      "faq": [
+        {
+          "q": "오르테 4in1과 소베맘 2세대 젖병세척기는 크기가 같은데 가격·리뷰 차이가 왜 큰가요?",
+          "a": "2026-12-04 네이버 공식 스토어 기준 둘 다 정가는 599,000원·외형은 250×340×410mm이지만, 오르테는 할인가 369,000원(멤버십 344,000원)·리뷰 4,147건(★4.84)이고 소베맘 2세대는 399,000원·빨대노즐 포함·리뷰 800건(★4.39)입니다."
+        },
+        {
+          "q": "주방 싱크대 위에 올리기 전에 무엇을 먼저 재야 하나요?",
+          "a": "본체 가로 25cm·깊이 34cm·높이 41cm에 뚜껑·배수 호스·상부장 간섭 여유를 더해 높이 최소 45cm, 깊이 40cm 이상인지 줄자로 먼저 확인하세요."
+        }
       ]
     },
     {
@@ -233,6 +353,9 @@
           "4,467건 (★4.84) · 무료배송",
           true
         ]
+      ],
+      "altIds": [
+        "zuko-4l"
       ]
     },
     {
@@ -1285,6 +1408,168 @@
       "installNote": "1인용 싱글 · EMF 전자파 인증 탄소매트 · 리뷰 23,222건(★4.87) · 무료배송",
       "bestFor": "6만 원대 압도적 리뷰 23,222건(★4.87) · 자취/원룸/캠핑 즉시 구매 가성비",
       "tradeoff": "DC 프리미엄 카본매트 대비 부가 제어 기능 단순"
+    },
+    {
+      "id": "inock-carbon-mat",
+      "name": "이노크아든 EMF 카본 탄소매트 미니싱글",
+      "brand": "이노크아든 공식몰",
+      "category": "mat",
+      "categoryLabel": "겨울 카본매트",
+      "price": 69000,
+      "originalPrice": 119000,
+      "discountPct": 42,
+      "priceDate": "2026-12-04",
+      "reviews": 45808,
+      "rating": 4.68,
+      "kc": "HB07144-17031M",
+      "url": "https://naver.me/574zK3sS",
+      "widthMm": 675,
+      "depthMm": 1800,
+      "heightMm": 15,
+      "returnFeeWon": 11000,
+      "robotHeightMm": null,
+      "suctionPa": null,
+      "requiresPlumbing": false,
+      "requiresDrilling": false,
+      "plumbingMaxM": null,
+      "installNote": "70W 초저전력(고시) · 675×1,800mm 미니싱글 · 국산(부산한일, 2026.10 출시) · EMF 인증 · 왕복 반품비 1.1만 원",
+      "bestFor": "리뷰 45,808건 · 70W 초저전력 · 국산(부산한일) 6만 원대 미니싱글",
+      "tradeoff": "가로 67.5cm 미니싱글 규격이라 일반 싱글(95~100cm) 침대에는 폭이 좁게 느껴질 수 있음"
+    },
+    {
+      "id": "orte-bottle-washer",
+      "name": "오르테 4in1 젖병세척기 (세척·살균·건조·보관)",
+      "brand": "오르테 공식 스토어",
+      "category": "baby",
+      "categoryLabel": "육아 젖병세척기",
+      "price": 369000,
+      "originalPrice": 599000,
+      "discountPct": 38,
+      "priceDate": "2026-12-04",
+      "reviews": 4147,
+      "rating": 4.84,
+      "kc": "KC 인증 필(고시)",
+      "url": "https://naver.me/xAf0oYLv",
+      "widthMm": 250,
+      "depthMm": 340,
+      "heightMm": 410,
+      "returnFeeWon": 10000,
+      "robotHeightMm": null,
+      "suctionPa": null,
+      "requiresPlumbing": false,
+      "requiresDrilling": false,
+      "plumbingMaxM": null,
+      "installNote": "630W · 250×340×410mm · 4.5kg · 멤버십 34.4만 · 무상 A/S 1년 · 단순반품 왕복 1만 원",
+      "bestFor": "리뷰 4,147건 ★4.84 · 멤버십 34.4만(-38%) · 무상 A/S 1년 · 가로 25cm 슬림 상판형",
+      "tradeoff": "상부장 아래 높이 45cm+ 확보 필요 및 구매 전 최신 개선 부품·제조일자 확인 권장"
+    },
+    {
+      "id": "sobemom-bottle-washer",
+      "name": "소베맘 25년형 2세대 올인원 젖병세척기 (SBM-DW01)",
+      "brand": "소베맘 공식 스토어",
+      "category": "baby",
+      "categoryLabel": "육아 젖병세척기",
+      "price": 399000,
+      "originalPrice": 599000,
+      "discountPct": 33,
+      "priceDate": "2026-12-04",
+      "reviews": 800,
+      "rating": 4.39,
+      "kc": "KC 전기용품 안전확인 필(고시)",
+      "url": "https://naver.me/x9VfH6QR",
+      "widthMm": 250,
+      "depthMm": 340,
+      "heightMm": 410,
+      "returnFeeWon": 12000,
+      "robotHeightMm": null,
+      "suctionPa": null,
+      "requiresPlumbing": false,
+      "requiresDrilling": false,
+      "plumbingMaxM": null,
+      "installNote": "630W급 · 250×340×410mm · 빨대노즐 포함 · 단순반품 왕복 1.2만 원",
+      "bestFor": "빨대노즐 기본 구성 · 소베맘 육아 가전 라인업 통일",
+      "tradeoff": "오르테 대비 3~5.5만 원 높고 리뷰 800건(★4.39) · 구매 전 개선 부품·제조일자 확인 권장"
+    },
+    {
+      "id": "pepe-dr100-pro",
+      "name": "페페 펫드라이룸 DR-100PRO (소형견 11kg)",
+      "brand": "페페몰 공식 스토어",
+      "category": "pet",
+      "categoryLabel": "반려 펫드라이룸",
+      "price": 479000,
+      "originalPrice": 899000,
+      "discountPct": 46,
+      "priceDate": "2026-12-04",
+      "reviews": 2406,
+      "rating": 4.86,
+      "kc": "XU070232-21002A",
+      "url": "https://naver.me/xZKnZQrO",
+      "widthMm": 500,
+      "depthMm": 600,
+      "heightMm": 580,
+      "returnFeeWon": 34000,
+      "robotHeightMm": null,
+      "suctionPa": null,
+      "requiresPlumbing": false,
+      "requiresDrilling": false,
+      "plumbingMaxM": null,
+      "installNote": "960W PTC · 외부 500×600×580mm(내부 430×500×450mm) · 13.5kg · 왕복 반품비 3.4만 원(고시)",
+      "bestFor": "내부 43×50×45cm 넉넉한 공간 · 안면 무풍 설계 · 리뷰 2,406건 ★4.86 · 46% 할인",
+      "tradeoff": "외부 50×60cm 거실 공간 필요 · 단순변심 왕복 반품비 34,000원(디클펫 대비 4.25배)"
+    },
+    {
+      "id": "dclpet-loveair",
+      "name": "디클펫 펫드라이룸 러브에어 (입문형)",
+      "brand": "디클펫 공식 스토어",
+      "category": "pet",
+      "categoryLabel": "반려 펫드라이룸",
+      "price": 199000,
+      "originalPrice": 379000,
+      "discountPct": 47,
+      "priceDate": "2026-12-04",
+      "reviews": 2211,
+      "rating": 4.81,
+      "kc": "상세설명참조(고시)",
+      "url": "https://naver.me/xYN5fB7J",
+      "widthMm": 460,
+      "depthMm": 480,
+      "heightMm": 495,
+      "returnFeeWon": 8000,
+      "robotHeightMm": null,
+      "suctionPa": null,
+      "requiresPlumbing": false,
+      "requiresDrilling": false,
+      "plumbingMaxM": null,
+      "installNote": "1,000W급 · 19.9만(-47%) · 리뷰 2,211건 ★4.81 · 단순반품 왕복 8,000원(고시)",
+      "bestFor": "20만 원 미만 입문 펫드라이룸 · 리뷰 2,211건 ★4.81 · 왕복 반품비 8천 원 부담 최소화",
+      "tradeoff": "듀얼팬 빠른 건조가 필요하면 상위 모델 러브에어 프로(33.9만) 대조 필요"
+    },
+    {
+      "id": "dclpet-loveair-pro",
+      "name": "디클펫 펫마블 러브에어 프로 (듀얼팬 62L)",
+      "brand": "디클펫 공식 스토어",
+      "category": "pet",
+      "categoryLabel": "반려 펫드라이룸",
+      "price": 339000,
+      "originalPrice": 519000,
+      "discountPct": 34,
+      "priceDate": "2026-12-04",
+      "reviews": 1104,
+      "rating": 4.89,
+      "kc": "상세설명참조(고시)",
+      "url": "https://naver.me/FXnf8ufq",
+      "widthMm": 460,
+      "depthMm": 483,
+      "heightMm": 495,
+      "returnFeeWon": 8000,
+      "robotHeightMm": null,
+      "suctionPa": null,
+      "requiresPlumbing": false,
+      "requiresDrilling": false,
+      "plumbingMaxM": null,
+      "installNote": "1,100W 듀얼 BLDC 팬 · 외부 460×483×495mm · 62L · 11.3kg · 단순반품 왕복 8,000원(고시)",
+      "bestFor": "듀얼 BLDC 팬 빠른 건조 · 리뷰 1,104건 ★4.89 최고 평점 · 왕복 반품비 8천 원",
+      "tradeoff": "19.9만 기본형 대비 14만 원 높음 · 중형견(12kg+)은 내부 크기 실측 필요"
     }
   ]
 }
