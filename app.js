@@ -372,6 +372,7 @@ function renderFitCards() {
 
         <div class="card-actions">
           <a class="btn btn-primary" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">공식 스토어 특가 ↗</a>
+          <button class="btn btn-secondary btn-sm" type="button" data-open-detail="${esc(p.id)}">상세·치수</button>
           ${cmpMatch ? `<button class="btn btn-secondary btn-sm" type="button" data-open-cmp="${esc(cmpMatch.id)}">도면 비교</button>` : ''}
           <button class="btn btn-secondary btn-sm" type="button" data-add-bundle="${esc(p.id)}">${state.bundleIds.has(p.id) ? '담김 ✓' : '+ 패키지'}</button>
         </div>
@@ -381,6 +382,10 @@ function renderFitCards() {
 
   wrap.querySelectorAll('[data-fav-id]').forEach((btn) => {
     btn.addEventListener('click', () => toggleFav(btn.getAttribute('data-fav-id')));
+  });
+
+  wrap.querySelectorAll('[data-open-detail]').forEach((btn) => {
+    btn.addEventListener('click', () => openProductModal(btn.getAttribute('data-open-detail')));
   });
 
   wrap.querySelectorAll('[data-open-cmp]').forEach((btn) => {
@@ -956,7 +961,7 @@ function renderWinterStrip() {
             <span class="hot-card-tag">${esc(tag)}</span>
             <button class="fav-icon-btn ${isFav ? 'is-fav' : ''}" type="button" data-hot-fav="${esc(p.id)}" aria-label="찜하기">${isFav ? '★' : '☆'}</button>
           </div>
-          <div class="hot-card-title">${esc(p.name.split('(')[0].trim())}</div>
+          <button class="hot-card-title-btn hot-card-title" type="button" data-hot-detail="${esc(p.id)}">${esc(p.name.split('(')[0].trim())}</button>
           <div class="hot-card-price-row">
             <span class="hot-card-price">${fmtWon(p.price)}</span>
             <span class="hot-card-orig">${fmtWon(p.originalPrice)}</span>
@@ -966,6 +971,7 @@ function renderWinterStrip() {
         </div>
         <div class="hot-card-actions">
           <a class="btn btn-primary btn-sm" data-product-id="${esc(p.id)}" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">공식 스토어 특가 ↗</a>
+          <button class="btn btn-secondary btn-sm" type="button" data-hot-detail="${esc(p.id)}">상세</button>
           <button class="btn btn-secondary btn-sm" type="button" data-hot-bun="${esc(p.id)}">${inBun ? '담김 ✓' : '+ 담기'}</button>
         </div>
       </div>
@@ -973,6 +979,9 @@ function renderWinterStrip() {
   }).join('');
   host.querySelectorAll('[data-hot-fav]').forEach((b) => {
     b.addEventListener('click', () => toggleFav(b.getAttribute('data-hot-fav')));
+  });
+  host.querySelectorAll('[data-hot-detail]').forEach((b) => {
+    b.addEventListener('click', () => openProductModal(b.getAttribute('data-hot-detail')));
   });
   host.querySelectorAll('[data-hot-bun]').forEach((b) => {
     b.addEventListener('click', () => {
@@ -986,6 +995,173 @@ function renderWinterStrip() {
       renderFitCards();
       if (state.tab === 'tab-planner') renderPlanner();
       updateNavAndDock();
+    });
+  });
+}
+
+let activeModalProductId = null;
+
+function renderProductModalBody(p) {
+  const fit = evaluateFit(p);
+  const body = document.getElementById('detailModalBody');
+  const titleEl = document.getElementById('detailModalTitle');
+  const subEl = document.getElementById('detailModalSub');
+  if (!body || !titleEl || !subEl) return;
+  const isFav = state.favIds.has(p.id);
+  const inBun = state.bundleIds.has(p.id);
+  const cmpMatch = APP_DATA.comparisons.find((c) => c.leftId === p.id || c.rightId === p.id);
+  titleEl.textContent = p.name;
+  subEl.textContent = `${p.brand} · ${p.categoryLabel} · KC ${p.kc}`;
+  body.innerHTML = `
+    <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+      <div class="price-row" style="margin:0;">
+        <span class="price-now">${fmtWon(p.price)}</span>
+        <span class="price-orig">${fmtWon(p.originalPrice)}</span>
+        <span class="discount-badge">-${p.discountPct}%</span>
+      </div>
+      <span class="status-pill pill-${fit.level}" id="modalFitBadge">${esc(fit.label)}</span>
+    </div>
+    <div class="fit-box" style="margin:0;">
+      <strong id="modalFitReason">진단 결과: ${esc(fit.reason)}</strong>
+      <p class="fit-note">추천 대상: ${esc(p.bestFor)}</p>
+      <p class="fit-note">트레이드오프: ${esc(p.tradeoff)}</p>
+      <p class="fit-note">설치 메모: ${esc(p.installNote)}</p>
+    </div>
+    <div class="dialog-spec-grid">
+      <div class="dialog-spec-item"><small>공식 외형 치수 (가로×깊이×높이)</small><strong>${p.widthMm} × ${p.depthMm} × ${p.heightMm} mm</strong></div>
+      <div class="dialog-spec-item"><small>타공 · 급배수 조건</small><strong>${p.requiresDrilling ? '타공·직배수형' : (p.requiresPlumbing ? '급배수 연결' : '무타공 일반형')}</strong></div>
+      <div class="dialog-spec-item"><small>단순변심 반품비</small><strong>${p.returnFeeWon ? fmtWon(p.returnFeeWon) : '판매처 기준 확인'}</strong></div>
+      <div class="dialog-spec-item"><small>실구매 리뷰</small><strong>${p.reviews > 0 ? `${p.reviews.toLocaleString()}건 · ★${p.rating}` : '신모델 · 리뷰 0건'}</strong></div>
+    </div>
+    <div class="dialog-controls">
+      <div class="dialog-controls-title">이 창에서 바로 우리 집 공간 설정 바꾸기 (즉시 재계산)</div>
+      <div class="field">
+        <label for="mWidthRange">가로 폭 <span id="mWidthVal">${state.maxWidthCm} cm</span></label>
+        <input id="mWidthRange" type="range" min="20" max="150" step="1" value="${state.maxWidthCm}">
+      </div>
+      <div class="field">
+        <label for="mDepthRange">깊이 <span id="mDepthVal">${state.maxDepthCm} cm</span></label>
+        <input id="mDepthRange" type="range" min="20" max="120" step="1" value="${state.maxDepthCm}">
+      </div>
+      <div class="field">
+        <label for="mHeightRange">높이 <span id="mHeightVal">${state.maxHeightCm} cm</span></label>
+        <input id="mHeightRange" type="range" min="25" max="220" step="1" value="${state.maxHeightCm}">
+      </div>
+      <div class="field">
+        <label for="mHousingType">주거 조건</label>
+        <select id="mHousingType">
+          <option value="renter" ${state.housing === 'renter' ? 'selected' : ''}>전월세 · 타공 불가</option>
+          <option value="owner" ${state.housing === 'owner' ? 'selected' : ''}>자가 · 타공 검토 가능</option>
+        </select>
+      </div>
+    </div>
+    <div class="dialog-actions">
+      <a class="btn btn-primary btn-sm" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">공식 스토어 특가 ↗</a>
+      <button class="btn btn-secondary btn-sm" type="button" id="modalFavBtn">${isFav ? '★ 찜 해제' : '☆ 찜하기'}</button>
+      <button class="btn btn-secondary btn-sm" type="button" id="modalBunBtn">${inBun ? '패키지 담김 ✓' : '+ 패키지 담기'}</button>
+      ${cmpMatch ? `<button class="btn btn-secondary btn-sm" type="button" id="modalCmpBtn">3면 도면 비교</button>` : ''}
+    </div>
+  `;
+
+  const syncFromModal = () => {
+    syncControlsFromState();
+    renderFitCards();
+    if (state.tab === 'tab-scale') renderScaleComparator();
+    if (state.tab === 'tab-planner') renderPlanner();
+    const updated = evaluateFit(p);
+    const badge = document.getElementById('modalFitBadge');
+    const reason = document.getElementById('modalFitReason');
+    if (badge) { badge.className = `status-pill pill-${updated.level}`; badge.textContent = updated.label; }
+    if (reason) reason.textContent = `진단 결과: ${updated.reason}`;
+  };
+  document.getElementById('mWidthRange')?.addEventListener('input', (e) => {
+    state.maxWidthCm = Number(e.target.value);
+    document.getElementById('mWidthVal').textContent = `${state.maxWidthCm} cm`;
+    syncFromModal();
+  });
+  document.getElementById('mDepthRange')?.addEventListener('input', (e) => {
+    state.maxDepthCm = Number(e.target.value);
+    document.getElementById('mDepthVal').textContent = `${state.maxDepthCm} cm`;
+    syncFromModal();
+  });
+  document.getElementById('mHeightRange')?.addEventListener('input', (e) => {
+    state.maxHeightCm = Number(e.target.value);
+    document.getElementById('mHeightVal').textContent = `${state.maxHeightCm} cm`;
+    syncFromModal();
+  });
+  document.getElementById('mHousingType')?.addEventListener('change', (e) => {
+    state.housing = e.target.value;
+    syncFromModal();
+  });
+  document.getElementById('modalFavBtn')?.addEventListener('click', () => {
+    toggleFav(p.id);
+    renderProductModalBody(p);
+  });
+  document.getElementById('modalBunBtn')?.addEventListener('click', () => {
+    if (state.bundleIds.has(p.id)) state.bundleIds.delete(p.id);
+    else { state.bundleIds.add(p.id); state.dockDismissed = false; }
+    renderWinterStrip();
+    renderFitCards();
+    if (state.tab === 'tab-planner') renderPlanner();
+    updateNavAndDock();
+    renderProductModalBody(p);
+  });
+  document.getElementById('modalCmpBtn')?.addEventListener('click', () => {
+    if (!cmpMatch) return;
+    document.getElementById('detailModal')?.close();
+    state.compareId = cmpMatch.id;
+    explicitViewOverride = false;
+    switchTab('tab-scale');
+    renderScaleComparator();
+    document.querySelector('.tabs-wrap')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+}
+
+function openProductModal(id) {
+  if (!APP_DATA) return;
+  const p = APP_DATA.products.find((x) => x.id === id);
+  const dlg = document.getElementById('detailModal');
+  if (!p || !dlg) return;
+  activeModalProductId = id;
+  renderProductModalBody(p);
+  if (typeof dlg.showModal === 'function') dlg.showModal();
+  else dlg.setAttribute('open', '');
+}
+
+function wireDialogs() {
+  document.querySelectorAll('[data-close-dialog]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const dlg = document.getElementById(btn.getAttribute('data-close-dialog'));
+      if (dlg) typeof dlg.close === 'function' ? dlg.close() : dlg.removeAttribute('open');
+    });
+  });
+  document.querySelectorAll('dialog.inplace-dialog').forEach((dlg) => {
+    dlg.addEventListener('click', (e) => {
+      if (e.target === dlg) typeof dlg.close === 'function' ? dlg.close() : dlg.removeAttribute('open');
+    });
+  });
+  document.querySelectorAll('[data-inplace-about]').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      const dlg = document.getElementById('aboutModal');
+      if (!dlg || typeof dlg.showModal !== 'function') return;
+      e.preventDefault();
+      dlg.showModal();
+    });
+  });
+  document.querySelectorAll('[data-inplace-cat]').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      const cat = a.getAttribute('data-inplace-cat');
+      if (!cat || !APP_DATA) return;
+      const first = APP_DATA.products.find((p) => p.category === cat);
+      if (!first) return;
+      e.preventDefault();
+      state.cat = cat;
+      state.visibleCount = 8;
+      syncControlsFromState();
+      renderFitCards();
+      openProductModal(first.id);
     });
   });
 }
@@ -1008,6 +1184,7 @@ async function init() {
   });
 
   wireEvents();
+  wireDialogs();
   renderWinterStrip();
   updateNavAndDock();
   requestAnimationFrame(() => renderFitCards());
