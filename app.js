@@ -31,8 +31,9 @@ let state = {
   compareId: 'w8-bathroom-heater',
   viewMode: 'front',
   overlayRoom: true,
-  bundleIds: new Set(['batum-heater-4', 'airmade-amh4502']),
-  proMode: 'b2c'
+  bundleIds: new Set(),
+  visibleCount: 8,
+  dockDismissed: false
 };
 
 const ELEC_PROFILES = {
@@ -99,14 +100,17 @@ function updateNavAndDock() {
   const total = picked.reduce((a, b) => a + b.price, 0);
   const orig = picked.reduce((a, b) => a + b.originalPrice, 0);
   const saved = Math.max(0, orig - total);
+  const dock = document.getElementById('floatingDock');
   const dockTitle = document.getElementById('dockTitle');
   const dockSub = document.getElementById('dockSub');
-  if (dockTitle && dockSub) {
+  if (dock && dockTitle && dockSub) {
+    const showDock = picked.length > 0 && state.tab !== 'tab-planner' && !state.dockDismissed;
+    dock.classList.toggle('is-visible', showDock);
     if (picked.length > 0) {
       dockTitle.textContent = `패키지 ${picked.length}종 · ${fmtWon(total)}`;
       dockSub.textContent = `정가 대비 ${fmtWon(saved)} 절약 · 찜 ${state.favIds.size}개 저장됨`;
     } else {
-      dockTitle.textContent = `25종 공식 제공고시 비교 스튜디오`;
+      dockTitle.textContent = `${APP_DATA.products.length}종 공식 제공고시 비교`;
       dockSub.textContent = `원하는 모델을 담아 합산 할인가·설치 리스크 확인`;
     }
   }
@@ -303,14 +307,17 @@ function renderFitCards() {
   if (items.length === 0) {
     wrap.innerHTML = `<div class="card" style="grid-column:1/-1; text-align:center; padding:36px 20px;">
       <strong style="display:block; font-size:16px; margin-bottom:6px;">조건에 맞는 상품이 없습니다</strong>
-      <p style="margin:0 0 14px; color:var(--muted); font-size:13.5px;">검색어나 찜 필터를 초기화하면 검증된 25종 전체를 바로 비교할 수 있습니다.</p>
+      <p style="margin:0 0 14px; color:var(--muted); font-size:13.5px;">검색어나 찜 필터를 초기화하면 대조된 ${APP_DATA.products.length}종 전체를 바로 비교할 수 있습니다.</p>
       <button id="resetEmptyFilterBtn" class="btn btn-secondary btn-sm" type="button">필터 초기화</button>
     </div>`;
+    const lmEmpty = document.getElementById('fitLoadMore');
+    if (lmEmpty) lmEmpty.innerHTML = '';
     const rb = document.getElementById('resetEmptyFilterBtn');
     if (rb) rb.addEventListener('click', () => {
       state.search = '';
       state.favOnly = false;
       state.cat = 'all';
+      state.visibleCount = 8;
       const inp = document.getElementById('globalSearchInput');
       if (inp) inp.value = '';
       document.getElementById('clearSearchBtn')?.classList.remove('show');
@@ -321,7 +328,8 @@ function renderFitCards() {
     return;
   }
 
-  wrap.innerHTML = items.map(({ p, fit }) => {
+  const shownItems = items.slice(0, state.visibleCount);
+  wrap.innerHTML = shownItems.map(({ p, fit }) => {
     const dimText = `${p.widthMm}×${p.depthMm}×${p.heightMm}mm`;
     const revText = p.reviews > 0 ? `리뷰 ${p.reviews.toLocaleString()}건${p.rating ? ` · ★${p.rating}` : ''}` : '신모델 · 리뷰 0건';
     const isFav = state.favIds.has(p.id);
@@ -381,7 +389,7 @@ function renderFitCards() {
       explicitViewOverride = false;
       switchTab('tab-scale');
       renderScaleComparator();
-      window.scrollTo({ top: 180, behavior: 'smooth' });
+      document.querySelector('.tabs-wrap')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   });
 
@@ -389,13 +397,31 @@ function renderFitCards() {
     btn.addEventListener('click', () => {
       const id = btn.getAttribute('data-add-bundle');
       if (state.bundleIds.has(id)) state.bundleIds.delete(id);
-      else state.bundleIds.add(id);
+      else {
+        state.bundleIds.add(id);
+        state.dockDismissed = false;
+      }
       renderFitCards();
-      renderPlanner();
-      renderPrintReport();
+      renderWinterStrip();
+      if (state.tab === 'tab-planner') renderPlanner();
+      updateNavAndDock();
       showToast(state.bundleIds.has(id) ? '패키지에 담았습니다' : '패키지에서 뺐습니다');
     });
   });
+
+  const loadMoreWrap = document.getElementById('fitLoadMore');
+  if (loadMoreWrap) {
+    const remaining = items.length - shownItems.length;
+    if (remaining > 0) {
+      loadMoreWrap.innerHTML = `<button id="loadMoreFitBtn" class="btn btn-secondary" type="button">더 보기 (${remaining}종 남음 · 전체 ${items.length}종)</button>`;
+      document.getElementById('loadMoreFitBtn')?.addEventListener('click', () => {
+        state.visibleCount += 12;
+        renderFitCards();
+      });
+    } else {
+      loadMoreWrap.innerHTML = '';
+    }
+  }
 }
 
 function getProjectionDims(p, viewMode) {
@@ -610,59 +636,6 @@ function collectBundleRisks(picked) {
   return risks;
 }
 
-function updateProBox(picked, risks) {
-  const isB2b = state.proMode === 'b2b';
-  document.querySelectorAll('#proModeChips .chip').forEach((c) => {
-    c.classList.toggle('active', c.getAttribute('data-pro-mode') === state.proMode);
-  });
-  document.getElementById('proRiskBadge').textContent = risks.length > 0
-    ? `현재 구성 설치 리스크 ${risks.length}건 감지`
-    : '현재 치수 조건 적합 · 사전 검수 권장';
-
-  if (isB2b) {
-    document.getElementById('proEyebrow').textContent = 'B2B 파트너 제휴 · 인테리어·싱크대 리폼·직배수 시공·대리점';
-    document.getElementById('proHeading').textContent = '우리 집 공간·치수·구매 의향이 검증된 고의도 고객 리드를 제휴 시공·판매점과 연결합니다';
-    document.getElementById('proDesc').textContent = 'Picknote에서 3D 치수 검증을 마친 식기세척기(걸레받이 리폼)·직배수 로봇청소기(타공)·빌트인 가전 고객 문의를 파트너사로 라우팅합니다.';
-    document.getElementById('proBullets').innerHTML = `
-      <li>싱크대 하부장 815/845mm 리폼 · 걸레받이 수평 커팅 의향 고객 연계</li>
-      <li>로봇청소기 직배수 타공·수전 연장(1.5m/6m) 실측 검증 고객 매칭</li>
-      <li>공식 브랜드 대리점·입주박람회 공동구매 프로모션 슬롯 협의</li>
-    `;
-    document.getElementById('proField1Label').textContent = '회사명 · 서비스 지역';
-    document.getElementById('proField1').placeholder = '예: OO싱크대리폼 · 서울/경기 전지역';
-    document.getElementById('proField2Label').textContent = '취급 품목 · 시공 단가/제휴 제안';
-    document.getElementById('proField2').placeholder = '예: 식세기 장 리폼 / 직배수 타공 / 입주 공동구매';
-  } else {
-    document.getElementById('proEyebrow').textContent = 'Picknote Pro 사전 신청 · 이사/신축/혼수 전용';
-    document.getElementById('proHeading').textContent = '도면·싱크대·다용도실 사진만 보내면 치수 간섭·반품 위약금 리스크를 24시간 내 리포트로 점검해 드립니다';
-    document.getElementById('proDesc').textContent = '걸레받이 리폼 누락·창문 높이 간섭·단독 콘센트 미비로 인한 반품비(최대 20만 원)와 추가 시공비를 막는 1:1 공간·고시 검증 리포트입니다(얼리버드 ₩29,000).';
-    document.getElementById('proBullets').innerHTML = `
-      <li>세탁실 문짝 회전반경(1,410mm) · 창문/선반 높이(1,110mm vs 1,998mm) 간섭 검증</li>
-      <li>싱크대 식기세척기 매립 높이(815mm vs 845mm) · 걸레받이(80mm+) · 직배수 수전 1.5m/6m 진단</li>
-      <li>공식 스토어 상품정보제공고시 · KC 인증 · 단순변심 반품 비용 원문 대조 리포트 제공</li>
-    `;
-    document.getElementById('proField1Label').textContent = '입주/구매 예정일 · 지역';
-    document.getElementById('proField1').placeholder = '예: 2026년 12월 말 · 경기 성남 34평';
-    document.getElementById('proField2Label').textContent = '특이사항 (싱크장·창문·수전 메모)';
-    document.getElementById('proField2').placeholder = '예: 싱크대 걸레받이 9cm, 다용도실 창문 아래 112cm';
-  }
-
-  const f1 = document.getElementById('proField1').value.trim() || '(미입력)';
-  const f2 = document.getElementById('proField2').value.trim() || '(미입력)';
-  const names = picked.map((p) => p.name).join(', ') || '미선택';
-  const subj = isB2b
-    ? '[Picknote B2B] 시공·브랜드 제휴 파트너 문의'
-    : '[Picknote Pro] 1:1 가전 3D 공간 설계 리포트 신청';
-  const body = isB2b
-    ? `유형: B2B 제휴\n회사·지역: ${f1}\n취급·제안: ${f2}\n현재 검토 기준 모델: ${names}`
-    : `유형: B2C Picknote Pro\n입주형태/수전: ${state.housing === 'owner' ? '자가' : '전월세'} / ${state.plumbing}\n입력 공간(W×D×H): ${state.maxWidthCm}×${state.maxDepthCm}×${state.maxHeightCm}cm\n검토 모델: ${names}\n감지된 리스크(${risks.length}건): ${risks.join(' | ') || '없음'}\n입주일·지역: ${f1}\n메모: ${f2}`;
-
-  const mailtoEl = document.getElementById('mailtoProBtn');
-  if (mailtoEl) {
-    mailtoEl.href = `mailto:picknote.channel@gmail.com?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
-  }
-}
-
 function renderPlanner() {
   if (!APP_DATA) return;
   const listWrap = document.getElementById('bundleList');
@@ -677,7 +650,7 @@ function renderPlanner() {
             <div style="font-size:12.5px; color:var(--muted);">${esc(p.categoryLabel)} · 규격 ${p.widthMm}×${p.depthMm}×${p.heightMm}mm</div>
           </div>
         </div>
-        <div style="text-align:right; font-variant-numeric:tabular-nums;">
+        <div class="bundle-price">
           <div style="font-weight:800; font-size:15px;">${fmtWon(p.price)}</div>
           <div style="font-size:12px; color:var(--deal);">정가 대비 -${fmtWon(p.originalPrice - p.price)}</div>
         </div>
@@ -693,7 +666,6 @@ function renderPlanner() {
       renderPlanner();
       renderWinterStrip();
       renderFitCards();
-      renderPrintReport();
       updateNavAndDock();
     });
   });
@@ -725,8 +697,6 @@ function renderPlanner() {
     picked.forEach((p) => checks.push(`[${p.name}] ${p.installNote}`));
   }
   document.getElementById('bundleChecklist').innerHTML = checks.map((c) => `<li style="margin-bottom:6px;">${esc(c)}</li>`).join('');
-
-  updateProBox(picked, risks);
 }
 
 function renderPrintReport() {
@@ -769,23 +739,27 @@ function renderPrintReport() {
   `;
 }
 
+function switchTab(tabId) {
+  state.tab = tabId;
+  document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b.getAttribute('data-tab') === tabId));
+  document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('active', p.id === tabId));
+  if (tabId === 'tab-scale') renderScaleComparator();
+  if (tabId === 'tab-planner') renderPlanner();
+  updateNavAndDock();
+}
+
 function wireEvents() {
-  const switchTab = (tabId) => {
-    state.tab = tabId;
-    document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b.getAttribute('data-tab') === tabId));
-    document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('active', p.id === tabId));
-  };
   document.querySelectorAll('.tab-btn').forEach((b) => b.addEventListener('click', () => switchTab(b.getAttribute('data-tab'))));
   document.querySelectorAll('[data-jump]').forEach((b) => b.addEventListener('click', () => {
     switchTab(b.getAttribute('data-jump'));
-    document.getElementById(b.getAttribute('data-jump')).scrollIntoView({ behavior: 'smooth' });
+    document.querySelector('.tabs-wrap')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }));
 
   document.querySelectorAll('#catChips .chip').forEach((c) => c.addEventListener('click', () => {
     state.cat = c.getAttribute('data-cat');
+    state.visibleCount = 8;
     document.querySelectorAll('#catChips .chip').forEach((x) => x.classList.toggle('active', x === c));
     renderFitCards();
-    renderPrintReport();
   }));
 
   document.querySelectorAll('#presetChips .chip').forEach((c) => c.addEventListener('click', () => {
@@ -794,6 +768,7 @@ function wireEvents() {
     if (!p) return;
     state.preset = key;
     state.cat = p.cat;
+    state.visibleCount = 8;
     state.maxWidthCm = p.w;
     state.maxDepthCm = p.d;
     state.maxHeightCm = p.h;
@@ -802,9 +777,8 @@ function wireEvents() {
     state.budgetWan = p.budget;
     syncControlsFromState();
     renderFitCards();
-    renderScaleComparator();
-    renderPlanner();
-    renderPrintReport();
+    if (state.tab === 'tab-scale') renderScaleComparator();
+    if (state.tab === 'tab-planner') renderPlanner();
   }));
 
   document.querySelectorAll('#viewChips .chip').forEach((v) => v.addEventListener('click', () => {
@@ -822,9 +796,8 @@ function wireEvents() {
     state.preset = '';
     document.querySelectorAll('#presetChips .chip').forEach((x) => x.classList.remove('active'));
     renderFitCards();
-    renderScaleComparator();
-    renderPlanner();
-    renderPrintReport();
+    if (state.tab === 'tab-scale') renderScaleComparator();
+    if (state.tab === 'tab-planner') renderPlanner();
   };
 
   document.getElementById('housingType').addEventListener('change', (e) => { state.housing = e.target.value; onRoomChange(); });
@@ -878,52 +851,15 @@ function wireEvents() {
     catch { showToast('복사 권한이 없어 직접 선택해 주세요.'); }
   });
 
-  document.querySelectorAll('#proModeChips .chip').forEach((c) => c.addEventListener('click', () => {
-    state.proMode = c.getAttribute('data-pro-mode');
-    const picked = APP_DATA.products.filter((p) => state.bundleIds.has(p.id));
-    updateProBox(picked, collectBundleRisks(picked));
-  }));
-  ['proField1', 'proField2'].forEach((id) => {
-    document.getElementById(id).addEventListener('input', () => {
-      const picked = APP_DATA.products.filter((p) => state.bundleIds.has(p.id));
-      updateProBox(picked, collectBundleRisks(picked));
-    });
-  });
-
-  document.getElementById('copyProBtn').addEventListener('click', async () => {
-    const picked = APP_DATA.products.filter((p) => state.bundleIds.has(p.id));
-    const risks = collectBundleRisks(picked);
-    const f1 = document.getElementById('proField1').value.trim() || '(미입력)';
-    const f2 = document.getElementById('proField2').value.trim() || '(미입력)';
-    const tpl = state.proMode === 'b2b'
-      ? [
-          '[Picknote B2B 파트너 제휴 문의]',
-          `- 회사명·지역: ${f1}`,
-          `- 취급 품목·제안: ${f2}`,
-          `- 참고 모델: ${picked.map((p) => p.name).join(', ') || '미선택'}`
-        ].join('\n')
-      : [
-          '[Picknote Pro 1:1 공간·가전 설계 리포트 신청]',
-          `- 입주 형태 / 수전: ${state.housing === 'owner' ? '자가' : '전월세'} / ${state.plumbing}`,
-          `- 실측 공간(가로×깊이×높이): ${state.maxWidthCm}×${state.maxDepthCm}×${state.maxHeightCm} cm`,
-          `- 검토 중 모델: ${picked.map((p) => p.name).join(', ') || '미선택'}`,
-          `- 자동 감지 리스크: ${risks.join(' | ') || '없음'}`,
-          `- 입주일·지역: ${f1}`,
-          `- 특이사항: ${f2}`
-        ].join('\n');
-    try { await navigator.clipboard.writeText(tpl); showToast('신청 양식을 클립보드에 복사했습니다.'); }
-    catch { showToast('클립보드 복사에 실패했습니다.'); }
-  });
-
   switchTab(state.tab);
   syncControlsFromState();
 
-  // v3.0: Global search, Favorites, Situation Finder, Electricity Simulator, Floating Dock
   const sInput = document.getElementById('globalSearchInput');
   const sClear = document.getElementById('clearSearchBtn');
   if (sInput) {
     sInput.addEventListener('input', (e) => {
       state.search = e.target.value;
+      state.visibleCount = 8;
       sClear?.classList.toggle('show', state.search.length > 0);
       if (state.tab !== 'tab-fit') switchTab('tab-fit');
       renderFitCards();
@@ -932,6 +868,7 @@ function wireEvents() {
   if (sClear) {
     sClear.addEventListener('click', () => {
       state.search = '';
+      state.visibleCount = 8;
       if (sInput) sInput.value = '';
       sClear.classList.remove('show');
       renderFitCards();
@@ -939,16 +876,21 @@ function wireEvents() {
   }
   document.getElementById('favFilterBtn')?.addEventListener('click', () => {
     state.favOnly = !state.favOnly;
+    state.visibleCount = 8;
     if (state.tab !== 'tab-fit') switchTab('tab-fit');
     updateNavAndDock();
     renderFitCards();
   });
   const openPlanner = () => {
     switchTab('tab-planner');
-    window.scrollTo({ top: 180, behavior: 'smooth' });
+    document.querySelector('.tabs-wrap')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
   document.getElementById('navBundleBtn')?.addEventListener('click', openPlanner);
   document.getElementById('dockOpenPlannerBtn')?.addEventListener('click', openPlanner);
+  document.getElementById('dockCloseBtn')?.addEventListener('click', () => {
+    state.dockDismissed = true;
+    updateNavAndDock();
+  });
 
   document.getElementById('dailyHoursRange')?.addEventListener('input', (e) => {
     state.dailyHours = Number(e.target.value);
@@ -986,7 +928,7 @@ function wireEvents() {
       }
       switchTab(cfg.tab);
       if (cfg.tab === 'tab-scale') renderScaleComparator();
-      window.scrollTo({ top: 240, behavior: 'smooth' });
+      document.querySelector('.tabs-wrap')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   });
 }
@@ -995,10 +937,10 @@ function renderWinterStrip() {
   const host = document.getElementById('winterHotStrip');
   if (!host || !APP_DATA) return;
   const picks = [
-    ['batum-heater-4', '오늘출발 · 2,000W 욕실 1위'],
-    ['clizen-6l', '6L 대용량 · 내일도착'],
+    ['batum-heater-4', '2,000W · 욕실 벽걸이'],
+    ['clizen-6l', '6L 대용량 · 900W'],
     ['airmade-amh4502', '리뷰 4,467 · 자동건조 60분'],
-    ['zuko-4l', '10만 원대 스텐 40% 특가'],
+    ['zuko-4l', '10만 원대 스텐 가습기'],
     ['minix-max-3l', '리뷰 26,926 · 폭 19.5cm 3L'],
     ['hanil-carbon-mat', '리뷰 23,222 · 6만 원대 매트']
   ];
@@ -1036,11 +978,13 @@ function renderWinterStrip() {
     b.addEventListener('click', () => {
       const id = b.getAttribute('data-hot-bun');
       if (state.bundleIds.has(id)) state.bundleIds.delete(id);
-      else state.bundleIds.add(id);
+      else {
+        state.bundleIds.add(id);
+        state.dockDismissed = false;
+      }
       renderWinterStrip();
       renderFitCards();
-      renderPlanner();
-      renderPrintReport();
+      if (state.tab === 'tab-planner') renderPlanner();
       updateNavAndDock();
     });
   });
@@ -1056,13 +1000,16 @@ async function init() {
   document.getElementById('footerDate').textContent = APP_DATA.meta.updatedAt;
   document.getElementById('footerHonesty').textContent = APP_DATA.meta.honestyNote;
   document.getElementById('footerDisclosure').textContent = APP_DATA.meta.disclosure;
+  document.querySelectorAll('[data-count="products"]').forEach((el) => {
+    el.textContent = String(APP_DATA.products.length);
+  });
+  document.querySelectorAll('[data-count="comparisons"]').forEach((el) => {
+    el.textContent = String(APP_DATA.comparisons.length);
+  });
 
   wireEvents();
   renderWinterStrip();
   renderFitCards();
-  renderScaleComparator();
-  renderPlanner();
-  renderPrintReport();
   updateNavAndDock();
 }
 
