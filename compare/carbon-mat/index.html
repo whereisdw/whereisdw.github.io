@@ -127,7 +127,7 @@
           });
         }
         sl.addEventListener('input', update);
-        update();
+        requestAnimationFrame(update);
       })();
     </script>
     <div class="table-scroll"><table class="diff-table">

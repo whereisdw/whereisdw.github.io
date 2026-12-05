@@ -1009,8 +1009,8 @@ async function init() {
 
   wireEvents();
   renderWinterStrip();
-  renderFitCards();
   updateNavAndDock();
+  requestAnimationFrame(() => renderFitCards());
 }
 
 init().catch((err) => {
