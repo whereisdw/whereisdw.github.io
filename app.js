@@ -1010,28 +1010,34 @@ function renderProductModalBody(p) {
   const isFav = state.favIds.has(p.id);
   const inBun = state.bundleIds.has(p.id);
   const cmpMatch = APP_DATA.comparisons.find((c) => c.leftId === p.id || c.rightId === p.id);
+  const updatedAt = APP_DATA?.meta?.updatedAt || '';
+  const icRuler = '<svg class="dialog-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v10H3z"/><path d="M7 7v3M11 7v2M15 7v3M19 7v2"/></svg>';
+  const icWrench = '<svg class="dialog-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"/></svg>';
+  const icReturn = '<svg class="dialog-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>';
+  const icStar = '<svg class="dialog-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
   titleEl.textContent = p.name;
-  subEl.textContent = `${p.brand} · ${p.categoryLabel} · KC ${p.kc}`;
+  subEl.innerHTML = `${esc(p.brand)} · ${esc(p.categoryLabel)} · <span style="white-space:nowrap;">KC ${esc(p.kc)}</span>`;
   body.innerHTML = `
-    <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
-      <div class="price-row" style="margin:0;">
+    <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px;">
+      <div class="price-row" style="margin:0; gap:6px;">
         <span class="price-now">${fmtWon(p.price)}</span>
         <span class="price-orig">${fmtWon(p.originalPrice)}</span>
         <span class="discount-badge">-${p.discountPct}%</span>
+        ${updatedAt ? `<span class="dialog-meta-date">기준일 ${esc(updatedAt)}</span>` : ''}
       </div>
       <span class="status-pill pill-${fit.level}" id="modalFitBadge">${esc(fit.label)}</span>
     </div>
     <div class="fit-box" style="margin:0;">
       <strong id="modalFitReason">진단 결과: ${esc(fit.reason)}</strong>
       <p class="fit-note">추천 대상: ${esc(p.bestFor)}</p>
-      <p class="fit-note">트레이드오프: ${esc(p.tradeoff)}</p>
+      <p class="fit-note">주의할 점: ${esc(p.tradeoff)}</p>
       <p class="fit-note">설치 메모: ${esc(p.installNote)}</p>
     </div>
     <div class="dialog-spec-grid">
-      <div class="dialog-spec-item"><small>공식 외형 치수 (가로×깊이×높이)</small><strong>${p.widthMm} × ${p.depthMm} × ${p.heightMm} mm</strong></div>
-      <div class="dialog-spec-item"><small>타공 · 급배수 조건</small><strong>${p.requiresDrilling ? '타공·직배수형' : (p.requiresPlumbing ? '급배수 연결' : '무타공 일반형')}</strong></div>
-      <div class="dialog-spec-item"><small>단순변심 반품비</small><strong>${p.returnFeeWon ? fmtWon(p.returnFeeWon) : '판매처 기준 확인'}</strong></div>
-      <div class="dialog-spec-item"><small>실구매 리뷰</small><strong>${p.reviews > 0 ? `${p.reviews.toLocaleString()}건 · ★${p.rating}` : '신모델 · 리뷰 0건'}</strong></div>
+      <div class="dialog-spec-item"><small>${icRuler}공식 외형 치수</small><strong>${p.widthMm}×${p.depthMm}×${p.heightMm}mm</strong></div>
+      <div class="dialog-spec-item"><small>${icWrench}타공·급배수</small><strong>${p.requiresDrilling ? '타공·직배수형' : (p.requiresPlumbing ? '급배수 연결' : '무타공 일반형')}</strong></div>
+      <div class="dialog-spec-item"><small>${icReturn}단순변심 왕복 반품비</small><strong>${p.returnFeeWon ? fmtWon(p.returnFeeWon) : '판매처 기준 확인'}</strong></div>
+      <div class="dialog-spec-item"><small>${icStar}기준일 스토어 리뷰</small><strong>${p.reviews > 0 ? `${p.reviews.toLocaleString()}건 · ★${p.rating}` : '신모델 · 리뷰 0건'}</strong></div>
     </div>
     <div class="dialog-controls">
       <div class="dialog-controls-title">이 창에서 바로 우리 집 공간 설정 바꾸기 (즉시 재계산)</div>

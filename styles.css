@@ -168,12 +168,13 @@ html, body {
 }
 .nav-search-icon {
   position: absolute;
-  left: 12px;
+  left: 11px;
   top: 50%;
   transform: translateY(-50%);
-  color: var(--subtle);
+  color: var(--accent);
   pointer-events: none;
-  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
 }
 .nav-search-clear {
   position: absolute;
@@ -213,6 +214,13 @@ html, body {
   transition: all 0.18s var(--ease);
 }
 .nav-pill-btn:hover { border-color: var(--ink); }
+.nav-ic {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  color: var(--accent);
+}
+.nav-pill-btn.active .nav-ic { color: #fff; }
 .nav-pill-btn.active {
   background: var(--accent);
   color: #fff;
@@ -240,13 +248,22 @@ html, body {
 .hero {
   background: var(--bg);
   border-bottom: 1px solid var(--line);
+  padding: 36px 0 40px;
+}
+body.home-page .hero {
+  min-height: calc(100vh - 98px);
+  display: flex;
+  align-items: flex-start;
+  padding: 34px 0 36px;
+}
+.trust-page .hero {
   padding: 28px 0 24px;
 }
 .hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
-  gap: 32px;
-  align-items: end;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.98fr);
+  gap: 36px;
+  align-items: center;
 }
 .eyebrow {
   display: inline-flex;
@@ -274,7 +291,7 @@ h1 {
   color: var(--ink);
 }
 .hero-sub {
-  margin: 0 0 22px;
+  margin: 0 0 26px;
   color: var(--muted);
   font-size: 15.5px;
   line-height: 1.65;
@@ -288,9 +305,9 @@ h1 {
   display: flex;
   flex-wrap: wrap;
   gap: 20px;
-  padding-top: 18px;
+  padding-top: 20px;
   border-top: 1px solid var(--line);
-  margin-bottom: 22px;
+  margin-bottom: 26px;
 }
 .hero-metric {
   display: flex;
@@ -317,14 +334,14 @@ h1 {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  padding: 20px;
+  padding: 24px;
   box-shadow: var(--shadow-sm);
 }
 .finder-head {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 .finder-head h2 {
   margin: 0;
@@ -339,16 +356,24 @@ h1 {
 .situation-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 9px;
+  grid-auto-rows: 1fr;
+  gap: 11px;
 }
 .situation-btn {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 3px;
-  padding: 12px 13px;
+  gap: 5px;
+  padding: 16px 16px;
   border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-tint);
+  color: var(--ink);
+  text-align: left;
+  font-family: inherit;
   height: 100%;
+  cursor: pointer;
+  transition: transform 0.2s var(--ease), border-color 0.2s var(--ease), background 0.2s var(--ease);
 }
 .sit-head {
   display: flex;
@@ -360,14 +385,6 @@ h1 {
   height: 15px;
   color: var(--accent);
   flex-shrink: 0;
-}
-  border-radius: 12px;
-  background: var(--surface-tint);
-  color: var(--ink);
-  text-align: left;
-  font-family: inherit;
-  cursor: pointer;
-  transition: transform 0.2s var(--ease), border-color 0.2s var(--ease), background 0.2s var(--ease);
 }
 .situation-btn:hover {
   transform: translateY(-2px);
@@ -444,10 +461,10 @@ h1 {
 
 /* Segmented Primary Tabs */
 .tabs-wrap {
-  margin-top: 28px;
+  margin-top: 38px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 12px;
   flex-wrap: wrap;
 }
@@ -1551,6 +1568,13 @@ footer p { margin: 5px 0; }
   font-size: 12px;
   justify-content: center;
   text-align: center;
+  gap: 5px;
+}
+.ch-ic {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+  color: var(--accent);
 }
 .trust-nav-row {
   margin-top: 14px;
@@ -1613,14 +1637,20 @@ dialog.inplace-dialog::backdrop {
   font-size: 15px;
   flex-shrink: 0;
 }
+.dialog-close:focus-visible,
+dialog.inplace-dialog :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
 .dialog-body {
   padding: 16px 20px 20px;
   display: grid;
-  gap: 14px;
+  gap: 12px;
 }
 .dialog-spec-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
   gap: 8px;
 }
 .dialog-spec-item {
@@ -1628,17 +1658,35 @@ dialog.inplace-dialog::backdrop {
   border: 1px solid var(--line);
   border-radius: 10px;
   padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  height: 100%;
 }
 .dialog-spec-item small {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 5px;
   font-size: 11.5px;
   color: var(--subtle);
 }
+.dialog-ic {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+  color: var(--accent);
+}
 .dialog-spec-item strong {
   display: block;
-  font-size: 14px;
+  font-size: 13.5px;
+  line-height: 1.38;
   color: var(--ink);
-  margin-top: 2px;
+  margin-top: 3px;
+}
+.dialog-meta-date {
+  font-size: 11.5px;
+  color: var(--subtle);
+  font-weight: 600;
 }
 .dialog-controls {
   background: var(--surface-tint);
@@ -1676,49 +1724,78 @@ dialog.inplace-dialog::backdrop {
 .print-only { display: none; }
 
 @media (max-width: 960px) {
-  .hero-grid { grid-template-columns: 1fr; gap: 22px; }
+  .hero { padding: 24px 0 20px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 20px; }
+  .tabs-wrap { margin-top: 20px; }
   .hot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .control-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .results-grid { grid-template-columns: 1fr; }
   .planner-layout, .pro-grid, .pro-inputs, .elec-sim-grid { grid-template-columns: 1fr; }
   .trust-grid { grid-template-columns: 1fr; }
-  .trust-section a:not(.btn) {
-  color: var(--accent);
-  font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.trust-section a:not(.btn):hover { color: var(--accent-hover); }
-.trust-channels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .trust-channels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 640px) {
   .wrap { padding: 0 16px; }
-  .disclosure-bar { font-size: 11px; padding: 5px 0; }
-  .disclosure-bar .wrap { gap: 6px; }
-  .topnav-inner { flex-wrap: wrap; padding: 8px 16px; gap: 8px; min-height: 54px; }
+  .disclosure-bar { font-size: 11px; line-height: 1.42; padding: 9px 0; }
+  .disclosure-bar .wrap { gap: 4px; }
+  .disclosure-bar .shop-pill { display: none; }
+  .topnav-inner { flex-wrap: wrap; padding: 6px 16px; gap: 6px; min-height: 44px; }
+  .brand-mark { width: 26px; height: 26px; border-radius: 6px; }
+  .brand-name { font-size: 14px; }
+  .brand-sub { font-size: 10.5px; }
   .trust-page .card { background: transparent; border: 0; box-shadow: none; padding: 0; }
-  .trust-page .hero { padding: 14px 0 12px; }
+  .trust-page .hero { padding: 8px 0 6px; }
+  .trust-page .hero h1 { font-size: 18px; margin-bottom: 3px; }
+  .trust-page .hero-sub { font-size: 11.5px; line-height: 1.36; margin-bottom: 0; }
+  .trust-page main { padding: 8px 0 24px; }
+  .trust-grid { gap: 7px; }
+  .trust-section { padding: 10px 12px; border-radius: 12px; }
+  .trust-section h2 { font-size: 13.5px; margin-bottom: 4px; }
+  .trust-section p, .trust-section li { font-size: 12px; line-height: 1.42; }
+  .trust-section ul { padding-left: 15px; }
+  .trust-channels { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 5px; margin-top: 6px; }
+  .trust-channels .btn { font-size: 10px; padding: 4px 4px; min-height: 29px; gap: 3px; white-space: nowrap; }
+  .trust-channels .ch-ic { width: 11px; height: 11px; }
   .nav-search { flex: 1 0 100%; order: 3; max-width: none; width: 100%; }
-  .nav-actions { gap: 6px; }
-  .nav-actions .btn { min-height: 36px; padding: 6px 11px; font-size: 12.5px; }
-  .nav-pill-btn { height: 34px; padding: 0 9px; font-size: 12px; }
-  .hero { padding: 18px 0 16px; }
-  h1 { font-size: 24px; margin-bottom: 8px; }
-  .hero-sub { font-size: 14px; margin-bottom: 14px; }
-  .hero-cta-box { gap: 8px; }
-  .hero-cta-box .btn { min-height: 40px; padding: 8px 13px; font-size: 13px; }
-  .hero-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-  .hero-metric strong { font-size: 16px; }
-  .hero-metric span { font-size: 11.5px; }
+  .nav-search input { height: 32px; font-size: 12.5px; padding: 0 30px 0 32px; border-radius: 8px; }
+  .nav-search-icon { left: 10px; font-size: 13px; }
+  .nav-actions { gap: 5px; }
+  .nav-actions .btn { min-height: 32px; padding: 5px 9px; font-size: 12px; }
+  .nav-pill-btn { height: 30px; padding: 0 8px; font-size: 11.5px; gap: 4px; border-radius: 8px; }
+  .nav-ic { width: 12.5px; height: 12.5px; }
+  .nav-count { min-width: 17px; height: 17px; font-size: 10.5px; }
+  .hero { padding: 14px 0 16px; }
+  body.home-page .hero { min-height: calc(100svh - 130px); display: flex; align-items: flex-start; padding: 14px 0 16px; }
+  .hero-grid { gap: 12px; }
+  .eyebrow { margin-bottom: 5px; font-size: 11px; gap: 6px; }
+  .eyebrow::before { width: 16px; }
+  h1 { font-size: 20.5px; line-height: 1.24; margin-bottom: 6px; }
+  .hero-sub { font-size: 12.5px; line-height: 1.45; margin-bottom: 9px; }
+  .hero-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding-top: 8px; margin-bottom: 9px; }
+  .hero-metric strong { font-size: 14.5px; }
+  .hero-metric > span { font-size: 10.5px; line-height: 1.28; }
+  .hero-cta-box { gap: 7px; }
+  .hero-cta-box .btn { min-height: 38px; padding: 6px 11px; font-size: 12.5px; border-radius: 9px; flex: 1 1 auto; }
+  .finder-panel { padding: 12px; border-radius: 14px; }
+  .finder-head { margin-bottom: 8px; }
+  .finder-head h2 { font-size: 14px; }
+  .finder-head span { font-size: 11px; }
+  .situation-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 7px; }
+  .situation-btn { padding: 9px 10px; gap: 3px; border-radius: 10px; }
+  .sit-head { gap: 4px; }
+  .sit-ic { width: 13px; height: 13px; }
+  .situation-btn .sit-tag { font-size: 10px; }
+  .situation-btn strong { font-size: 12px; line-height: 1.28; }
+  .situation-btn span { font-size: 10.5px; line-height: 1.28; }
+  .tabs-wrap { margin-top: 12px; }
   .cmp-quick-picks { margin-top: 10px; gap: 6px; }
   .cmp-quick-pick { font-size: 12px; padding: 6px 9px; min-height: 38px; }
-  .situation-grid { grid-template-columns: 1fr; }
   .hot-grid { grid-template-columns: 1fr; }
   .control-grid { grid-template-columns: 1fr; }
   .card { padding: 18px 16px; }
   .tabs { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); }
-  .tab-btn { padding: 8px 6px; font-size: 12px; text-align: center; }
+  .tab-btn { padding: 7px 4px; font-size: 11.5px; text-align: center; }
   .floating-dock {
     left: 12px;
     right: 12px;
@@ -1731,14 +1808,25 @@ dialog.inplace-dialog::backdrop {
     transform: translateY(0);
   }
   .dock-actions .btn { min-height: 36px; padding: 6px 11px; font-size: 12.5px; }
-  .dialog-spec-grid, .dialog-controls, .trust-section a:not(.btn) {
-  color: var(--accent);
-  font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.trust-section a:not(.btn):hover { color: var(--accent-hover); }
-.trust-channels { grid-template-columns: 1fr; }
+  dialog.inplace-dialog { width: calc(100vw - 16px); max-height: 92vh; border-radius: 16px; }
+  .dialog-head { padding: 11px 14px; gap: 8px; }
+  .dialog-head h2 { font-size: 15.5px; }
+  .dialog-sub { font-size: 11.5px; }
+  .dialog-close { width: 30px; height: 30px; font-size: 13px; }
+  .dialog-body { padding: 10px 14px 16px; gap: 9px; }
+  .dialog-body .fit-box { padding: 9px 11px; font-size: 12px; }
+  .dialog-body .fit-box strong { font-size: 12.5px; }
+  .dialog-body .fit-note { font-size: 11.5px; line-height: 1.38; margin-top: 3px; }
+  .dialog-spec-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .dialog-spec-item { padding: 7px 9px; border-radius: 9px; }
+  .dialog-spec-item small { font-size: 10.5px; gap: 4px; }
+  .dialog-spec-item strong { font-size: 12px; margin-top: 2px; }
+  .dialog-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 10px; padding: 9px 11px; }
+  .dialog-controls-title { font-size: 11.5px; }
+  .dialog-controls .field label { font-size: 11px; margin-bottom: 2px; }
+  .dialog-controls .field select { height: 30px; font-size: 11.5px; padding: 0 6px; }
+  .dialog-actions { gap: 6px; padding-bottom: 2px; }
+  .dialog-actions .btn { min-height: 32px; padding: 5px 10px; font-size: 11.5px; }
 }
 
 @media print {
