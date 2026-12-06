@@ -2252,9 +2252,10 @@
       "requiresPlumbing": false,
       "requiresDrilling": false,
       "plumbingMaxM": null,
-      "installNote": "288×175×302mm · 저전력 DC 5V · 앱 원격 급식 예약 · 최대할인가 115,200원(쿠폰)",
-      "bestFor": "외출·야근 많은 1인 집사 자동 정량 급식 · 앱 스케줄 제어 · 기준일가 11.5만 원",
-      "tradeoff": "습식·동결건조 대알갱이 사료는 걸림 여부를 상세페이지 권장 크기와 대조 필요"
+      "installNote": "288×175×302mm · 저전력 DC 5V · 앱 원격 급식 예약 · 쿠폰·최종가는 링크에서 확인(기준일 2026-12-04)",
+      "bestFor": "외출·야근 많은 1인 집사 자동 정량 급식 · 앱 스케줄 제어 · 쿠폰 적용 최종가는 링크에서 확인(기준일 2026-12-04)",
+      "tradeoff": "습식·동결건조 대알갱이 사료는 걸림 여부를 상세페이지 권장 크기와 대조 필요",
+      "youtubeLong": "https://youtu.be/CtFaI49b-SM"
     }
   ]
 }
