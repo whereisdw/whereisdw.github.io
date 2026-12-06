@@ -353,6 +353,7 @@ function renderFitCards() {
             <span class="price-now">${fmtWon(p.price)}</span>
             <span class="price-orig">${fmtWon(p.originalPrice)}</span>
             <span class="discount-badge">-${p.discountPct}%</span>
+            ${APP_DATA?.meta?.updatedAt ? `<span class="dialog-meta-date">기준일 ${esc(APP_DATA.meta.updatedAt)}</span>` : ''}
           </div>
 
           <div class="spec-pills" style="margin-bottom: 12px;">
@@ -966,6 +967,7 @@ function renderWinterStrip() {
             <span class="hot-card-price">${fmtWon(p.price)}</span>
             <span class="hot-card-orig">${fmtWon(p.originalPrice)}</span>
             <span class="discount-badge">-${p.discountPct}%</span>
+            ${APP_DATA?.meta?.updatedAt ? `<span class="dialog-meta-date">기준일 ${esc(APP_DATA.meta.updatedAt)}</span>` : ''}
           </div>
           <div class="hot-card-meta">리뷰 ${p.reviews.toLocaleString()}건 · ★${p.rating}</div>
         </div>
