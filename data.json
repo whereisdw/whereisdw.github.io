@@ -969,6 +969,75 @@
           true
         ]
       ]
+    },
+    {
+      "id": "cat-litter-box",
+      "slug": "cat-litter-box",
+      "badge": "고양이 자동화장실 · 밀폐 드럼형 vs 오픈형",
+      "title": "펫킷 퓨라맥스 2 프리미엄 vs 쿠쿠 넬로 오픈형 NCL-A6510W 고양이 자동화장실 비교",
+      "subtitle": "밀폐 드럼 76L·499,900원 vs 상단 개방 오픈형·배변통 12L·599,000원 (대안: 495mm 슬림 폭 펄송 라비봇2) · 2026-12-07 브랜드 공식몰 실측",
+      "leftId": "petkit-puramax2-pro",
+      "rightId": "nello-open-a6510w",
+      "altIds": [
+        "purrsong-lavviebot2"
+      ],
+      "defaultView": "front",
+      "verdict": "가격 9.9만 차이, 밀폐 저소음은 퓨라맥스 2가 499,900원(35dB·폭 620mm)이고 개방감·12L 대용량 배변통은 넬로 오픈형이 599,000원이며 좁은 폭 495mm·자동 모래 보충은 라비봇2가 맞습니다.",
+      "tcoNote": "2026-12-07 브랜드 공식몰 판매가 기준입니다. 3종 모두 무료배송이나 가전 특성상 모래 투입·개봉 사용 후에는 단순 변심 반품이 제한될 수 있으므로, 구매 전 설치 공간(가로·깊이·높이)과 고양이 체중 조건을 먼저 확인하세요.",
+      "diffRows": [
+        [
+          "공식몰 판매가 (2026-12-07)",
+          "499,900원 (소비자가 890,000원 · 44%↓)",
+          "599,000원 (소비자가 799,000원 · 25%↓)",
+          true
+        ],
+        [
+          "구조 · 청소 방식",
+          "밀폐 원통 드럼형 (76L · 스프레이+매트 포함)",
+          "상단 개방 오픈형 (전체 통 65L · 끼임 우려 최소화)",
+          true
+        ],
+        [
+          "외형 치수 (가로×깊이×높이)",
+          "620 × 538 × 552 mm (높이 131mm 더 낮음)",
+          "665 × 655 × 683 mm (바닥 폭 70cm 이상 여유 필요)",
+          true
+        ],
+        [
+          "배변통 용량 · 본체 무게",
+          "배변통 7L · 무게 약 10kg",
+          "배변통 12L (+5L 여유) · 무게 12.5kg",
+          true
+        ],
+        [
+          "소음 · 전원 · 안전",
+          "약 35dB · DC 12V 2A(24W) · xSecure 다중 센서",
+          "DC 12V 2A(최대 약 7W) · 오픈형 구조 · 쿠쿠 공식 A/S",
+          true
+        ],
+        [
+          "배송 · 반품 주의 (공식몰)",
+          "무료배송 · 개봉·사용 시 반품 제한",
+          "무료배송 · 개봉·사용 시 반품 제한",
+          false
+        ]
+      ],
+      "faq": [
+        {
+          "q": "밀폐 드럼형(퓨라맥스 2)과 오픈형(넬로) 중 우리 고양이는 어떤 구조가 맞나요?",
+          "a": "냄새 차단과 약 35dB 저소음, 10만 원 낮은 가격(499,900원)이 우선이면 밀폐 드럼형 퓨라맥스 2가 맞습니다. 반대로 좁은 밀폐 공간에 거부감이 크거나 끼임 우려를 구조적으로 줄이고 싶고 12L 대용량 배변통이 필요하면 상단 개방 오픈형 넬로 NCL-A6510W(599,000원)가 유리합니다."
+        },
+        {
+          "q": "베란다·화장실 앞 공간이 좁은데 가로 폭을 최소 몇 cm 확보해야 하나요?",
+          "a": "공식 외형 치수 기준으로 펄송 라비봇2가 가로 495mm로 가장 좁고, 퓨라맥스 2는 620mm, 넬로 오픈형은 665mm입니다. 전원 어댑터와 사막화 매트 여유를 고려하면 본체 폭보다 최소 5~10cm 넓은 자리를 미리 재고 선택하는 것이 안전합니다."
+        },
+        {
+          "q": "고양이 자동화장실을 구매한 뒤 고양이가 적응하지 못하면 반품할 수 있나요?",
+          "a": "세 브랜드 공식몰 고시 모두 가전 특성상 포장을 개봉해 전원을 연결하거나 모래를 투입해 사용한 경우 상품 가치 훼손으로 단순 변심 반품이 제한됩니다. 반드시 개봉 전 설치 치수·권장 체중(퓨라맥스 2는 1.5~10kg)·호환 모래 조건을 먼저 확인하세요."
+        }
+      ],
+      "youtubeLong": null,
+      "youtubeShort": null
     }
   ],
   "products": [
@@ -2256,6 +2325,89 @@
       "bestFor": "외출·야근 많은 1인 집사 자동 정량 급식 · 앱 스케줄 제어 · 쿠폰 적용 최종가는 링크에서 확인(기준일 2026-12-04)",
       "tradeoff": "습식·동결건조 대알갱이 사료는 걸림 여부를 상세페이지 권장 크기와 대조 필요",
       "youtubeLong": "https://youtu.be/CtFaI49b-SM"
+    },
+    {
+      "id": "petkit-puramax2-pro",
+      "name": "펫킷 퓨라맥스 2 프리미엄 (P9902, 스프레이+매트 포함)",
+      "brand": "펫킷코리아",
+      "category": "pet",
+      "categoryLabel": "펫가전",
+      "price": 499900,
+      "originalPrice": 890000,
+      "discountPct": 44,
+      "priceDate": "2026-12-07",
+      "reviews": 0,
+      "rating": 0,
+      "kc": "국내 정식 유통 KC 인증(실물 라벨·고시 확인)",
+      "url": "https://petkitkorea.com/product/detail.html?product_no=84",
+      "widthMm": 620,
+      "depthMm": 538,
+      "heightMm": 552,
+      "returnFeeWon": null,
+      "robotHeightMm": null,
+      "suctionPa": null,
+      "requiresPlumbing": false,
+      "requiresDrilling": false,
+      "plumbingMaxM": null,
+      "installNote": "밀폐 드럼 76L · 배변통 7L · 무게 10kg · 작동 소음 약 35dB · 권장 체중 1.5~10kg · 정격 DC 12V 2A(24W) · 2.4GHz Wi-Fi · 스프레이·매트 포함 · 무료배송(5만 원 이상) · 개봉·사용 시 반품 제한",
+      "bestFor": "밀폐 드럼 냄새 차단 · 약 35dB 저소음 · 499,900원대 스프레이·매트 일괄 구성(2026-12-07 공식몰 기준)",
+      "tradeoff": "밀폐 입구 구조라 좁은 통로를 싫어하는 고양이는 적응 기간이 필요하며, 1.5kg 미만 아기 고양이는 자동 모드 사용이 제한됩니다.",
+      "watt": 24
+    },
+    {
+      "id": "nello-open-a6510w",
+      "name": "쿠쿠 넬로 오픈형 고양이 자동 화장실 (NCL-A6510W)",
+      "brand": "쿠쿠 넬로",
+      "category": "pet",
+      "categoryLabel": "펫가전",
+      "price": 599000,
+      "originalPrice": 799000,
+      "discountPct": 25,
+      "priceDate": "2026-12-07",
+      "reviews": 0,
+      "rating": 0,
+      "kc": "국내 정식 유통 KC 인증(실물 라벨·고시 확인)",
+      "url": "https://nelloshop.co.kr/product/detail.html?product_no=106",
+      "widthMm": 665,
+      "depthMm": 655,
+      "heightMm": 683,
+      "returnFeeWon": null,
+      "robotHeightMm": null,
+      "suctionPa": null,
+      "requiresPlumbing": false,
+      "requiresDrilling": false,
+      "plumbingMaxM": null,
+      "installNote": "상단 개방 오픈형 · 전체 통 65L · 배변통 12L · 무게 12.5kg · 정격 DC 12V 2A(최대 약 7W) · 무료배송 · 개봉·사용 시 단순반품 제한",
+      "bestFor": "위쪽이 트인 오픈형으로 끼임 우려·폐쇄감 최소화 · 12L 대용량 배변통 · 쿠쿠 넬로 국내 공식 A/S",
+      "tradeoff": "가로 665mm·깊이 655mm로 바닥 점유 면적이 넓어 베란다·화장실 앞 폭 70cm 이상 여유 공간을 먼저 재야 합니다.",
+      "watt": 7
+    },
+    {
+      "id": "purrsong-lavviebot2",
+      "name": "펄송 라비봇2 프리미엄 고양이 자동 화장실",
+      "brand": "펄송(라비봇)",
+      "category": "pet",
+      "categoryLabel": "펫가전",
+      "price": 1290000,
+      "originalPrice": 1290000,
+      "discountPct": 0,
+      "priceDate": "2026-12-07",
+      "reviews": 15,
+      "rating": 4.8,
+      "kc": "국내 정식 유통 KC 인증(실물 라벨·고시 확인)",
+      "url": "https://purrsongstore.com/product/detail.html?product_no=24",
+      "widthMm": 495,
+      "depthMm": 582,
+      "heightMm": 704,
+      "returnFeeWon": null,
+      "robotHeightMm": null,
+      "suctionPa": null,
+      "requiresPlumbing": false,
+      "requiresDrilling": false,
+      "plumbingMaxM": null,
+      "installNote": "국내 개발 스쿠프형 · 상단 모래 자동 보충 저장통 6L · 무게 약 28kg · 정격 120~220V 60Hz · 무료배송(3만 원 이상) · 개봉·사용 시 단순반품 제한",
+      "bestFor": "가로 폭 495mm 콤팩트 설치 · 모래 자동 보충 저장통 6L로 장기 외출 관리 · 공식몰 평점 4.8(15건)",
+      "tradeoff": "1,290,000원 고가이며 본체 무게가 약 28kg으로 이동·청소 시 성인 2인 운반이나 고정 위치 배치가 필요합니다."
     }
   ]
 }
