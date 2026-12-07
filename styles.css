@@ -1419,8 +1419,9 @@ main { padding: 32px 0 96px; }
   bottom: 14px;
   transform: translate(-50%, 110%);
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
-  transition: transform 0.24s var(--ease), opacity 0.24s var(--ease);
+  transition: transform 0.24s var(--ease), opacity 0.24s var(--ease), visibility 0.24s var(--ease);
   z-index: 85;
   width: min(720px, calc(100vw - 24px));
   background: rgba(23, 22, 20, 0.96);
@@ -1437,6 +1438,7 @@ main { padding: 32px 0 96px; }
 .cmp-sticky-bar.is-visible {
   transform: translate(-50%, 0);
   opacity: 1;
+  visibility: visible;
   pointer-events: auto;
 }
 .cmp-sticky-info { min-width: 0; }
@@ -1553,6 +1555,13 @@ footer {
   font-size: 13px;
 }
 footer p { margin: 5px 0; }
+footer p a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+footer p a:hover { color: var(--deal); }
 .footer-links {
   display: flex;
   flex-wrap: wrap;
@@ -1953,7 +1962,7 @@ dialog.inplace-dialog :focus-visible {
   .situation-btn strong { font-size: 12px; line-height: 1.28; }
   .situation-btn span { font-size: 10.5px; line-height: 1.28; }
   .tabs-wrap { margin-top: 12px; }
-  .cmp-quick-picks { margin-top: 10px; gap: 6px; }
+  .cmp-quick-picks { display: none; }
   .cmp-quick-pick { font-size: 12px; padding: 6px 9px; min-height: 38px; }
   .hot-grid { grid-template-columns: 1fr; }
   .control-grid { grid-template-columns: 1fr; }
