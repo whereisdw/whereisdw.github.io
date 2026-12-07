@@ -67,8 +67,19 @@ function loadFavs() {
   } catch {}
 }
 
+let favStorageWarned = false;
+
 function saveFavs() {
-  try { localStorage.setItem('picknote_favs_v3', JSON.stringify(Array.from(state.favIds))); } catch {}
+  try {
+    localStorage.setItem('picknote_favs_v3', JSON.stringify(Array.from(state.favIds)));
+    return true;
+  } catch {
+    if (!favStorageWarned) {
+      favStorageWarned = true;
+      showToast('브라우저 개인정보 보호 모드에서는 찜이 임시 저장됩니다.');
+    }
+    return false;
+  }
 }
 
 function toggleFav(id) {
@@ -143,7 +154,8 @@ function applyUrlParams() {
   }
 
   const cat = qs.get('cat');
-  if (cat && ['all', 'heater', 'humidifier', 'disposer', 'mat', 'ricecooker', 'coffee', 'airpurifier', 'baby', 'pet', 'dishwasher', 'kimchi', 'laundry', 'robot', 'stick'].includes(cat)) state.cat = cat;
+  const validCats = new Set(['all', ...APP_DATA.products.map((p) => p.category)]);
+  if (cat && validCats.has(cat)) state.cat = cat;
   const h = qs.get('housing');
   if (h && ['renter', 'owner'].includes(h)) state.housing = h;
   const pl = qs.get('plumbing');
@@ -160,7 +172,13 @@ function applyUrlParams() {
   if (qs.get('bundle')) {
     const valid = new Set(APP_DATA.products.map((p) => p.id));
     const parsed = qs.get('bundle').split(',').filter((id) => valid.has(id));
-    if (parsed.length) state.bundleIds = new Set(parsed);
+    if (parsed.length) {
+      state.bundleIds = new Set(parsed);
+      if (!qs.get('tab') && !cmp) state.tab = 'tab-planner';
+    }
+  }
+  if (!qs.get('tab') && !cmp && !qs.get('bundle') && state.search) {
+    state.tab = 'tab-fit';
   }
 }
 
@@ -191,6 +209,7 @@ function buildShareUrl(tabOverride) {
 
 function showToast(msg) {
   const el = document.getElementById('toast');
+  if (!el) return;
   el.textContent = msg;
   el.classList.add('show');
   clearTimeout(window.__toastTimer);
@@ -235,7 +254,7 @@ function evaluateFit(p) {
     }
     if (clearH >= 0 && clearH < 10 && p.category === 'dishwasher') {
       level = 'warn';
-      checks.push(`상판 아래 높이 여유 ${clearH}mm — 다릿발·싱크장 실측 필수`);
+      checks.push(`상판 아래 높이 여유 ${clearH}mm · 다릿발·싱크장 실측 필수`);
     }
   }
 
@@ -248,7 +267,7 @@ function evaluateFit(p) {
       reasons.push('수전·배수관이 없는 위치에는 직배수형을 설치할 수 없습니다');
     } else if (state.plumbing === '6.0' && p.plumbingMaxM && p.plumbingMaxM < 6.0) {
       if (level === 'ok') level = 'warn';
-      checks.push(`수전 권장 거리(${p.plumbingMaxM}m 이내) 초과 가능 — 호스 위치 확인`);
+      checks.push(`수전 권장 거리(${p.plumbingMaxM}m 이내) 초과 가능 · 호스 위치 확인`);
     }
   }
 
@@ -259,7 +278,7 @@ function evaluateFit(p) {
   if (reasons.length === 0) {
     const dimMargin = `폭 +${clearW}mm · 깊이 +${clearD}mm · 높이 +${clearH}mm 여유`;
     if (checks.length > 0) reasons.push(`${dimMargin} (${checks.join(' / ')})`);
-    else reasons.push(`설치 적합 — ${dimMargin}`);
+    else reasons.push(`설치 적합 · ${dimMargin}`);
   }
 
   const label = level === 'ok' ? '설치 적합' : level === 'warn' ? '조건 확인 필요' : '조건 부적합';
@@ -286,7 +305,7 @@ function syncControlsFromState() {
 }
 
 function renderFitCards() {
-  if (!APP_DATA) return;
+  if (!APP_DATA) return 0;
   const wrap = document.getElementById('fitResults');
   const q = state.search.trim().toLowerCase();
   const items = APP_DATA.products
@@ -335,7 +354,7 @@ function renderFitCards() {
       renderFitCards();
       showToast(`필터를 초기화했습니다 (${APP_DATA.products.length}종).`);
     });
-    return;
+    return 0;
   }
 
   const shownItems = items.slice(0, state.visibleCount);
@@ -438,6 +457,7 @@ function renderFitCards() {
       loadMoreWrap.innerHTML = '';
     }
   }
+  return items.length;
 }
 
 function getProjectionDims(p, viewMode) {
@@ -646,7 +666,7 @@ function collectBundleRisks(picked) {
   for (const p of picked) {
     const f = evaluateFit(p);
     if (f.level !== 'ok') risks.push(`${p.name}: ${f.reason}`);
-    if (p.returnFeeWon) risks.push(`${p.name}: 단순변심 반품 시 왕복 ${(p.returnFeeWon / 10000).toFixed(0)}만 원 고시 — 구매 전 실측 필수`);
+    if (p.returnFeeWon) risks.push(`${p.name}: 단순변심 반품 시 왕복 ${(p.returnFeeWon / 10000).toFixed(0)}만 원 고시 · 구매 전 실측 필수`);
     if (p.category === 'laundry' && p.name.includes('워시타워')) risks.push(`${p.name}: 3,500W(16A+ 단독 접지 콘센트) 및 도어 개방 1,410mm 확인`);
   }
   return risks;
@@ -873,25 +893,42 @@ function wireEvents() {
   const sInput = document.getElementById('globalSearchInput');
   const sClear = document.getElementById('clearSearchBtn');
   if (sInput) {
-    sInput.addEventListener('input', (e) => {
-      state.search = e.target.value;
+    let searchDebounce = null;
+    const applySearchInput = () => {
+      state.search = sInput.value;
       state.visibleCount = 8;
       sClear?.classList.toggle('show', state.search.length > 0);
-      if (state.tab !== 'tab-fit') switchTab('tab-fit');
+      if (state.search.trim().length > 0 && state.tab !== 'tab-fit') switchTab('tab-fit');
       renderFitCards();
+    };
+    sInput.addEventListener('input', (e) => {
+      sClear?.classList.toggle('show', sInput.value.length > 0);
+      if (e.isComposing) return;
+      clearTimeout(searchDebounce);
+      searchDebounce = setTimeout(applySearchInput, 150);
+    });
+    sInput.addEventListener('compositionend', () => {
+      clearTimeout(searchDebounce);
+      searchDebounce = setTimeout(applySearchInput, 60);
     });
     sInput.addEventListener('keydown', (e) => {
       if (e.key !== 'Enter') return;
       e.preventDefault();
+      clearTimeout(searchDebounce);
       state.search = sInput.value;
       state.visibleCount = 8;
       if (state.tab !== 'tab-fit') switchTab('tab-fit');
-      renderFitCards();
+      const totalCount = renderFitCards();
       const q = state.search.trim();
-      const count = document.querySelectorAll('#fitResults .product-card').length;
       document.getElementById('fitResults')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       sInput.blur();
-      showToast(q ? `'${q}' 검색 결과 ${count}종을 표시합니다.` : `전체 ${APP_DATA.products.length}종을 표시합니다.`);
+      if (!q) {
+        showToast(`전체 ${APP_DATA.products.length}종을 표시합니다.`);
+      } else if (totalCount > state.visibleCount) {
+        showToast(`'${q}' 검색 결과 ${totalCount}종 (상위 ${state.visibleCount}종 표시).`);
+      } else {
+        showToast(`'${q}' 검색 결과 ${totalCount}종을 표시합니다.`);
+      }
     });
   }
   if (sClear) {
@@ -1237,7 +1274,14 @@ function wireDialogs() {
 async function init() {
   loadFavs();
   const res = await fetch('data.json');
+  if (!res.ok) throw new Error('HTTP ' + res.status);
   APP_DATA = await res.json();
+  const validProductIds = new Set(APP_DATA.products.map((p) => p.id));
+  const cleanedFavs = Array.from(state.favIds).filter((id) => validProductIds.has(id));
+  if (cleanedFavs.length !== state.favIds.size) {
+    state.favIds = new Set(cleanedFavs);
+    saveFavs();
+  }
   applyUrlParams();
   document.getElementById('disclosureTop').textContent = APP_DATA.meta.disclosure;
   document.getElementById('footerBrand').textContent = APP_DATA.meta.brand;
@@ -1260,5 +1304,17 @@ async function init() {
 
 init().catch((err) => {
   console.error(err);
+  const wrap = document.getElementById('fitResults');
+  if (wrap) {
+    wrap.innerHTML = `<div class="card" style="grid-column:1/-1; text-align:center; padding:36px 20px;">
+      <strong style="display:block; font-size:16px; margin-bottom:6px;">제품 비교 데이터를 불러오지 못했습니다</strong>
+      <p style="margin:0 0 14px; color:var(--muted); font-size:13.5px;">네트워크 상태를 확인한 뒤 다시 불러오거나, 문제가 계속되면 오류 제보 페이지로 알려 주세요.</p>
+      <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+        <button id="retryDataLoadBtn" class="btn btn-primary btn-sm" type="button">다시 불러오기</button>
+        <a class="btn btn-secondary btn-sm" href="/contact/">오류 제보 안내</a>
+      </div>
+    </div>`;
+    document.getElementById('retryDataLoadBtn')?.addEventListener('click', () => window.location.reload());
+  }
   showToast('데이터를 불러오는 중 오류가 발생했습니다.');
 });

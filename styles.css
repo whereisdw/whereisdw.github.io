@@ -10,11 +10,12 @@
   --subtle: #5e584f;
   --line: #e2ddd2;
   --line-strong: #cfc8ba;
-  --accent: #1b3b2f;
+  --accent: #1a3a2a;
   --accent-hover: #122920;
   --accent-soft: #ebf2ee;
   --accent-border: #c1d5ca;
-  --deal: #b5381c;
+  --deal: #a93518;
+  --deal-hover: #8f2c14;
   --deal-soft: #fdf1ee;
   --deal-border: #f3cbc2;
   --ok: #1b6b49;
@@ -36,6 +37,20 @@
 
 html {
   scroll-behavior: smooth;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+#fitResults,
+.tabs-wrap,
+#winterHotStrip {
+  scroll-margin-top: 76px;
 }
 
 html, body {
@@ -497,7 +512,7 @@ h1 {
   background: var(--deal);
   color: #ffffff;
 }
-.btn-deal:hover { background: #a8361c; }
+.btn-deal:hover { background: var(--deal-hover); }
 .btn-secondary {
   background: var(--surface);
   color: var(--ink);
@@ -1368,7 +1383,7 @@ main { padding: 32px 0 96px; }
 }
 .cmp-card.is-lead {
   border-color: var(--accent-border);
-  background: linear-gradient(180deg, #ffffff 0%, #f8faf8 100%);
+  background: var(--surface);
 }
 .cmp-card-top {
   display: flex;
@@ -1739,16 +1754,6 @@ footer p a:hover { color: var(--deal); }
 .maker-guides ul {
   margin-top: 8px;
 }
-@media (max-width: 760px) {
-  .maker-tool-list { grid-template-columns: 1fr; }
-  .maker-tool-actions { margin-top: 4px; padding-top: 4px; }
-  .maker-tool-actions .btn { min-height: 44px; flex: 1 1 auto; }
-  .partner-offer-slot { flex: 1 1 auto; }
-  .partner-offer-slot .btn { width: 100%; }
-}
-@media (max-width: 420px) {
-  .maker-tool-head { flex-direction: column; gap: 2px; }
-}
 .trust-nav-row {
   margin-top: 14px;
   display: flex;
@@ -1908,7 +1913,16 @@ dialog.inplace-dialog :focus-visible {
   .trust-channels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
+@media (max-width: 760px) {
+  .maker-tool-list { grid-template-columns: 1fr; }
+  .maker-tool-actions { margin-top: 4px; padding-top: 4px; }
+  .maker-tool-actions .btn { min-height: 44px; flex: 1 1 auto; }
+  .partner-offer-slot { flex: 1 1 auto; }
+  .partner-offer-slot .btn { width: 100%; }
+}
+
 @media (max-width: 640px) {
+  #fitResults, .tabs-wrap, #winterHotStrip { scroll-margin-top: 108px; }
   .wrap { padding: 0 16px; }
   .disclosure-bar { font-size: 11px; line-height: 1.42; padding: 9px 0; }
   .disclosure-bar .wrap { gap: 4px; }
@@ -1927,15 +1941,15 @@ dialog.inplace-dialog :focus-visible {
   .trust-section h2 { font-size: 13.5px; margin-bottom: 4px; }
   .trust-section p, .trust-section li { font-size: 12px; line-height: 1.42; }
   .trust-section ul { padding-left: 15px; }
-  .trust-channels { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 5px; margin-top: 6px; }
-  .trust-channels .btn { font-size: 10px; padding: 4px 4px; min-height: 29px; gap: 3px; white-space: nowrap; }
-  .trust-channels .ch-ic { width: 11px; height: 11px; }
+  .trust-channels { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 6px; margin-top: 6px; }
+  .trust-channels .btn { font-size: 11px; padding: 6px 6px; min-height: 40px; gap: 4px; white-space: nowrap; }
+  .trust-channels .ch-ic { width: 12px; height: 12px; }
   .nav-search { flex: 1 0 100%; order: 3; max-width: none; width: 100%; }
-  .nav-search input { height: 32px; font-size: 12.5px; padding: 0 30px 0 32px; border-radius: 8px; }
+  .nav-search input { height: 36px; font-size: 13px; padding: 0 32px 0 34px; border-radius: 8px; }
   .nav-search-icon { left: 10px; font-size: 13px; }
   .nav-actions { gap: 5px; }
-  .nav-actions .btn { min-height: 32px; padding: 5px 9px; font-size: 12px; }
-  .nav-pill-btn { height: 30px; padding: 0 8px; font-size: 11.5px; gap: 4px; border-radius: 8px; }
+  .nav-actions .btn { min-height: 36px; padding: 6px 10px; font-size: 12px; }
+  .nav-pill-btn { height: 36px; padding: 0 9px; font-size: 11.5px; gap: 4px; border-radius: 8px; }
   .nav-ic { width: 12.5px; height: 12.5px; }
   .nav-count { min-width: 17px; height: 17px; font-size: 10.5px; }
   .hero { padding: 14px 0 16px; }
@@ -1949,7 +1963,7 @@ dialog.inplace-dialog :focus-visible {
   .hero-metric strong { font-size: 14.5px; }
   .hero-metric > span { font-size: 10.5px; line-height: 1.28; }
   .hero-cta-box { gap: 7px; }
-  .hero-cta-box .btn { min-height: 38px; padding: 6px 11px; font-size: 12.5px; border-radius: 9px; flex: 1 1 auto; }
+  .hero-cta-box .btn { min-height: 44px; padding: 8px 12px; font-size: 12.5px; border-radius: 9px; flex: 1 1 auto; }
   .finder-panel { padding: 12px 0 0 0; border-radius: 0; }
   .finder-head { margin-bottom: 0; padding-bottom: 8px; }
   .finder-head h2 { font-size: 13.5px; }
@@ -1963,7 +1977,6 @@ dialog.inplace-dialog :focus-visible {
   .situation-btn span { font-size: 10.5px; line-height: 1.28; }
   .tabs-wrap { margin-top: 12px; }
   .cmp-quick-picks { display: none; }
-  .cmp-quick-pick { font-size: 12px; padding: 6px 9px; min-height: 38px; }
   .hot-grid { grid-template-columns: 1fr; }
   .control-grid { grid-template-columns: 1fr; }
   .card { padding: 18px 16px; }
@@ -1980,12 +1993,12 @@ dialog.inplace-dialog :focus-visible {
   .floating-dock.is-visible {
     transform: translateY(0);
   }
-  .dock-actions .btn { min-height: 36px; padding: 6px 11px; font-size: 12.5px; }
+  .dock-actions .btn { min-height: 44px; padding: 8px 12px; font-size: 12.5px; }
   dialog.inplace-dialog { width: calc(100vw - 16px); max-height: 92vh; border-radius: 16px; }
   .dialog-head { padding: 11px 14px; gap: 8px; }
   .dialog-head h2 { font-size: 15.5px; }
   .dialog-sub { font-size: 11.5px; }
-  .dialog-close { width: 30px; height: 30px; font-size: 13px; }
+  .dialog-close { width: 40px; height: 40px; font-size: 14px; }
   .dialog-body { padding: 10px 14px 16px; gap: 9px; }
   .dialog-body .fit-box { padding: 9px 11px; font-size: 12px; }
   .dialog-body .fit-box strong { font-size: 12.5px; }
@@ -1997,9 +2010,14 @@ dialog.inplace-dialog :focus-visible {
   .dialog-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 10px; padding: 9px 11px; }
   .dialog-controls-title { font-size: 11.5px; }
   .dialog-controls .field label { font-size: 11px; margin-bottom: 2px; }
-  .dialog-controls .field select { height: 30px; font-size: 11.5px; padding: 0 6px; }
+  .dialog-controls .field select { height: 34px; font-size: 12px; padding: 0 8px; }
   .dialog-actions { gap: 6px; padding-bottom: 2px; }
-  .dialog-actions .btn { min-height: 32px; padding: 5px 10px; font-size: 11.5px; }
+  .dialog-actions .btn { min-height: 40px; padding: 7px 11px; font-size: 12px; }
+}
+
+@media (max-width: 420px) {
+  .maker-tool-head { flex-direction: column; gap: 2px; }
+  .card-actions .btn-primary { min-width: 0; }
 }
 
 @media print {
