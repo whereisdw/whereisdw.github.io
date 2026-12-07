@@ -1176,6 +1176,138 @@
       ],
       "youtubeLong": null,
       "youtubeShort": null
+    },
+    {
+      "id": "pet-water-fountain",
+      "slug": "pet-water-fountain",
+      "badge": "고양이 정수기 · 무선 펌프 2종",
+      "title": "펫킷 솔로 2 무선모터 vs 쿠쿠 넬로 UV 급수기 NW-BS150UW 고양이 정수기 비교",
+      "subtitle": "2.0L·폭 185mm·2W 초저전력 85,000원 vs 1.5L·UV 살균·쿠쿠 A/S 85,500원 · 2026-12-07 브랜드 공식몰 기준",
+      "leftId": "petkit-solo2-fountain",
+      "rightId": "nello-uv-fountain-150",
+      "altIds": [],
+      "defaultView": "front",
+      "verdict": "2L·2W vs UV 살균, 500원 차이로 넉넉한 수조·폭 185mm 콤팩트는 펫킷 솔로 2(85,000원), 물때 억제·쿠쿠 공식 A/S는 넬로 NW-BS150UW(85,500원)가 맞습니다.",
+      "tcoNote": "2026-12-07 브랜드 공식몰 판매가 기준입니다. 두 모델 모두 무선 펌프 구조에 무료배송(펫킷 5만 원 이상 기준 충족)이지만, 24시간 가동 가전이라 전용 필터·스펀지 교체 주기와 개봉 후 반품 제한 조건을 구매 전 함께 확인하세요.",
+      "diffRows": [
+        [
+          "공식몰 판매가 (2026-12-07)",
+          "85,000원 (소비자가 94,000원 · 10%↓)",
+          "85,500원 (소비자가 198,000원 · 57%↓)",
+          true
+        ],
+        [
+          "물탱크 용량 · 위생 기능",
+          "2.0L (+500ml 여유) · 다중 필터 순환",
+          "1.5L (상단 수반 150ml) · UV 살균 탑재",
+          true
+        ],
+        [
+          "외형 치수 (가로×깊이×높이)",
+          "185 × 185 × 164 mm (폭 60mm 더 슬림)",
+          "245 × 249 × 161 mm (무게 약 1.3kg)",
+          true
+        ],
+        [
+          "펌프 구조 · 소비전력",
+          "무선 모터 3.0 · 2W (어댑터 DC 5V 1A)",
+          "무선 펌프 · 최대 7W (220V 60Hz · UV 포함 상한)",
+          true
+        ],
+        [
+          "공식몰 후기 · A/S",
+          "공식몰 후기 59건 (★4.8) · 펫킷코리아",
+          "쿠쿠 넬로 국내 공식 A/S · KC R-R-cke-NW-BS150U",
+          true
+        ],
+        [
+          "배송 · 반품 주의 (공식몰)",
+          "무료배송(5만 원↑) · 개봉·사용 시 반품 제한",
+          "무료배송 · 개봉·사용 시 반품 제한",
+          false
+        ]
+      ],
+      "faq": [
+        {
+          "q": "펫킷 솔로 2와 쿠쿠 넬로 UV 급수기를 하루 24시간 켜두면 월 전기세가 얼마나 차이 나나요?",
+          "a": "정격 기준 펫킷 솔로 2(2W)는 24시간 30일 가동 시 월 약 1.4kWh(약 310원), 쿠쿠 넬로 NW-BS150UW(최대 7W)는 월 약 5.0kWh(약 1,084원, 215원/kWh 추정) 수준으로 두 제품 모두 월 1천 원 안팎입니다."
+        },
+        {
+          "q": "무선 펌프 정수기를 고를 때 세척 편의성과 살균 중 무엇을 먼저 봐야 하나요?",
+          "a": "두 모델 모두 전선이 물탱크와 분리된 무선 펌프 구조라 통세척이 간편합니다. 물 보충 주기를 줄이고 좁은 공간(185mm)에 두고 싶으면 2.0L 펫킷 솔로 2가, 물때·세균 억제를 위한 UV 살균과 국내 가전 A/S 망을 우선하면 넬로 NW-BS150UW가 유리합니다."
+        },
+        {
+          "q": "다묘 가정(2마리 이상)에서는 1.5L와 2.0L 차이가 체감되나요?",
+          "a": "반려동물 음수량이 많거나 외출이 잦은 다묘 가정은 물탱크가 500ml 더 큰 2.0L(펫킷 솔로 2) 쪽이 물 보충 간격이 넉넉합니다. 1마리 기준 하루 한 번 물을 갈아주는 습관이라면 1.5L UV 살균형도 충분합니다."
+        }
+      ]
+    },
+    {
+      "id": "pet-auto-feeder",
+      "slug": "pet-auto-feeder",
+      "badge": "자동 급식기 · 카메라형 vs 듀얼 호퍼",
+      "title": "쿠쿠 넬로 홈 카메라 NFD-B0610W vs 펫킷 얌쉐어 듀얼 호퍼 자동 급식기 비교",
+      "subtitle": "6.0L 슬림 폭 192mm·160,000원 vs 5.0L 2종 사료 듀얼 호퍼·239,000원 (대안: 128,000원 헤이홈 비카메라 앱형) · 2026-12-07 공식몰 기준",
+      "leftId": "nello-cam-feeder-b0610w",
+      "rightId": "petkit-yumshare-dual-cam",
+      "altIds": [
+        "hejhome-pet-feeder"
+      ],
+      "defaultView": "front",
+      "verdict": "6L 단일 vs 5L 듀얼, 7.9만 차이로 슬림 폭 192mm·16만 원대 카메라형은 넬로 NFD-B0610W가 유리하고 2종 사료 분리·건전지 백업은 펫킷 얌쉐어 듀얼(239,000원)이 맞습니다.",
+      "tcoNote": "2026-12-07 브랜드 공식몰 판매가 기준입니다(대안 모델 헤이홈 자동급식기는 2026-12-04 네이버 공식 스토어 기준 128,000원). 사료 투입·개봉 사용 시 반품이 제한될 수 있으므로 급식기 자리의 가로 폭과 급여할 사료 알갱이 크기·건조제 교체 주기를 먼저 확인하세요.",
+      "diffRows": [
+        [
+          "판매가 (2026-12-07)",
+          "160,000원 (소비자가 259,000원 · 38%↓)",
+          "239,000원 (소비자가 259,000원 · 8%↓)",
+          true
+        ],
+        [
+          "사료통 구조 · 용량",
+          "단일 호퍼 6.0L (+1L 대용량)",
+          "듀얼 호퍼 5.0L (2종 사료·간식 분리 급여)",
+          true
+        ],
+        [
+          "외형 치수 (가로×깊이×높이)",
+          "192 × 335 × 364 mm (폭 56mm 더 슬림)",
+          "248 × 293 × 362 mm (깊이 42mm 더 짧음)",
+          true
+        ],
+        [
+          "카메라 · 전원(상한 기준)",
+          "홈 카메라·양방향 음성 · 정격 5W (DC 5V 1A)",
+          "스마트홈 카메라 · 최대 12W (DC 6V 2A) + D건전지 4개",
+          true
+        ],
+        [
+          "A/S · 국내 인증",
+          "쿠쿠 넬로 국내 공식 A/S · 정식 KC 인증",
+          "펫킷코리아 국내 정식 유통 · KC 인증",
+          true
+        ],
+        [
+          "배송 · 반품 주의",
+          "무료배송 · 개봉·사료 투입 시 반품 제한",
+          "무료배송(5만 원↑) · 개봉·사용 시 반품 제한",
+          false
+        ]
+      ],
+      "faq": [
+        {
+          "q": "카메라형 자동 급식기에서 단일 6L와 듀얼 호퍼 5L는 어떤 기준으로 고르나요?",
+          "a": "한 가지 사료만 먹이고 보충 횟수를 줄이거나 폭 25cm 안팎의 좁은 벽면에 두려면 6.0L 단일 호퍼(넬로 NFD-B0610W, 폭 192mm)가 합리적입니다. 처방식·일반식이나 동결건조 토핑을 시간대별로 나눠 줘야 하면 듀얼 호퍼(펫킷 얌쉐어)가 유리합니다."
+        },
+        {
+          "q": "정전이나 Wi-Fi 끊김이 걱정되면 어떤 기능을 확인해야 하나요?",
+          "a": "정전 대비는 펫킷 얌쉐어 듀얼 호퍼가 어댑터(DC 6V 2A) 외에 D형 건전지 4개 비상 전원 슬롯을 지원해 유리합니다. 다만 Wi-Fi가 끊겼을 때 기기 내부 저장 스케줄로 오프라인 급식이 유지되는지 여부는 모델·펌웨어별 정책이 달라 구매 전 공식 상세페이지 안내를 확인하세요."
+        },
+        {
+          "q": "카메라가 꼭 필요하지 않으면 12만 원대 대안 모델로 충분한가요?",
+          "a": "실시간 영상 확인 없이 스마트폰 앱으로 정량·시간 예약만 필요하다면 네이버 공식 스토어 대안 모델인 헤이홈 스마트 펫 자동급식기(128,000원, 288×175×302mm, 후기 173건)로 예산을 3~11만 원 줄일 수 있습니다."
+        }
+      ]
     }
   ],
   "products": [
@@ -2714,6 +2846,118 @@
       "installNote": "대용량 5~9벌 · 긴 옷 케어존 · 가로 595mm · 소비전력 1,700W · 듀얼에어워시+듀얼제트스팀 · 2026-12-07 삼성닷컴 기준",
       "bestFor": "최대 9벌 대용량 케어로 3~4인 가족 겨울 외투 일괄 관리 · 삼성닷컴 리뷰 384건(★4.8) 검증",
       "tradeoff": "1,949,000원 고가이며 가로 폭이 595mm로 3~5벌 일반용량(445mm)보다 150mm 더 넓은 설치 공간이 필요합니다."
+    },
+    {
+      "id": "petkit-solo2-fountain",
+      "name": "펫킷 솔로 2 무선모터 정수기 (EVERSWEET SOLO 2)",
+      "brand": "펫킷코리아",
+      "category": "pet",
+      "categoryLabel": "반려 펫가전",
+      "price": 85000,
+      "originalPrice": 94000,
+      "discountPct": 10,
+      "priceDate": "2026-12-07",
+      "reviews": 59,
+      "rating": 4.8,
+      "kc": "국내 정식 유통 KC 인증(실물 라벨·고시 확인)",
+      "url": "https://petkitkorea.com/product/detail.html?product_no=82",
+      "widthMm": 185,
+      "depthMm": 185,
+      "heightMm": 164,
+      "returnFeeWon": null,
+      "robotHeightMm": null,
+      "suctionPa": null,
+      "requiresPlumbing": false,
+      "requiresDrilling": false,
+      "plumbingMaxM": null,
+      "installNote": "물탱크 2.0L · 크기 185×185×164mm · 무선 모터 3.0(전선 분리 방수 베이스) · 정격 DC 5V 1A(2W) · 물 부족 공회전 차단 · 5만 원 이상 무료배송 · 개봉·사용 시 반품 제한",
+      "bestFor": "2L 넉넉한 수조·폭 185mm 콤팩트 배치·전선 없는 무선 펌프 통세척·2W 초저전력(2026-12-07 공식몰 기준)",
+      "tradeoff": "내장 UV 살균 기능은 없으며 전용 필터와 스펀지 소모품은 주기적으로 교체해야 합니다.",
+      "watt": 2
+    },
+    {
+      "id": "nello-uv-fountain-150",
+      "name": "쿠쿠 넬로 펫 스마트 UV 급수기 (NW-BS150UW)",
+      "brand": "쿠쿠 넬로",
+      "category": "pet",
+      "categoryLabel": "반려 펫가전",
+      "price": 85500,
+      "originalPrice": 198000,
+      "discountPct": 57,
+      "priceDate": "2026-12-07",
+      "reviews": 0,
+      "rating": 0,
+      "kc": "R-R-cke-NW-BS150U (실물 라벨·고시 확인)",
+      "url": "https://nelloshop.co.kr/product/detail.html?product_no=116",
+      "widthMm": 245,
+      "depthMm": 249,
+      "heightMm": 161,
+      "returnFeeWon": null,
+      "robotHeightMm": null,
+      "suctionPa": null,
+      "requiresPlumbing": false,
+      "requiresDrilling": false,
+      "plumbingMaxM": null,
+      "installNote": "물탱크 1.5L(상단 수반 150ml) · 크기 245×249×161mm · 무게 약 1.3kg · 무선 펌프 + UV 살균 · 최대 소비전력 7W(220V 60Hz) · 쿠쿠 공식 A/S · 무료배송 · 개봉·사용 시 반품 제한",
+      "bestFor": "UV 살균으로 물때·세균 관리 우선 · 쿠쿠 넬로 국내 공식 A/S · 85,500원 무료배송(2026-12-07 공식몰 기준)",
+      "tradeoff": "물탱크 1.5L로 다묘 가정은 보충 주기가 짧고, 가로·깊이가 약 25cm로 펫킷 솔로 2보다 바닥 자리를 더 차지합니다.",
+      "watt": 7
+    },
+    {
+      "id": "nello-cam-feeder-b0610w",
+      "name": "쿠쿠 넬로 스마트 홈 카메라 자동급식기 (NFD-B0610W)",
+      "brand": "쿠쿠 넬로",
+      "category": "pet",
+      "categoryLabel": "반려 펫가전",
+      "price": 160000,
+      "originalPrice": 259000,
+      "discountPct": 38,
+      "priceDate": "2026-12-07",
+      "reviews": 0,
+      "rating": 0,
+      "kc": "국내 정식 유통 KC 인증(실물 라벨·고시 확인)",
+      "url": "https://nelloshop.co.kr/product/detail.html?product_no=117",
+      "widthMm": 192,
+      "depthMm": 335,
+      "heightMm": 364,
+      "returnFeeWon": null,
+      "robotHeightMm": null,
+      "suctionPa": null,
+      "requiresPlumbing": false,
+      "requiresDrilling": false,
+      "plumbingMaxM": null,
+      "installNote": "사료통 6.0L · 크기 192×335×364mm · 무게 약 1.75kg · 스마트 홈 카메라 실시간 확인 + 양방향 음성 · 소비전력 5W(DC 5V 1A) · 쿠쿠 공식 A/S · 무료배송 · 개봉·사용 시 반품 제한",
+      "bestFor": "6L 대용량 사료통·가로 폭 192mm 슬림 배치·16만 원대 카메라 모니터링·쿠쿠 국내 공식 A/S(2026-12-07 공식몰 기준)",
+      "tradeoff": "단일 사료통 구조라 처방식·일반식 2종 사료를 나눠 급여해야 하는 다묘·알레르기 가정에는 맞지 않습니다.",
+      "watt": 5
+    },
+    {
+      "id": "petkit-yumshare-dual-cam",
+      "name": "펫킷 얌쉐어 듀얼 호퍼 with 카메라 자동 급식기",
+      "brand": "펫킷코리아",
+      "category": "pet",
+      "categoryLabel": "반려 펫가전",
+      "price": 239000,
+      "originalPrice": 259000,
+      "discountPct": 8,
+      "priceDate": "2026-12-07",
+      "reviews": 0,
+      "rating": 0,
+      "kc": "국내 정식 유통 KC 인증(실물 라벨·고시 확인)",
+      "url": "https://petkitkorea.com/product/detail.html?product_no=106",
+      "widthMm": 248,
+      "depthMm": 293,
+      "heightMm": 362,
+      "returnFeeWon": null,
+      "robotHeightMm": null,
+      "suctionPa": null,
+      "requiresPlumbing": false,
+      "requiresDrilling": false,
+      "plumbingMaxM": null,
+      "installNote": "듀얼 호퍼 5.0L(2종 사료 분리 보관) · 크기 247.5×293×362mm · 스마트홈 카메라 모니터링 · 정격 입력 DC 6V 2A(최대 12W) + D형 건전지 4개 비상 전원 · 5만 원 이상 무료배송 · 개봉·사용 시 반품 제한",
+      "bestFor": "2종 사료·간식 분리 급여가 필요한 다묘·식이조절 가정 · 카메라 확인 + 정전 대비 건전지 백업(2026-12-07 공식몰 기준)",
+      "tradeoff": "239,000원으로 단일 호퍼 모델보다 7.9만 원 높고, 가로 폭이 약 248mm로 벽면 틈새 배치 시 여유 폭이 필요합니다.",
+      "watt": 12
     }
   ]
 }
