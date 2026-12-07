@@ -1702,6 +1702,12 @@ footer p { margin: 5px 0; }
 .maker-tool-actions .btn {
   min-height: 40px;
 }
+.partner-offer-slot {
+  display: inline-flex;
+}
+.partner-offer-slot[hidden] {
+  display: none;
+}
 .maker-guides {
   margin-top: 12px;
   padding-top: 8px;
@@ -1727,6 +1733,8 @@ footer p { margin: 5px 0; }
   .maker-tool-list { grid-template-columns: 1fr; }
   .maker-tool-actions { margin-top: 4px; padding-top: 4px; }
   .maker-tool-actions .btn { min-height: 44px; flex: 1 1 auto; }
+  .partner-offer-slot { flex: 1 1 auto; }
+  .partner-offer-slot .btn { width: 100%; }
 }
 @media (max-width: 420px) {
   .maker-tool-head { flex-direction: column; gap: 2px; }
