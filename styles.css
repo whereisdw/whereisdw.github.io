@@ -1076,6 +1076,7 @@ main { padding: 32px 0 96px; }
   flex-wrap: wrap;
   margin-bottom: 12px;
 }
+.elec-sim-head h2,
 .elec-sim-head h3 {
   margin: 0;
   font-size: 15px;
