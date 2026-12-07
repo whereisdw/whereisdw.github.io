@@ -154,6 +154,9 @@ function applyUrlParams() {
   if (qs.has('h')) state.maxHeightCm = clampInt(qs.get('h'), 25, 220, state.maxHeightCm);
   if (qs.has('budget')) state.budgetWan = clampInt(qs.get('budget'), 30, 360, state.budgetWan);
 
+  const q = qs.get('q');
+  if (q && q.trim()) state.search = q.trim().slice(0, 80);
+
   if (qs.get('bundle')) {
     const valid = new Set(APP_DATA.products.map((p) => p.id));
     const parsed = qs.get('bundle').split(',').filter((id) => valid.has(id));
@@ -176,6 +179,9 @@ function buildShareUrl(tabOverride) {
   if (activeTab === 'tab-scale') {
     qs.set('cmp', state.compareId);
     qs.set('view', state.viewMode);
+  }
+  if (state.search.trim()) {
+    qs.set('q', state.search.trim());
   }
   if (state.bundleIds.size > 0) {
     qs.set('bundle', Array.from(state.bundleIds).join(','));
@@ -274,6 +280,9 @@ function syncControlsFromState() {
   document.querySelectorAll('#catChips .chip').forEach((x) => x.classList.toggle('active', x.getAttribute('data-cat') === state.cat));
   document.querySelectorAll('#presetChips .chip').forEach((x) => x.classList.toggle('active', x.getAttribute('data-preset') === state.preset));
   document.getElementById('overlayRoomDimLabel').textContent = `${state.maxWidthCm}×${state.maxDepthCm}×${state.maxHeightCm}cm`;
+  const sInputSync = document.getElementById('globalSearchInput');
+  if (sInputSync && sInputSync.value !== state.search) sInputSync.value = state.search;
+  document.getElementById('clearSearchBtn')?.classList.toggle('show', state.search.trim().length > 0);
 }
 
 function renderFitCards() {
@@ -324,6 +333,7 @@ function renderFitCards() {
       updateNavAndDock();
       syncControlsFromState();
       renderFitCards();
+      showToast(`필터를 초기화했습니다 (${APP_DATA.products.length}종).`);
     });
     return;
   }
@@ -870,6 +880,19 @@ function wireEvents() {
       if (state.tab !== 'tab-fit') switchTab('tab-fit');
       renderFitCards();
     });
+    sInput.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter') return;
+      e.preventDefault();
+      state.search = sInput.value;
+      state.visibleCount = 8;
+      if (state.tab !== 'tab-fit') switchTab('tab-fit');
+      renderFitCards();
+      const q = state.search.trim();
+      const count = document.querySelectorAll('#fitResults .product-card').length;
+      document.getElementById('fitResults')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      sInput.blur();
+      showToast(q ? `'${q}' 검색 결과 ${count}종을 표시합니다.` : `전체 ${APP_DATA.products.length}종을 표시합니다.`);
+    });
   }
   if (sClear) {
     sClear.addEventListener('click', () => {
@@ -878,6 +901,7 @@ function wireEvents() {
       if (sInput) sInput.value = '';
       sClear.classList.remove('show');
       renderFitCards();
+      showToast(`검색어를 지웠습니다 (전체 ${APP_DATA.products.length}종).`);
     });
   }
   document.getElementById('favFilterBtn')?.addEventListener('click', () => {
@@ -886,6 +910,16 @@ function wireEvents() {
     if (state.tab !== 'tab-fit') switchTab('tab-fit');
     updateNavAndDock();
     renderFitCards();
+    if (state.favOnly) {
+      document.getElementById('fitResults')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      showToast(
+        state.favIds.size > 0
+          ? `찜한 가전 ${state.favIds.size}종만 표시합니다.`
+          : '찜한 가전이 0건입니다. 카드의 ☆ 버튼으로 담아 보세요.'
+      );
+    } else {
+      showToast(`전체 ${APP_DATA.products.length}종으로 돌아왔습니다.`);
+    }
   });
   const openPlanner = () => {
     switchTab('tab-planner');
@@ -901,6 +935,32 @@ function wireEvents() {
   document.getElementById('dailyHoursRange')?.addEventListener('input', (e) => {
     state.dailyHours = Number(e.target.value);
     renderElecSimulator(state.compareId);
+  });
+
+  document.querySelectorAll('[data-metric-jump]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const kind = btn.getAttribute('data-metric-jump');
+      if (kind === 'catalog') {
+        state.cat = 'all';
+        state.favOnly = false;
+        state.search = '';
+        state.visibleCount = 8;
+        switchTab('tab-fit');
+        syncControlsFromState();
+        updateNavAndDock();
+        renderFitCards();
+        document.getElementById('fitResults')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        showToast(`공식 제공고시 대조 ${APP_DATA.products.length}종 전체를 표시합니다.`);
+      } else if (kind === 'comparisons') {
+        switchTab('tab-scale');
+        document.querySelector('.tabs-wrap')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        showToast(`${APP_DATA.comparisons.length}개 핵심 비교와 3면 실측 CAD 도면을 열었습니다.`);
+      } else if (kind === 'reviews') {
+        switchTab('tab-fit');
+        document.getElementById('winterHotStrip')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        showToast('기준일 스토어 리뷰 기준 대표 비교 6종으로 이동했습니다.');
+      }
+    });
   });
 
   const sitMap = {
