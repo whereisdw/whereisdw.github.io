@@ -85,6 +85,7 @@
           <div class="maker-tool-actions">
             <button class="btn btn-primary btn-sm js-copy-text" type="button" data-copy-text="brew install --cask whereisdw/tap/lidnight" data-default-label="Mac 설치 명령 복사 (brew)" data-copied-label="터미널에 붙여넣기 복사됨 ✓">Mac 설치 명령 복사 (brew)</button>
             <button class="btn btn-secondary btn-sm js-copy-text" type="button" data-copy-text="https://lidnight.app/?from=sad-c-about" data-default-label="Mac에서 열 링크 복사" data-copied-label="링크 복사됨 ✓">Mac에서 열 링크 복사</button>
+            <button class="btn btn-secondary btn-sm js-self-send" type="button" data-share-title="[Mac에서 열기] Lidnight" data-share-text="brew install --cask whereisdw/tap/lidnight&#10;https://lidnight.app/?from=sad-c-share" data-share-url="https://lidnight.app/?from=sad-c-share" data-mailto-href="mailto:?subject=%5BMac%EC%97%90%EC%84%9C%20%EC%97%B4%EA%B8%B0%5D%20Lidnight&amp;body=brew%20install%20--cask%20whereisdw%2Ftap%2Flidnight%0Ahttps%3A%2F%2Flidnight.app%2F%3Ffrom%3Dsad-c-share" data-default-label="내게 설치 링크 보내기">내게 설치 링크 보내기</button>
             <a class="btn btn-secondary btn-sm" href="https://lidnight.app/guides/claude-code-mac-sleep/?from=sad-c-about" target="_blank" rel="noopener noreferrer">무료 해결법 먼저 보기 ↗</a>
             <span class="partner-offer-slot" data-partner-offer-slot="lidnight" data-offer-owner="lidnight-session" hidden></span>
           </div>
@@ -141,6 +142,31 @@
             navigator.clipboard.writeText(text).then(function(){ flash(okLabel); }).catch(fallback);
           } else {
             fallback();
+          }
+        });
+      });
+      document.querySelectorAll('.js-self-send').forEach(function(btn){
+        btn.addEventListener('click', function(){
+          var title = btn.getAttribute('data-share-title') || '[Mac에서 열기] Lidnight';
+          var text = btn.getAttribute('data-share-text') || '';
+          var url = btn.getAttribute('data-share-url') || '';
+          var mailtoHref = btn.getAttribute('data-mailto-href') || '';
+          var orig = btn.getAttribute('data-default-label') || btn.textContent;
+          function flash(msg){ btn.textContent = msg; clearTimeout(btn.__t); btn.__t = setTimeout(function(){ btn.textContent = orig; }, 2200); }
+          function openMailto(){
+            if (!mailtoHref) return;
+            window.location.href = mailtoHref;
+            flash('메일 앱 열기 중 ✓');
+          }
+          if (navigator.share) {
+            navigator.share({ title: title, text: text, url: url }).then(function(){
+              flash('공유 창 열림 ✓');
+            }).catch(function(err){
+              if (err && err.name === 'AbortError') return;
+              openMailto();
+            });
+          } else {
+            openMailto();
           }
         });
       });
