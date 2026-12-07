@@ -1206,6 +1206,7 @@ main { padding: 32px 0 96px; }
   border-bottom: 1px solid var(--line);
   text-align: left;
   vertical-align: top;
+  overflow-wrap: anywhere;
 }
 .diff-table th:first-child, .diff-table td:first-child {
   width: 24%;
@@ -2083,6 +2084,11 @@ dialog.inplace-dialog :focus-visible {
     transform: translateY(0);
   }
   .dock-actions .btn { min-height: 44px; padding: 8px 12px; font-size: 12.5px; }
+  .cmp-sticky-bar { flex-wrap: wrap; gap: 8px; padding: 9px 12px; }
+  .cmp-sticky-info { flex: 1 1 100%; }
+  .cmp-sticky-info span { display: none; }
+  .cmp-sticky-actions { width: 100%; justify-content: flex-end; gap: 6px; }
+  .cmp-sticky-actions .btn { font-size: 12.5px; padding: 7px 10px; white-space: nowrap; }
   dialog.inplace-dialog { width: calc(100vw - 16px); max-height: 92vh; border-radius: 16px; }
   .dialog-head { padding: 11px 14px; gap: 8px; }
   .dialog-head h2 { font-size: 15.5px; }
@@ -2107,6 +2113,11 @@ dialog.inplace-dialog :focus-visible {
 @media (max-width: 420px) {
   .maker-tool-head { flex-direction: column; gap: 2px; }
   .card-actions .btn-primary { min-width: 0; }
+}
+
+@media (max-width: 380px) {
+  .cmp-sticky-bar { padding: 8px 10px; gap: 6px; }
+  .cmp-sticky-actions .btn { font-size: 12px; padding: 7px 9px; white-space: nowrap; }
 }
 
 @media print {
