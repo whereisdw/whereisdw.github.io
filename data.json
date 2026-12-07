@@ -245,7 +245,9 @@
         }
       ],
       "youtubeLong": "https://youtu.be/Uj99raXk9eU",
-      "youtubeShort": "https://youtube.com/shorts/LOMLsbw63fM"
+      "youtubeShort": "https://youtube.com/shorts/LOMLsbw63fM",
+      "seoTitle": "펫드라이룸 비교 · 페페 vs 디클펫 28만 차이",
+      "seoDescription": "펫드라이룸 3종 비교. 19.9만 디클펫 입문·33.9만 듀얼팬·47.9만 페페 DR-100PRO, 28만 차이에 크기와 왕복 반품비(8천 vs 3.4만) 대조."
     },
     {
       "id": "w16-baby-formula-pot",
@@ -1047,7 +1049,9 @@
         }
       ],
       "youtubeLong": null,
-      "youtubeShort": null
+      "youtubeShort": null,
+      "seoTitle": "고양이 자동화장실 비교 · 퓨라맥스 2 vs 넬로 약 9.9만 차",
+      "seoDescription": "고양이 자동화장실 3종 비교. 약 9.9만 차이로 76L 밀폐형 퓨라맥스 2(49.99만) vs 12L 오픈형 넬로(59.9만), 495mm 폭 라비봇2까지 대조."
     },
     {
       "id": "countertop-dishwasher",
@@ -1250,7 +1254,9 @@
           "q": "다묘 가정(2마리 이상)에서는 1.5L와 2.0L 차이가 체감되나요?",
           "a": "반려동물 음수량이 많거나 외출이 잦은 다묘 가정은 물탱크가 500ml 더 큰 2.0L(펫킷 솔로 2) 쪽이 물 보충 간격이 넉넉합니다. 1마리 기준 하루 한 번 물을 갈아주는 습관이라면 1.5L UV 살균형도 충분합니다."
         }
-      ]
+      ],
+      "seoTitle": "고양이 정수기 비교 · 펫킷 솔로 2 vs 넬로 UV 500원 차",
+      "seoDescription": "고양이 정수기 2종 비교. 500원 차이로 2.0L·폭 185mm·2W 펫킷 솔로 2(8.5만) vs 1.5L·UV 살균·쿠쿠 A/S 넬로(8.55만) 대조."
     },
     {
       "id": "pet-auto-feeder",
@@ -1317,7 +1323,9 @@
           "q": "카메라가 꼭 필요하지 않으면 12만 원대 대안 모델로 충분한가요?",
           "a": "실시간 영상 확인 없이 스마트폰 앱으로 정량·시간 예약만 필요하다면 네이버 공식 스토어 대안 모델인 헤이홈 스마트 펫 자동급식기(128,000원, 288×175×302mm, 후기 173건)로 예산을 3~11만 원 줄일 수 있습니다."
         }
-      ]
+      ],
+      "seoTitle": "고양이 자동 급식기 비교 · 넬로 vs 펫킷 7.9만 차이",
+      "seoDescription": "자동 급식기 3종 비교. 7.9만 차이로 6L 슬림 폭 192mm 넬로(16만) vs 듀얼 호퍼 펫킷(23.9만), 12.8만 앱형 헤이홈까지 정리."
     },
     {
       "id": "samsung-vs-winix-airpurifier",
