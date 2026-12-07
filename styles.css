@@ -2088,7 +2088,7 @@ dialog.inplace-dialog :focus-visible {
   .cmp-sticky-info { flex: 1 1 100%; }
   .cmp-sticky-info span { display: none; }
   .cmp-sticky-actions { width: 100%; justify-content: flex-end; gap: 6px; }
-  .cmp-sticky-actions .btn { font-size: 12.5px; padding: 7px 10px; white-space: nowrap; }
+  .cmp-sticky-actions .btn { font-size: 12.5px; padding: 7px 10px; min-height: 44px; display: inline-flex; align-items: center; white-space: nowrap; }
   dialog.inplace-dialog { width: calc(100vw - 16px); max-height: 92vh; border-radius: 16px; }
   .dialog-head { padding: 11px 14px; gap: 8px; }
   .dialog-head h2 { font-size: 15.5px; }
@@ -2117,7 +2117,7 @@ dialog.inplace-dialog :focus-visible {
 
 @media (max-width: 380px) {
   .cmp-sticky-bar { padding: 8px 10px; gap: 6px; }
-  .cmp-sticky-actions .btn { font-size: 12px; padding: 7px 9px; white-space: nowrap; }
+  .cmp-sticky-actions .btn { font-size: 12px; padding: 7px 10px; min-height: 44px; display: inline-flex; align-items: center; white-space: nowrap; }
 }
 
 @media print {
