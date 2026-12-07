@@ -1038,6 +1038,144 @@
       ],
       "youtubeLong": null,
       "youtubeShort": null
+    },
+    {
+      "id": "countertop-dishwasher",
+      "slug": "countertop-dishwasher",
+      "badge": "무설치·카운터탑 식기세척기 · 6인용 vs 3인용",
+      "title": "쿠쿠 더슬림 6인용(CDW-D0620TWE) vs 인앤아웃 6인용(CDW-CS0620TWE) 카운터탑 식기세척기 비교",
+      "subtitle": "깊이 345mm 초슬림·471,000원 vs 높이 456mm 저상·스텐 내부·530,000원 (대안: 완전 무설치 3인용 미닉스 PRO 369,000원) · 2026-12-07 공식몰 실측",
+      "leftId": "cuckoo-cdw-d0620twe",
+      "rightId": "cuckoo-cdw-cs0620twe",
+      "altIds": [
+        "minix-dishwasher-pro"
+      ],
+      "defaultView": "side",
+      "verdict": "깊이 155mm 차이, 좁은 상판은 더슬림 CDW-D0620TWE가 471,000원(깊이 345mm·열풍건조)이고 상부장 낮은 주방은 인앤아웃 CS0620TWE(높이 456mm·530,000원)이며 완전 무설치 원룸은 미닉스 PRO가 맞습니다.",
+      "tcoNote": "2026-12-07 코오롱몰·미닉스 공식몰 실측 판매가 기준입니다. 6인용 카운터탑은 주방 상판 깊이(보통 600mm)와 상부장 아래 높이(460~550mm), 급수 연결 가능 여부를 먼저 재고, 타공·급수 연결이 불가능한 전월세 원룸이라면 물탱크 급수 겸용 무설치 모델(미닉스 PRO)을 선택하세요.",
+      "diffRows": [
+        [
+          "공식몰 판매가 (2026-12-07)",
+          "471,000원 (정가 708,000원 · 33%↓)",
+          "530,000원 (정가 858,000원 · 38%↓)",
+          true
+        ],
+        [
+          "외형 치수 (가로×깊이×높이)",
+          "550 × 345 × 500 mm (깊이 155mm 슬림)",
+          "550 × 500 × 456 mm (높이 44mm 저상)",
+          true
+        ],
+        [
+          "수납 · 내부 구조",
+          "6인용 · 2단 바스켓 · 4중 입체 세척",
+          "6인용 · 스테인리스 내부 · 듀얼 노즐",
+          true
+        ],
+        [
+          "살균 · 건조 기능",
+          "고온 살균 · 자동 문열림 + 열풍건조",
+          "전기분해살균 · 내장 정수필터 · 자동 문열림",
+          true
+        ],
+        [
+          "소비전력 · 무게",
+          "1,350W · 약 21kg",
+          "1,260W · 약 21.5kg (에너지 2등급)",
+          true
+        ],
+        [
+          "배송 · 설치 전 주의",
+          "무료배송 · 상부장 높이 500mm+ 확인",
+          "무료배송 · 상판 깊이 500mm+ 확인",
+          true
+        ]
+      ],
+      "faq": [
+        {
+          "q": "싱크대 상판 깊이가 55~60cm로 좁은데 6인용 카운터탑을 올려도 앞이 튀어나오지 않나요?",
+          "a": "쿠쿠 더슬림 CDW-D0620TWE는 깊이가 345mm로 일반 6인용(500mm)보다 155mm 짧아 좁은 상판 위에서도 앞쪽 작업 공간을 남기기 유리합니다. 반대로 인앤아웃 CDW-CS0620TWE는 깊이가 500mm이므로 수전과 앞쪽 턱 여유를 반드시 먼저 실측해야 합니다."
+        },
+        {
+          "q": "상부장 아래 높이가 48cm 정도뿐인데 어떤 6인용 모델이 들어가나요?",
+          "a": "더슬림 CDW-D0620TWE는 높이가 500mm라 48cm 공간에 진입할 수 없습니다. 상부장 높이가 낮다면 높이 456mm인 인앤아웃 CDW-CS0620TWE나 높이 430mm인 미닉스 PRO(3인용)를 선택해야 합니다."
+        },
+        {
+          "q": "전월세 집이라 싱크대 타공이나 수도 연결을 전혀 못 하는데 6인용을 쓸 수 있나요?",
+          "a": "수도 직결이 전혀 불가능한 환경이라면 하단 물탱크 급수(최대 5.5L)와 직수를 모두 지원하는 완전 무설치·무타공 모델인 미닉스 미니 식기세척기 PRO(435×420×430mm · 850W · 369,000원)가 현실적인 대안입니다. 14인용 빌트인·프리스탠딩 비교는 기존 식기세척기 페이지에서 확인할 수 있습니다."
+        }
+      ],
+      "youtubeLong": null,
+      "youtubeShort": null
+    },
+    {
+      "id": "clothing-care",
+      "slug": "clothing-care",
+      "badge": "가정용 의류관리기 · 3~5벌 슬림 vs 5벌·9벌 대용량",
+      "title": "삼성 비스포크 AI 에어드레서 3~5벌(DF18CB8600ERA1) vs LG 스타일러 5벌(SC5MBR4ES) 의류관리기 비교",
+      "subtitle": "폭 445mm 초슬림·1,069,000원 vs 진동 무빙행어 5벌·1,640,000원 (대안: 5~9벌 대용량 에어드레서 1,949,000원) · 2026-12-07 삼성·LG 공식몰 실측",
+      "leftId": "samsung-airdresser-df18",
+      "rightId": "lg-styler-sc5mbr4es",
+      "altIds": [
+        "samsung-airdresser-df24"
+      ],
+      "defaultView": "front",
+      "verdict": "폭 155mm·57.1만 차이, 드레스룸 틈새 슬림은 에어드레서 3~5벌이 1,069,000원(폭 445mm)이고 진동 무빙행어 5벌은 LG 스타일러 SC5MBR4ES(1,640,000원·1,500W)이며 9벌 가족용은 에어드레서 대용량이 맞습니다.",
+      "tcoNote": "2026-12-07 삼성닷컴·LG전자 공식몰 판매가 기준입니다. 의류관리기는 높이 1,960~1,965mm·무게 80kg대 대형 설치 가전이므로 설치 전 천장 몰딩·방열 여유(LG 공식 설명서 기준 위 20·옆 5·뒤 5cm)와 도어 완전 개방 시 앞쪽 깊이(최대 1,190mm)를 반드시 실측하세요.",
+      "diffRows": [
+        [
+          "공식몰 판매가 (2026-12-07)",
+          "1,069,000원 (삼성닷컴 · ★5.0 · 25건)",
+          "1,640,000원 (LG 공식몰 · ★5.0 · 24건)",
+          true
+        ],
+        [
+          "외형 치수 (가로×깊이×높이)",
+          "445 × 595 × 1,960 mm (가로 155mm 슬림)",
+          "600 × 620 × 1,965 mm (도어 열림 깊이 1,190mm)",
+          true
+        ],
+        [
+          "수용 용량",
+          "일반 3~5벌 (안감케어 옷걸이 3개 기본)",
+          "상의 5벌 (무게 81kg · 스티머 제외 트림)",
+          true
+        ],
+        [
+          "케어 · 먼지 제거 방식",
+          "듀얼에어워시(바람) + 듀얼제트스팀",
+          "무빙행어(진동) + 트루스팀",
+          true
+        ],
+        [
+          "정격 소비전력 · KC",
+          "1,700W · 국내 정식 KC 인증",
+          "1,500W (-200W) · KC HM07125-23175",
+          true
+        ],
+        [
+          "설치 여유 · 220V 전원",
+          "단독 220V 콘센트 · 좁은 드레스룸 유리",
+          "위 20·옆 5·뒤 5cm 여유 · 16A 접지 콘센트",
+          true
+        ]
+      ],
+      "faq": [
+        {
+          "q": "드레스룸이나 현관 틈새 폭이 50cm밖에 안 되는데 어떤 의류관리기가 들어가나요?",
+          "a": "LG 스타일러 5벌(SC5MBR4ES)은 본체 폭이 600mm(여유 공간 포함 시 700mm 권장)라 50cm 틈새에 들어가지 않습니다. 50cm 내외 틈새에는 가로 폭 445mm인 삼성 에어드레서 일반용량(DF18CB8600ERA1) 같은 슬림 3~5벌 체급을 선택해야 합니다."
+        },
+        {
+          "q": "삼성 에어드레서(바람 방식)와 LG 스타일러(진동 무빙행어)는 체감 차이가 무엇인가요?",
+          "a": "삼성 에어드레서는 듀얼에어워시 바람과 스팀으로 먼지를 불어내는 구조라 진동 부담이 적고 가격 진입 장벽(1,069,000원)이 낮습니다. LG 스타일러는 옷걸이를 물리적으로 흔드는 무빙행어와 트루스팀을 결합하며 정격 소비전력이 1,500W로 200W 낮습니다."
+        },
+        {
+          "q": "겨울 롱패딩과 코트를 가족 3~4명이 매일 같이 돌리려면 3~5벌과 5~9벌 중 무엇을 골라야 하나요?",
+          "a": "에어드레서 일반용량(DF18)의 5벌 대용량케어 코스는 셔츠·티셔츠 두께 기준이며 기본 옷걸이가 3개입니다. 두꺼운 겨울 패딩·코트를 한 번에 여러 벌 관리하는 다인 가족이라면 가로 595mm 대용량 5~9벌 모델(DF24CB9900DRA1 · 1,949,000원 · 리뷰 384건) 또는 LG 5벌(SC5MBR4ES)을 비교하는 것이 합리적입니다."
+        }
+      ],
+      "youtubeLong": null,
+      "youtubeShort": null
     }
   ],
   "products": [
@@ -2408,6 +2546,174 @@
       "installNote": "국내 개발 스쿠프형 · 상단 모래 자동 보충 저장통 6L · 무게 약 28kg · 정격 120~220V 60Hz · 무료배송(3만 원 이상) · 개봉·사용 시 단순반품 제한",
       "bestFor": "가로 폭 495mm 콤팩트 설치 · 모래 자동 보충 저장통 6L로 장기 외출 관리 · 공식몰 평점 4.8(15건)",
       "tradeoff": "1,290,000원 고가이며 본체 무게가 약 28kg으로 이동·청소 시 성인 2인 운반이나 고정 위치 배치가 필요합니다."
+    },
+    {
+      "id": "cuckoo-cdw-d0620twe",
+      "name": "쿠쿠 더슬림 6인용 카운터탑 식기세척기 (CDW-D0620TWE)",
+      "brand": "쿠쿠",
+      "category": "dishwasher",
+      "categoryLabel": "식기세척기",
+      "price": 471000,
+      "originalPrice": 708000,
+      "discountPct": 33,
+      "priceDate": "2026-12-07",
+      "reviews": 0,
+      "rating": 0,
+      "kc": "국내 정식 유통 KC 인증(실물 라벨·고시 확인)",
+      "url": "https://www.kolonmall.com/Product/K1775189842038009WH01",
+      "widthMm": 550,
+      "depthMm": 345,
+      "heightMm": 500,
+      "watt": 1350,
+      "returnFeeWon": null,
+      "robotHeightMm": null,
+      "suctionPa": null,
+      "requiresPlumbing": true,
+      "requiresDrilling": false,
+      "plumbingMaxM": null,
+      "installNote": "6인용 카운터탑 · 깊이 345mm 초슬림 · 무게 약 21kg · 소비전력 1,350W · 2단 바스켓 · 4중 입체 세척 · 자동 문열림+열풍건조 · 무료배송(2026-12-07 코오롱몰 기준) · 설치 전 상부장 높이 500mm 이상 확인",
+      "bestFor": "깊이 345mm 초슬림으로 좁은 싱크대 상판 점유 최소화 · 2단 바스켓 · 자동 문열림+열풍건조(471,000원)",
+      "tradeoff": "높이가 500mm로 인앤아웃(456mm)보다 44mm 높아 상부장이 낮은 주방은 수직 여유를 먼저 재야 합니다."
+    },
+    {
+      "id": "cuckoo-cdw-cs0620twe",
+      "name": "쿠쿠 인앤아웃 6인용 카운터탑 식기세척기 (CDW-CS0620TWE)",
+      "brand": "쿠쿠",
+      "category": "dishwasher",
+      "categoryLabel": "식기세척기",
+      "price": 530000,
+      "originalPrice": 858000,
+      "discountPct": 38,
+      "priceDate": "2026-12-07",
+      "reviews": 0,
+      "rating": 0,
+      "kc": "국내 정식 유통 KC 인증(실물 라벨·고시 확인)",
+      "url": "https://www.kolonmall.com/Product/K1775189612121087WH01",
+      "widthMm": 550,
+      "depthMm": 500,
+      "heightMm": 456,
+      "watt": 1260,
+      "returnFeeWon": null,
+      "robotHeightMm": null,
+      "suctionPa": null,
+      "requiresPlumbing": true,
+      "requiresDrilling": false,
+      "plumbingMaxM": null,
+      "installNote": "6인용 카운터탑 · 높이 456mm 저상형 · 스테인리스 내부 · 전기분해살균 · 무게 약 21.5kg · 소비전력 1,260W · 에너지 2등급 · 자동 문열림 · 무료배송(2026-12-07 코오롱몰 기준)",
+      "bestFor": "높이 456mm로 상부장 낮은 주방 진입 유리 · 스테인리스 내부 · 전기분해살균+내장 정수필터",
+      "tradeoff": "깊이가 500mm로 더슬림(345mm)보다 155mm 길어 얕은 싱크대 상판에서는 앞쪽 돌출 여부를 확인해야 합니다."
+    },
+    {
+      "id": "minix-dishwasher-pro",
+      "name": "미닉스 미니 식기세척기 PRO 무설치·무타공 (MNDW-110, 3인용)",
+      "brand": "미닉스",
+      "category": "dishwasher",
+      "categoryLabel": "식기세척기",
+      "price": 369000,
+      "originalPrice": 619000,
+      "discountPct": 40,
+      "priceDate": "2026-12-07",
+      "reviews": 414,
+      "rating": 4.9,
+      "kc": "국내 정식 유통 KC 인증(실물 라벨·고시 확인)",
+      "url": "https://minix.life/product/detail.html?product_no=12",
+      "widthMm": 435,
+      "depthMm": 420,
+      "heightMm": 430,
+      "watt": 850,
+      "returnFeeWon": null,
+      "robotHeightMm": null,
+      "suctionPa": null,
+      "requiresPlumbing": false,
+      "requiresDrilling": false,
+      "plumbingMaxM": null,
+      "installNote": "3인용(1~2인 가구) 완전 무설치·무타공(하단 물탱크 최대 5.5L·직수 겸용) · 소비전력 850W · 고체세제 1팩 포함 · 무료배송(2026-12-07 미닉스 공식몰 기준)",
+      "bestFor": "타공·수도 연결 불가 원룸 완전 무설치 · 가로 435mm 콤팩트 · 공식몰 리뷰 414건(★4.9) · 369,000원",
+      "tradeoff": "3인용 소형 체급이라 큰 프라이팬이나 4인 가족 한 끼 식기를 한 번에 넣기에는 6인용 대비 내부 공간이 작습니다."
+    },
+    {
+      "id": "samsung-airdresser-df18",
+      "name": "삼성 Bespoke AI 에어드레서 일반용량 3~5벌 (DF18CB8600ERA1)",
+      "brand": "삼성전자",
+      "category": "laundry",
+      "categoryLabel": "세탁·의류관리기",
+      "price": 1069000,
+      "originalPrice": 1069000,
+      "discountPct": 0,
+      "priceDate": "2026-12-07",
+      "reviews": 25,
+      "rating": 5.0,
+      "kc": "국내 정식 유통 KC 인증(실물 라벨·고시 확인)",
+      "url": "https://www.samsung.com/sec/airdresser/package-df18cb8600era1-d2c/DF18CB8600ERA1/",
+      "widthMm": 445,
+      "depthMm": 595,
+      "heightMm": 1960,
+      "watt": 1700,
+      "returnFeeWon": null,
+      "robotHeightMm": null,
+      "suctionPa": null,
+      "requiresPlumbing": false,
+      "requiresDrilling": false,
+      "plumbingMaxM": null,
+      "installNote": "일반용량(안감케어 옷걸이 3개 기본 · 대용량케어 코스 최대 5벌) · 가로 445mm 슬림 · 소비전력 1,700W · 듀얼에어워시(바람)+듀얼제트스팀 · 2026-12-07 삼성닷컴 기준",
+      "bestFor": "가로 445mm 초슬림으로 드레스룸·현관 틈새 배치 · 1,069,000원 실속 진입 · 바람 방식 저진동 · 삼성닷컴 ★5.0(25건)",
+      "tradeoff": "기본 안감케어 옷걸이 3개 구성이며 대용량케어 5벌 코스는 셔츠·티셔츠 두께 기준이라 겨울 롱패딩 5벌 동시 관리에는 5~9벌 대용량이 낫습니다."
+    },
+    {
+      "id": "lg-styler-sc5mbr4es",
+      "name": "LG 스타일러 AI 오브제컬렉션 5벌 (SC5MBR4ES)",
+      "brand": "LG전자",
+      "category": "laundry",
+      "categoryLabel": "세탁·의류관리기",
+      "price": 1640000,
+      "originalPrice": 1640000,
+      "discountPct": 0,
+      "priceDate": "2026-12-07",
+      "reviews": 24,
+      "rating": 5.0,
+      "kc": "HM07125-23175 / R-R-LGE-RXGOOD1",
+      "url": "https://www.lge.co.kr/product/lg-styler/sc5mbr4es",
+      "widthMm": 600,
+      "depthMm": 620,
+      "heightMm": 1965,
+      "watt": 1500,
+      "returnFeeWon": null,
+      "robotHeightMm": null,
+      "suctionPa": null,
+      "requiresPlumbing": false,
+      "requiresDrilling": false,
+      "plumbingMaxM": null,
+      "installNote": "상의 5벌 · 무게 81kg · 도어 완전 개방 시 깊이 1,190mm · 소비전력 1,500W · 설치 여유 위 20·옆 5·뒤 5cm · 무빙행어+트루스팀 · 2026-12-07 LG 공식몰 기준",
+      "bestFor": "진동 무빙행어+트루스팀 5벌 관리 · 소비전력 1,500W · KC(HM07125-23175) 공식 고시 · LG 공식몰 ★5.0(24건)",
+      "tradeoff": "가로 600mm·도어 열림 깊이 1,190mm·설치 여유(위 20·옆 5·뒤 5cm)가 필요하고 고압 핸디스티머·자동 환기 시스템은 제외된 기본 5벌 트림입니다."
+    },
+    {
+      "id": "samsung-airdresser-df24",
+      "name": "삼성 Bespoke AI 에어드레서 대용량 5~9벌 (DF24CB9900DRA1)",
+      "brand": "삼성전자",
+      "category": "laundry",
+      "categoryLabel": "세탁·의류관리기",
+      "price": 1949000,
+      "originalPrice": 1949000,
+      "discountPct": 0,
+      "priceDate": "2026-12-07",
+      "reviews": 384,
+      "rating": 4.8,
+      "kc": "국내 정식 유통 KC 인증(실물 라벨·고시 확인)",
+      "url": "https://www.samsung.com/sec/airdresser/package-df24cb9900dra1-d2c/DF24CB9900DRA1/",
+      "widthMm": 595,
+      "depthMm": 595,
+      "heightMm": 1960,
+      "watt": 1700,
+      "returnFeeWon": null,
+      "robotHeightMm": null,
+      "suctionPa": null,
+      "requiresPlumbing": false,
+      "requiresDrilling": false,
+      "plumbingMaxM": null,
+      "installNote": "대용량 5~9벌 · 긴 옷 케어존 · 가로 595mm · 소비전력 1,700W · 듀얼에어워시+듀얼제트스팀 · 2026-12-07 삼성닷컴 기준",
+      "bestFor": "최대 9벌 대용량 케어로 3~4인 가족 겨울 외투 일괄 관리 · 삼성닷컴 리뷰 384건(★4.8) 검증",
+      "tradeoff": "1,949,000원 고가이며 가로 폭이 595mm로 3~5벌 일반용량(445mm)보다 150mm 더 넓은 설치 공간이 필요합니다."
     }
   ]
 }
