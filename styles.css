@@ -1034,9 +1034,9 @@ main { padding: 32px 0 96px; }
   border-color: var(--line-strong);
   box-shadow: var(--shadow-sm);
 }
-.product-card.status-ok { border-top: 3px solid var(--ok); }
-.product-card.status-warn { border-top: 3px solid var(--warn); }
-.product-card.status-bad { border-top: 3px solid var(--bad); opacity: 0.86; }
+.product-card.status-ok { border-color: var(--ok); }
+.product-card.status-warn { border-color: var(--warn); }
+.product-card.status-bad { border-color: var(--bad); opacity: 0.86; }
 
 .card-head {
   display: flex;
@@ -1179,7 +1179,7 @@ main { padding: 32px 0 96px; }
 .verdict-banner {
   background: var(--accent-soft);
   border: 1px solid var(--accent-border);
-  border-left: 4px solid var(--accent);
+  border: 1px solid var(--accent-border);
   border-radius: 10px;
   padding: 14px 16px;
   margin-bottom: 16px;
@@ -1190,7 +1190,7 @@ main { padding: 32px 0 96px; }
 .tco-box {
   background: var(--surface-tint);
   border: 1px solid var(--line);
-  border-left: 4px solid var(--deal);
+  border: 1px solid var(--deal-border);
   border-radius: 10px;
   padding: 14px 16px;
   margin-bottom: 16px;
@@ -2228,6 +2228,12 @@ dialog.inplace-dialog :focus-visible {
 .cta-primary-44 { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; background: var(--accent); color: var(--bg); border-radius: var(--radius); font-size: 14px; font-weight: 700; text-decoration: none; }
 .cta-primary-44:hover { background: var(--accent-hover); }
 .hero-verdict { margin: 10px 0 0; padding: 10px 12px; background: var(--accent-soft); border: 1px solid var(--accent-border); border-radius: var(--radius); color: var(--ink); font-size: 14px; font-weight: 700; line-height: 1.45; }
+.next-compare-box { margin-top: 16px; padding: 12px 14px; background: var(--bg-deep); border: 1px solid var(--line); border-radius: var(--radius); }
+.nc-label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+.nc-link { display: flex; flex-direction: column; gap: 2px; color: var(--ink); text-decoration: none; min-height: 44px; justify-content: center; }
+.nc-link strong { font-size: 14px; color: var(--accent); }
+.nc-link span { font-size: 13px; color: var(--ink-2); }
+.cmp-bottom-actions { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
