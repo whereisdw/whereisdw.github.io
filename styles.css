@@ -1,36 +1,41 @@
 :root {
-  --bg: #f5f2eb;
-  --bg-deep: #ece7dc;
+  /* v1.3-B locked design tokens (design/tokens.json + 3-judge calibrated PASS) */
+  --bg: #f7f5f0;
+  --bg-deep: #f1efe8;
   --surface: #ffffff;
-  --surface-tint: #faf8f3;
-  --surface-soft: #f0ece3;
-  --ink: #171614;
-  --ink-2: #3a3731;
-  --muted: #524d45;
-  --subtle: #5e584f;
-  --line: #e2ddd2;
-  --line-strong: #cfc8ba;
-  --accent: #1a3a2a;
-  --accent-hover: #122920;
-  --accent-soft: #ebf2ee;
-  --accent-border: #c1d5ca;
-  --deal: #a93518;
-  --deal-hover: #8f2c14;
-  --deal-soft: #fdf1ee;
-  --deal-border: #f3cbc2;
-  --ok: #1b6b49;
-  --ok-soft: #eaf5ef;
-  --warn: #9a5b13;
-  --warn-soft: #fbf4e4;
-  --bad: #b42318;
-  --bad-soft: #fdf0ee;
-  --radius-sm: 8px;
-  --radius: 14px;
-  --radius-lg: 20px;
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --shadow-xs: 0 1px 2px rgba(23, 22, 20, 0.04);
-  --shadow-sm: 0 4px 16px rgba(23, 22, 20, 0.05);
-  --shadow-md: 0 14px 36px rgba(23, 22, 20, 0.09);
+  --surface-tint: #f7f5f0;
+  --surface-soft: #f1efe8;
+  --ink: #1a1917;
+  --ink-2: #4a4741;
+  --muted: #6e6b64;
+  --subtle: #6e6b64;
+  --line: #e6e3dc;
+  --line-strong: #8a867d;
+  --accent: #1e4d3b;
+  --accent-hover: #163a2c;
+  --accent-soft: #eaf2ee;
+  --accent-border: #b8cfc4;
+  --deal: #8c2f14;
+  --deal-hover: #70240e;
+  --deal-soft: #fbf0ec;
+  --deal-border: #e6c4b8;
+  --ok: #1e4d3b;
+  --ok-soft: #eaf2ee;
+  --warn: #8c2f14;
+  --warn-soft: #fbf0ec;
+  --bad: #8c2f14;
+  --bad-soft: #fbf0ec;
+  --radius-sm: 4px;
+  --radius: 6px;
+  --radius-lg: 8px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 100ms;
+  --dur-norm: 160ms;
+  --dur-sig: 260ms;
+  --dur-cut: 420ms;
+  --shadow-xs: none;
+  --shadow-sm: none;
+  --shadow-md: none;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -2120,6 +2125,53 @@ dialog.inplace-dialog :focus-visible {
   .cmp-sticky-bar { padding: 6px 9px; gap: 4px; }
   .cmp-sticky-info strong { font-size: 11.5px; line-height: 1.25; }
   .cmp-sticky-actions .btn { font-size: 12px; padding: 7px 10px; min-height: 44px; display: inline-flex; align-items: center; white-space: nowrap; }
+}
+
+/* v1.3-B ledger numeric alignment + utility classes (replacing inline styles) */
+.tnum,
+.price-now,
+.price-orig,
+.diff-table td {
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
+.u-mt0 { margin-top: 0; }
+.u-mt12 { margin-top: 12px; }
+.u-mt14 { margin-top: 14px; }
+.u-mt16 { margin-top: 16px; }
+.u-mt20 { margin-top: 20px; }
+.u-mt22 { margin-top: 22px; }
+.u-nowrap { white-space: nowrap; }
+.u-no-underline { text-decoration: none; }
+.u-center-mb12 { margin: 0 auto 12px; }
+.u-range-full { width: 100%; accent-color: var(--accent); }
+.u-elec-grid-auto { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+.u-muted-lead { margin: 0 0 8px; font-size: 13.5px; color: var(--muted); }
+.u-muted-note { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
+.u-btn-on-dark { background: rgba(255, 255, 255, 0.1); color: #ffffff; border-color: rgba(255, 255, 255, 0.2); }
+.u-price-row-hero { margin: 14px 0 18px; }
+.u-price-now-lg { font-size: 28px; }
+.u-fit-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.u-fit-label { font-size: 12.5px; font-weight: 700; }
+.u-fit-input { width: 100%; height: 38px; margin-top: 4px; padding: 0 10px; border: 1px solid var(--line-strong); border-radius: var(--radius-lg); }
+.u-fit-msg { margin: 10px 0 0; font-size: 13.5px; font-weight: 600; color: var(--accent); }
+.u-404-wrap { padding: 56px 16px; }
+.u-404-card { max-width: 680px; margin: 0 auto; text-align: center; }
+.u-404-title { font-size: 28px; margin: 0 0 12px; }
+.u-404-desc { color: var(--muted); margin: 0 0 22px; }
+.u-404-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.u-404-foot { margin: 18px 0 0; font-size: 12.5px; color: var(--subtle); }
+.u-404-mail { color: var(--accent); font-weight: 700; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .cmp-sticky-bar,
+  .btn,
+  .card,
+  .toast {
+    transition: none !important;
+    animation: none !important;
+  }
 }
 
 @media print {
