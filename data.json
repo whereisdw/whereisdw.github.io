@@ -253,7 +253,13 @@
       "seoTitle": "펫드라이룸 비교 · 디클펫 vs 페페 반품비 8천 vs 3.4만",
       "seoDescription": "펫드라이룸 3종 비교. 19.9만 입문·33.9만 디클펫 프로 vs 47.9만 페페(내부 430×500×450mm) 왕복 반품비 8,000원 vs 34,000원 대조 (2026-12-04 확인·변동 가능).",
       "chipLabel": "페페 펫드라이룸 DR-100PRO",
-      "sortCardsByPrice": true
+      "sortCardsByPrice": true,
+      "shortBtnLabel": "펫드라이룸 3종 비교 (19.9만~) →",
+      "relatedSlugs": [
+        "cat-litter-box",
+        "pet-water-fountain",
+        "pet-auto-feeder"
+      ]
     },
     {
       "id": "w16-baby-formula-pot",
@@ -1061,7 +1067,13 @@
       "youtubeShort": null,
       "seoTitle": "고양이 자동화장실 · 퓨라맥스 2(배변통 7L) vs 넬로(12L)·라비봇2(폭 495mm)",
       "seoDescription": "고양이 자동화장실 3종 비교. 배변통 7L 퓨라맥스 2(49.99만)·배변통 12L 넬로(59.9만) vs 폭 495mm 라비봇2(129만) 크기·반품 제한 대조 (2026-12-07 확인·변동 가능).",
-      "chipLabel": "펫킷 퓨라맥스 2 프리미엄"
+      "chipLabel": "펫킷 퓨라맥스 2 프리미엄",
+      "shortBtnLabel": "고양이 자동화장실 3종 (49.99만~) →",
+      "relatedSlugs": [
+        "pet-water-fountain",
+        "pet-auto-feeder",
+        "pet-dryroom"
+      ]
     },
     {
       "id": "countertop-dishwasher",
@@ -1266,7 +1278,13 @@
         }
       ],
       "seoTitle": "고양이 정수기 비교 · 펫킷 솔로 2(2.0L) vs 넬로 UV(1.5L)",
-      "seoDescription": "고양이 정수기 2종 비교. 2.0L·폭 185mm·다중 필터 펫킷 솔로 2(8.5만) vs 1.5L·UV 살균·쿠쿠 A/S 넬로(8.55만) 스펙 대조 (2026-12-07 확인·변동 가능)."
+      "seoDescription": "고양이 정수기 2종 비교. 2.0L·폭 185mm·다중 필터 펫킷 솔로 2(8.5만) vs 1.5L·UV 살균·쿠쿠 A/S 넬로(8.55만) 스펙 대조 (2026-12-07 확인·변동 가능).",
+      "shortBtnLabel": "고양이 정수기 2종 비교 (8.5만~) →",
+      "relatedSlugs": [
+        "pet-auto-feeder",
+        "cat-litter-box",
+        "pet-dryroom"
+      ]
     },
     {
       "id": "pet-auto-feeder",
@@ -1337,7 +1355,13 @@
       "seoTitle": "고양이 자동 급식기 비교 · 쿠쿠 넬로 vs 펫킷 듀얼·헤이홈",
       "seoDescription": "고양이 자동 급식기 3종 비교. 2026-12-07 확인 6L 폭 192mm 넬로(16만)·5L 듀얼 펫킷(23.9만) vs 비카메라 헤이홈(12.8만, 2026-12-04) 대조 (가격 변동 가능).",
       "chipLabel": "쿠쿠 넬로 홈 카메라 NFD-B0610W",
-      "sortCardsByPrice": true
+      "sortCardsByPrice": true,
+      "shortBtnLabel": "자동 급식기 3종 비교 (12.8만~) →",
+      "relatedSlugs": [
+        "pet-water-fountain",
+        "cat-litter-box",
+        "pet-dryroom"
+      ]
     },
     {
       "id": "samsung-vs-winix-airpurifier",
@@ -2366,7 +2390,9 @@
       "shippingHandlingMinDays": 0,
       "shippingHandlingMaxDays": 0,
       "shippingTransitMinDays": 1,
-      "shippingTransitMaxDays": 2
+      "shippingTransitMaxDays": 2,
+      "shortAnchor": "페페 DR-100PRO · 11kg 이하·반품 3.4만 상세 →",
+      "shortName": "페페 DR-100PRO"
     },
     {
       "id": "dclpet-loveair",
@@ -2398,7 +2424,9 @@
       "shippingHandlingMinDays": 0,
       "shippingHandlingMaxDays": 0,
       "shippingTransitMinDays": 1,
-      "shippingTransitMaxDays": 2
+      "shippingTransitMaxDays": 2,
+      "shortAnchor": "러브에어 입문 · 외형 460×480·반품 8천 상세 →",
+      "shortName": "러브에어 입문"
     },
     {
       "id": "dclpet-loveair-pro",
@@ -2430,7 +2458,9 @@
       "shippingHandlingMinDays": 0,
       "shippingHandlingMaxDays": 0,
       "shippingTransitMinDays": 1,
-      "shippingTransitMaxDays": 2
+      "shippingTransitMaxDays": 2,
+      "shortAnchor": "러브에어 프로 · 62L 듀얼팬 상세 →",
+      "shortName": "러브에어 프로"
     },
     {
       "id": "cuchen-titan-6",
@@ -2755,7 +2785,9 @@
       "installNote": "288×175×302mm · 어댑터 DC 5V (소비전력 W 판매처 확인) · 앱 원격 급식 예약 · 쿠폰·최종가는 링크에서 확인(기준일 2026-12-04)",
       "bestFor": "카메라 없이 앱 정량 예약만 필요하면 → 헤이홈 스마트 펫 자동급식기 (128,000원 · 2026-12-04 확인 · 쿠폰가·판매처별 변동)",
       "tradeoff": "습식·동결건조 대알갱이 사료는 걸림 여부를 상세페이지 권장 크기와 대조하세요. 개봉·사료 투입 반품 조건과 반품비·사료통 용량·건전지 백업·분리 세척 범위는 판매처 상세 확인이 필요합니다.",
-      "youtubeLong": "https://youtu.be/CtFaI49b-SM"
+      "youtubeLong": "https://youtu.be/CtFaI49b-SM",
+      "shortAnchor": "헤이홈 급식기 · 비카메라 앱 예약 상세 →",
+      "shortName": "헤이홈 급식기"
     },
     {
       "id": "petkit-puramax2-pro",
@@ -2782,7 +2814,9 @@
       "plumbingMaxM": null,
       "installNote": "밀폐 드럼 76L · 배변통 7L · 무게 10kg · 작동 소음 약 35dB · 권장 체중 1.5~10kg · 어댑터 정격 DC 12V 2A (소비전력 판매처 확인) · 2.4GHz Wi-Fi · 스프레이·매트 포함 · 무료배송(5만 원 이상) · 개봉·사용 시 반품 제한",
       "bestFor": "밀폐 드럼 76L(배변통 7L)·약 35dB·스프레이+매트 구성이면 → 펫킷 퓨라맥스 2 프리미엄 (499,900원 · 2026-12-07 확인 · 판매처별 변동)",
-      "tradeoff": "밀폐 입구 구조라 좁은 통로를 싫어하는 고양이는 적응 기간이 필요하며, 1.5kg 미만 아기 고양이는 자동 모드가 제한됩니다. 개봉·사용 시 반품이 제한되며 호환 모래·반품비·A/S 기간은 판매처 상세 확인이 필요합니다."
+      "tradeoff": "밀폐 입구 구조라 좁은 통로를 싫어하는 고양이는 적응 기간이 필요하며, 1.5kg 미만 아기 고양이는 자동 모드가 제한됩니다. 개봉·사용 시 반품이 제한되며 호환 모래·반품비·A/S 기간은 판매처 상세 확인이 필요합니다.",
+      "shortAnchor": "퓨라맥스 2 · 76L 밀폐·약 35dB 상세 →",
+      "shortName": "퓨라맥스 2"
     },
     {
       "id": "nello-open-a6510w",
@@ -2810,7 +2844,9 @@
       "installNote": "상단 개방 오픈형 · 전체 통 65L · 배변통 12L · 무게 12.5kg · 최대 소비전력 약 7W (어댑터 DC 12V 2A) · 무료배송 · 개봉·사용 시 단순반품 제한",
       "bestFor": "상단 개방 오픈형(전체 통 65L·배변통 12L)·쿠쿠 국내 A/S가 우선이면 → 쿠쿠 넬로 오픈형 (599,000원 · 2026-12-07 확인 · 판매처별 변동)",
       "tradeoff": "가로 665×깊이 655mm(무게 12.5kg)로 바닥 점유 면적이 넓어 폭 70cm 이상 여유 공간을 먼저 재야 합니다. 개봉·사용 시 단순반품이 제한되며, 소음(dB)·권장 체중·호환 모래·반품비·A/S 기간은 판매처 상세 확인이 필요합니다.",
-      "watt": 7
+      "watt": 7,
+      "shortAnchor": "넬로 화장실 · 오픈형 12L·폭 665mm 상세 →",
+      "shortName": "넬로 화장실"
     },
     {
       "id": "purrsong-lavviebot2",
@@ -2837,7 +2873,9 @@
       "plumbingMaxM": null,
       "installNote": "국내 개발 스쿠프형 · 상단 모래 자동 보충 저장통 6L · 무게 약 28kg · 전원 120~220V 60Hz (소비전력 W 판매처 확인) · 무료배송(3만 원 이상) · 개봉·사용 시 단순반품 제한",
       "bestFor": "가로 폭 495mm 슬림 배치·모래 6L 자동 보충(스쿠프형)이 필요하면 → 펄송 라비봇2 (1,290,000원 · 2026-12-07 확인 · 판매처별 변동)",
-      "tradeoff": "1,290,000원 고가이며 본체 무게가 약 28kg으로 성인 2인 운반·고정 위치 배치가 필요합니다. 개봉·사용 시 단순반품이 제한되며, 소음(dB)·소비전력·권장 체중·호환 모래·반품비·A/S 기간은 판매처 상세 확인이 필요합니다."
+      "tradeoff": "1,290,000원 고가이며 본체 무게가 약 28kg으로 성인 2인 운반·고정 위치 배치가 필요합니다. 개봉·사용 시 단순반품이 제한되며, 소음(dB)·소비전력·권장 체중·호환 모래·반품비·A/S 기간은 판매처 상세 확인이 필요합니다.",
+      "shortAnchor": "라비봇2 · 폭 495mm·모래 보충 6L 상세 →",
+      "shortName": "라비봇2"
     },
     {
       "id": "cuckoo-cdw-d0620twe",
@@ -3033,7 +3071,9 @@
       "installNote": "물탱크 2.0L · 크기 185×185×164mm · 무선 모터 3.0(전선 분리 방수 베이스) · 정격 2W (어댑터 DC 5V 1A) · 물 부족 공회전 차단 · 5만 원 이상 무료배송 · 개봉·사용 시 반품 제한",
       "bestFor": "2.0L 수조·폭 185mm·다중 필터·무선 펌프 통세척이면 → 펫킷 솔로 2 (85,000원 · 2026-12-07 확인 · 판매처별 변동)",
       "tradeoff": "내장 UV 살균은 없고 전용 필터·스펀지는 주기적 교체가 필요합니다. 개봉·사용 시 반품이 제한되며, 필터 교체 주기·소모품 가격·소음(dB)·A/S 기간·반품비는 판매처 상세 확인이 필요합니다.",
-      "watt": 2
+      "watt": 2,
+      "shortAnchor": "펫킷 솔로 2 · 2.0L·폭 185mm 상세 →",
+      "shortName": "펫킷 솔로 2"
     },
     {
       "id": "nello-uv-fountain-150",
@@ -3061,7 +3101,9 @@
       "installNote": "물탱크 1.5L(상단 수반 150mL) · 크기 245×249×161mm · 무게 약 1.3kg · 무선 펌프 + UV 살균 · 최대 7W (220V 60Hz · UV 포함 상한) · 쿠쿠 공식 A/S · 무료배송 · 개봉·사용 시 반품 제한",
       "bestFor": "1.5L 수조(상단 수반 150mL)·UV 살균·무선 펌프·쿠쿠 공식 A/S면 → 쿠쿠 넬로 UV 급수기 (85,500원 · 2026-12-07 확인 · 판매처별 변동)",
       "tradeoff": "1.5L 수조라 다묘 가정은 보충 주기가 짧고 가로 245×깊이 249mm 바닥 자리를 먼저 재야 합니다. 개봉·사용 시 반품이 제한되며, 필터 교체 주기·소모품 가격·소음(dB)·A/S 기간·반품비는 판매처 상세 확인이 필요합니다.",
-      "watt": 7
+      "watt": 7,
+      "shortAnchor": "넬로 UV · 1.5L·쿠쿠 A/S 상세 →",
+      "shortName": "넬로 UV"
     },
     {
       "id": "nello-cam-feeder-b0610w",
@@ -3089,7 +3131,9 @@
       "installNote": "사료통 6L · 크기 192×335×364mm · 무게 약 1.75kg · 스마트 홈 카메라 실시간 확인 + 양방향 음성 · 소비전력 5W (어댑터 DC 5V 1A) · 쿠쿠 공식 A/S · 무료배송 · 개봉·사용 시 반품 제한",
       "bestFor": "6L 대용량·폭 192mm 슬림 카메라·양방향 음성·쿠쿠 공식 A/S면 → 쿠쿠 넬로 홈 카메라 (160,000원 · 2026-12-07 확인 · 판매처별 변동)",
       "tradeoff": "단일 사료통 구조라 처방식·일반식 2종 사료를 나눠 급여해야 하는 다묘·알레르기 가정에는 맞지 않습니다. 개봉·사료 투입 시 반품이 제한되며 반품비·건전지 백업·권장 사료 크기·분리 세척 범위는 판매처 상세 확인이 필요합니다.",
-      "watt": 5
+      "watt": 5,
+      "shortAnchor": "넬로 급식기 · 6L·폭 192mm 상세 →",
+      "shortName": "넬로 급식기"
     },
     {
       "id": "petkit-yumshare-dual-cam",
@@ -3116,7 +3160,9 @@
       "plumbingMaxM": null,
       "installNote": "듀얼 호퍼 5.0L(2종 사료 분리 보관) · 크기 247.5×293×362mm · 스마트홈 카메라 모니터링 · 어댑터 정격 DC 6V 2A (소비전력 판매처 확인) + D형 건전지 4개 비상 전원 · 5만 원 이상 무료배송 · 개봉·사용 시 반품 제한",
       "bestFor": "5.0L 2종 사료 분리·D형 건전지 4개 백업·카메라가 필요하면 → 펫킷 얌쉐어 듀얼 (239,000원 · 2026-12-07 확인 · 판매처별 변동)",
-      "tradeoff": "단일 호퍼 모델보다 가격대가 높고 가로 폭 약 248mm 여유 공간이 필요합니다. 개봉·사용 시 반품이 제한되며 반품비·A/S·권장 사료 크기·분리 세척 범위는 판매처 상세 확인이 필요합니다."
+      "tradeoff": "단일 호퍼 모델보다 가격대가 높고 가로 폭 약 248mm 여유 공간이 필요합니다. 개봉·사용 시 반품이 제한되며 반품비·A/S·권장 사료 크기·분리 세척 범위는 판매처 상세 확인이 필요합니다.",
+      "shortAnchor": "펫킷 듀얼 · 5L 2종·D건전지 4개 상세 →",
+      "shortName": "펫킷 듀얼"
     }
   ]
 }
