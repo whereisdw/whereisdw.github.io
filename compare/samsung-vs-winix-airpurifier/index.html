@@ -45,20 +45,14 @@
       <a href="../../">홈</a><span>/</span><a href="../../category/airpurifier/">공기청정기 (원룸·거실 평형별)</a><span>/</span><span>공식 제공고시 대조 (2026-12-04)</span>
     </div>
     <h1>위닉스 제로S 13평 vs 삼성 블루스카이 3100 10평 원룸 공기청정기 비교</h1>
-    <p class="hero-sub">13평(43㎡)·2등급·깊이 22cm 159,000원 vs 10평·26W·SmartThings 앱 252,000원 · 2026&#8209;12&#8209;04 네이버 공식 파트너 기준</p>
+    <p class="hero-verdict" aria-label="1초 핵심 결론">9.3만 절약·13평(43㎡)·깊이 22cm 슬림 → 위닉스 제로S(159,000원) / 침실 26W 저전력·SmartThings 앱 연동 → 삼성 블루스카이 3100(252,000원) (2026&#8209;12&#8209;04 확인 · 변동 가능)</p>
     <div class="hero-cta-box u-mt14">
-      <a class="btn btn-deal" href="https://cshop.naver.com/picknote_home" target="_blank" rel="noopener noreferrer sponsored" data-affiliate="naver-bc">네이버 특가 43종 · 전체 56종 ↗</a>
+      <a class="btn btn-deal" href="https://naver.me/5ECXzBw6" target="_blank" rel="noopener noreferrer sponsored" data-affiliate="naver-bc" data-aff-slug="samsung-vs-winix-airpurifier" data-aff-prod="winix-zeros-13" data-aff-slot="hero_primary">위닉스 제로S 13평형 공기청정기 네이버 공식 스토어 확인 ↗</a>
       <a class="btn btn-secondary" href="../../?tab=scale&amp;cmp=samsung-vs-winix-airpurifier&amp;view=front">3면 실측 CAD 도면 비교 →</a>
-      <button class="btn btn-secondary js-copy-page-url" type="button" data-default-label="이 비교표 공유">이 비교표 공유</button>
-    </div>
-    <div class="cmp-quick-picks" aria-label="비교 모델 공식 판매처 바로가기">
-      <a class="cmp-quick-pick" href="https://naver.me/5ECXzBw6" target="_blank" rel="noopener noreferrer sponsored" data-affiliate="naver-bc"><span>위닉스 제로S 13평형 공기청정기</span><strong>159,000원</strong> ↗</a>
-      <a class="cmp-quick-pick" href="https://naver.me/59lyrqfS" target="_blank" rel="noopener noreferrer sponsored" data-affiliate="naver-bc"><span>삼성 블루스카이 3100 10평형 공기청정기</span><strong>252,000원</strong> ↗</a>
     </div>
   </div></header>
   <main class="wrap"><div class="card">
     <!-- gate1-affiliate-status: direct-naver-bc=2 pending-owner=0 (신규 naver.me/ 교체 [사장님 몫]) -->
-    <div class="verdict-banner" aria-label="핵심 결론">9.3만 절약·13평(43㎡)·깊이 22cm 슬림 → 위닉스 제로S(159,000원) / 침실 26W 저전력·SmartThings 앱 연동 → 삼성 블루스카이 3100(252,000원) (2026&#8209;12&#8209;04 확인 · 변동 가능)</div>
     <section class="cmp-cards-grid" aria-label="비교 모델 바로가기">
       <article class="cmp-card is-lead">
         <div class="cmp-card-top">
@@ -142,7 +136,8 @@
       </div>
     </section>
     <div class="u-mt20">
-      <p class="u-muted-lead">우리 집 가로·깊이·높이·예산으로 바로 설치 가능 여부를 대조하려면 <a href="../../?cat=airpurifier"><strong>사기 전 노트 10초 공간 맞춤 진단기</strong></a> 또는 <a href="../../category/airpurifier/"><strong>공기청정기 (원룸·거실 평형별) 전체 보기</strong></a>를 이용해 보세요.</p>
+      <p class="u-muted-lead">우리 집 자리 치수와 예산에 들어가는지 바로 확인하고 싶다면 <a href="../../?cat=airpurifier"><strong>사기 전 노트 10초 공간 맞춤 진단기</strong></a>나 <a href="../../category/airpurifier/"><strong>공기청정기 (원룸·거실 평형별) 전체 보기</strong></a>에서 대조해 보세요.</p>
+      <div class="cmp-bottom-actions"><a class="btn btn-secondary btn-sm" href="https://cshop.naver.com/picknote_home" target="_blank" rel="noopener noreferrer sponsored" data-affiliate="naver-bc">네이버 연결 상품 43종 · 전체 56종 ↗</a><button class="btn btn-secondary btn-sm js-copy-page-url" type="button" data-default-label="이 비교표 공유">이 비교표 공유</button></div>
       <details class="other-cats-details">
         <summary>다른 카테고리 비교 20개 펼쳐 보기</summary>
         <div class="sibling-links">
@@ -207,6 +202,29 @@
           }
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(url).then(function(){ flash('링크 복사됨 ✓'); }).catch(fallback);
+          } else {
+            fallback();
+          }
+        });
+      });
+      document.querySelectorAll('.js-copy-text').forEach(function(btn){
+        btn.addEventListener('click', function(){
+          var txt = btn.getAttribute('data-copy-text') || '';
+          var orig = btn.getAttribute('data-default-label') || btn.textContent;
+          var okMsg = btn.getAttribute('data-copied-label') || '복사됨 ✓';
+          function flash(msg){ btn.textContent = msg; clearTimeout(btn.__t); btn.__t = setTimeout(function(){ btn.textContent = orig; }, 2200); }
+          function fallback(){
+            try {
+              var ta = document.createElement('textarea');
+              ta.value = txt; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+              document.body.appendChild(ta); ta.select();
+              var ok = document.execCommand('copy');
+              document.body.removeChild(ta);
+              flash(ok ? okMsg : '직접 복사해 주세요');
+            } catch(e) { flash('직접 복사해 주세요'); }
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(function(){ flash(okMsg); }).catch(fallback);
           } else {
             fallback();
           }

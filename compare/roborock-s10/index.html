@@ -45,21 +45,14 @@
       <a href="../../">홈</a><span>/</span><a href="../../category/robot/">로봇청소기 (일반형·직배수형)</a><span>/</span><span>공식 제공고시 대조 (2026-12-02)</span>
     </div>
     <h1>로보락 S10 MaxV Slim 일반 물통형 vs 직배수형</h1>
-    <p class="hero-sub">본체 7.98cm·36,000Pa는 동일 · 도크 높이 18.8cm(48.8 vs 30.0cm)와 배수 제약으로 갈림</p>
+    <p class="hero-verdict" aria-label="1초 핵심 결론">타공 불가·이동 설치·15만 절약 → 일반 물통형(149만) / 배수 50cm 이하·수전 6m 이내 직배수 → 직배수형(164만) (2026&#8209;12&#8209;02 확인 · 변동 가능)</p>
     <div class="hero-cta-box u-mt14">
-      <a class="btn btn-deal" href="https://cshop.naver.com/picknote_home" target="_blank" rel="noopener noreferrer sponsored" data-affiliate="naver-bc">네이버 특가 43종 · 전체 56종 ↗</a>
+      <a class="btn btn-deal" href="https://naver.me/5B0oUzFV" target="_blank" rel="noopener noreferrer sponsored" data-affiliate="naver-bc" data-aff-slug="roborock-s10" data-aff-prod="roborock-s10-std" data-aff-slot="hero_primary">로보락 S10 MaxV Slim 네이버 공식 스토어 확인 ↗</a>
       <a class="btn btn-secondary" href="../../?tab=scale&amp;cmp=w2-roborock-s10&amp;view=side">3면 실측 CAD 도면 비교 →</a>
-      <a class="btn btn-secondary" href="https://youtu.be/JmwO2mYqJ1U" target="_blank" rel="noopener noreferrer">비교 영상 ▶</a>
-      <button class="btn btn-secondary js-copy-page-url" type="button" data-default-label="이 비교표 공유">이 비교표 공유</button>
-    </div>
-    <div class="cmp-quick-picks" aria-label="비교 모델 공식 판매처 바로가기">
-      <a class="cmp-quick-pick" href="https://naver.me/5B0oUzFV" target="_blank" rel="noopener noreferrer sponsored" data-affiliate="naver-bc"><span>로보락 S10 MaxV Slim</span><strong>1,490,000원</strong> ↗</a>
-      <a class="cmp-quick-pick" href="https://naver.me/xNpMbRHE" target="_blank" rel="noopener noreferrer sponsored" data-affiliate="naver-bc"><span>로보락 S10 MaxV Slim</span><strong>1,640,000원</strong> ↗</a>
     </div>
   </div></header>
   <main class="wrap"><div class="card">
     <!-- gate1-affiliate-status: direct-naver-bc=2 pending-owner=0 (신규 naver.me/ 교체 [사장님 몫]) -->
-    <div class="verdict-banner" aria-label="핵심 결론">타공 불가·이동 설치·15만 절약 → 일반 물통형(149만) / 배수 50cm 이하·수전 6m 이내 직배수 → 직배수형(164만) (2026&#8209;12&#8209;02 확인 · 변동 가능)</div>
     <section class="cmp-cards-grid" aria-label="비교 모델 바로가기">
       <article class="cmp-card is-lead">
         <div class="cmp-card-top">
@@ -112,7 +105,8 @@
       </div>
     </section>
     <div class="u-mt20">
-      <p class="u-muted-lead">우리 집 가로·깊이·높이·예산으로 바로 설치 가능 여부를 대조하려면 <a href="../../?cat=robot"><strong>사기 전 노트 10초 공간 맞춤 진단기</strong></a> 또는 <a href="../../category/robot/"><strong>로봇청소기 (일반형·직배수형) 전체 보기</strong></a>를 이용해 보세요.</p>
+      <p class="u-muted-lead">우리 집 자리 치수와 예산에 들어가는지 바로 확인하고 싶다면 <a href="../../?cat=robot"><strong>사기 전 노트 10초 공간 맞춤 진단기</strong></a>나 <a href="../../category/robot/"><strong>로봇청소기 (일반형·직배수형) 전체 보기</strong></a>에서 대조해 보세요.</p>
+      <div class="cmp-bottom-actions"><a class="btn btn-secondary btn-sm" href="https://cshop.naver.com/picknote_home" target="_blank" rel="noopener noreferrer sponsored" data-affiliate="naver-bc">네이버 연결 상품 43종 · 전체 56종 ↗</a><a class="btn btn-secondary" href="https://youtu.be/JmwO2mYqJ1U" target="_blank" rel="noopener noreferrer">비교 영상 ▶</a><button class="btn btn-secondary btn-sm js-copy-page-url" type="button" data-default-label="이 비교표 공유">이 비교표 공유</button></div>
       <details class="other-cats-details">
         <summary>다른 카테고리 비교 20개 펼쳐 보기</summary>
         <div class="sibling-links">
@@ -177,6 +171,29 @@
           }
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(url).then(function(){ flash('링크 복사됨 ✓'); }).catch(fallback);
+          } else {
+            fallback();
+          }
+        });
+      });
+      document.querySelectorAll('.js-copy-text').forEach(function(btn){
+        btn.addEventListener('click', function(){
+          var txt = btn.getAttribute('data-copy-text') || '';
+          var orig = btn.getAttribute('data-default-label') || btn.textContent;
+          var okMsg = btn.getAttribute('data-copied-label') || '복사됨 ✓';
+          function flash(msg){ btn.textContent = msg; clearTimeout(btn.__t); btn.__t = setTimeout(function(){ btn.textContent = orig; }, 2200); }
+          function fallback(){
+            try {
+              var ta = document.createElement('textarea');
+              ta.value = txt; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+              document.body.appendChild(ta); ta.select();
+              var ok = document.execCommand('copy');
+              document.body.removeChild(ta);
+              flash(ok ? okMsg : '직접 복사해 주세요');
+            } catch(e) { flash('직접 복사해 주세요'); }
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(function(){ flash(okMsg); }).catch(fallback);
           } else {
             fallback();
           }
