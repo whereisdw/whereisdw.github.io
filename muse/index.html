@@ -225,6 +225,65 @@
       color: var(--muted);
     }
     .muse-faq-card { margin-top: 10px; }
+    .muse-quick-nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 0 0 12px;
+    }
+    .muse-quick-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .muse-quick-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0 0 14px;
+      font-size: 13px;
+      line-height: 1.4;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .muse-quick-tbl th, .muse-quick-tbl td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+    }
+    .muse-quick-tbl th {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .muse-collapse {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      padding: 10px 14px;
+      margin-bottom: 18px;
+    }
+    .muse-collapse > summary {
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      list-style: none;
+    }
+    .muse-collapse > summary::after {
+      content: " ▾";
+      color: var(--muted);
+    }
+    .muse-collapse[open] > summary { margin-bottom: 10px; }
     .sr-only {
       position: absolute;
       width: 1px;
@@ -366,44 +425,66 @@
   </header>
 
   <main class="wrap muse-main">
-    <section class="muse-section" aria-labelledby="stepsTitle">
-      <h2 id="stepsTitle">처음 쓰는 분을 위한 3단계 순서</h2>
-      <p class="muse-sec-sub">가입부터 첫 요청까지 순서대로 따라 하시면 됩니다.</p>
-
-      <ol class="muse-steps">
-        <li class="muse-step">
-          <span class="muse-step-num" aria-hidden="true">1</span>
-          <div class="muse-step-body">
-            <strong>Muse 가입하기</strong>
-            <p><a href="https://muse.ai/join" target="_blank" rel="noopener noreferrer">https://muse.ai/join</a> 에서 만 18세 이상 Meta 계정으로 가입합니다. iOS, Android, Mac, 웹에서 이용할 수 있으며 기본 무료로 시작할 수 있고 유료 요금제가 별도로 있습니다.</p>
-          </div>
-        </li>
-        <li class="muse-step">
-          <span class="muse-step-num" aria-hidden="true">2</span>
-          <div class="muse-step-body">
-            <strong>48시간 안에 설정(톱니바퀴)에서 추천(초대) 코드 입력</strong>
-            <p>가입 후 48시간이 지나기 전에 <strong>설정(톱니바퀴)에서 추천(초대) 코드</strong> 입력란에 <code>0X6POI</code>를 넣습니다. 앱 공유 안내 기준으로 양쪽 모두 Muse 토큰 10억 개를 받을 수 있으며, 코드별 사용 한도가 있을 수 있습니다.</p>
-            <div class="muse-step-inline-actions">
-              <button type="button" class="btn btn-secondary btn-sm" data-copy="0X6POI" aria-label="추천 코드 0X6POI 복사">0X6POI 복사</button>
-            </div>
-          </div>
-        </li>
-        <li class="muse-step">
-          <span class="muse-step-num" aria-hidden="true">3</span>
-          <div class="muse-step-body">
-            <strong>아래 예시 1줄 복사해 첫 요청으로 그대로 붙여넣고 보내기</strong>
-            <p>무엇을 물어봐야 할지 망설여질 때는 아래 3가지 예시 가운데 내 상황에 맞는 1줄을 복사해 <strong>첫 요청으로 그대로 붙여넣고</strong> 보내 보세요.</p>
-          </div>
-        </li>
-      </ol>
+    <section class="muse-section" aria-labelledby="quickTitle">
+      <h2 id="quickTitle">카테고리별 3줄 핵심 비교 · 2탭 이동</h2>
+      <div class="muse-quick-nav" aria-label="카테고리 바로가기">
+        <a class="muse-quick-pill" href="#ex-salim">① 살림</a>
+        <a class="muse-quick-pill" href="#ex-baby">② 육아</a>
+        <a class="muse-quick-pill" href="#ex-pet">③ 반려</a>
+      </div>
+      <table class="muse-quick-tbl" aria-label="3줄 기준 비교표">
+        <thead>
+          <tr><th>카테고리</th><th>핵심 정리 기준</th><th>바로가기</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>① 살림</strong></td><td>생필품 3곳 용량당 단가·배송비 표 정리</td><td><a href="#ex-salim">복사</a></td></tr>
+          <tr><td><strong>② 육아</strong></td><td>등원 준비물 월~금 요일별 체크리스트</td><td><a href="#ex-baby">복사</a></td></tr>
+          <tr><td><strong>③ 반려</strong></td><td>배변패드·모래 소진 주기·재구매 단가표</td><td><a href="#ex-pet">복사</a></td></tr>
+        </tbody>
+      </table>
     </section>
+
+    <details class="muse-collapse">
+      <summary>처음 쓰는 분을 위한 3단계 상세 순서 펼치기 (가입 · 48시간 코드 입력 · 첫 요청)</summary>
+      <section class="muse-section" aria-labelledby="stepsTitle">
+        <h2 id="stepsTitle">처음 쓰는 분을 위한 3단계 순서</h2>
+        <p class="muse-sec-sub">가입부터 첫 요청까지 순서대로 따라 하시면 됩니다.</p>
+
+        <ol class="muse-steps">
+          <li class="muse-step">
+            <span class="muse-step-num" aria-hidden="true">1</span>
+            <div class="muse-step-body">
+              <strong>Muse 가입하기</strong>
+              <p><a href="https://muse.ai/join" target="_blank" rel="noopener noreferrer">https://muse.ai/join</a> 에서 만 18세 이상 Meta 계정으로 가입합니다. iOS, Android, Mac, 웹에서 이용할 수 있으며 기본 무료로 시작할 수 있고 유료 요금제가 별도로 있습니다.</p>
+            </div>
+          </li>
+          <li class="muse-step">
+            <span class="muse-step-num" aria-hidden="true">2</span>
+            <div class="muse-step-body">
+              <strong>48시간 안에 설정(톱니바퀴)에서 추천(초대) 코드 입력</strong>
+              <p>가입 후 48시간이 지나기 전에 <strong>설정(톱니바퀴)에서 추천(초대) 코드</strong> 입력란에 <code>0X6POI</code>를 넣습니다. 앱 공유 안내 기준으로 양쪽 모두 Muse 토큰 10억 개를 받을 수 있으며, 코드별 사용 한도가 있을 수 있습니다.</p>
+              <div class="muse-step-inline-actions">
+                <button type="button" class="btn btn-secondary btn-sm" data-copy="0X6POI" aria-label="추천 코드 0X6POI 복사">0X6POI 복사</button>
+              </div>
+            </div>
+          </li>
+          <li class="muse-step">
+            <span class="muse-step-num" aria-hidden="true">3</span>
+            <div class="muse-step-body">
+              <strong>아래 예시 1줄 복사해 첫 요청으로 그대로 붙여넣고 보내기</strong>
+              <p>무엇을 물어봐야 할지 망설여질 때는 아래 3가지 예시 가운데 내 상황에 맞는 1줄을 복사해 <strong>첫 요청으로 그대로 붙여넣고</strong> 보내 보세요.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+    </details>
 
     <section class="muse-section" aria-labelledby="examplesTitle">
       <h2 id="examplesTitle">복사해 바로 쓰는 첫 요청 예시 3가지</h2>
       <p class="muse-sec-sub">복사 버튼을 누른 뒤 첫 요청으로 그대로 붙여넣고 보내세요.</p>
 
       <div class="muse-examples">
-        <article class="muse-example-item">
+        <article id="ex-salim" class="muse-example-item">
           <div class="muse-example-head">
             <h3>① 살림 · 생필품 가격 비교</h3>
             <button type="button" class="btn btn-primary btn-sm" data-copy="두루마리 휴지 30롤과 주방세제 리필 1L 가격을 판매처 3곳 기준으로 찾아 배송비와 용량당 단가까지 표로 정리해 줘. 구매 결정은 내가 직접 확인할게.">문장 복사</button>
@@ -412,7 +493,7 @@
           <p class="muse-prompt-note">세제·휴지 용량당 단가와 배송비를 3곳 표로 정리하고, 실제 구매는 직접 확인합니다.</p>
         </article>
 
-        <article class="muse-example-item">
+        <article id="ex-baby" class="muse-example-item">
           <div class="muse-example-head">
             <h3>② 육아 · 등원 일정과 준비물 챙기기</h3>
             <button type="button" class="btn btn-primary btn-sm" data-copy="어린이집·유치원 등원 준비물을 가방, 여벌옷, 개인 소지품, 계절용품으로 나누고 월요일부터 금요일까지 요일별 체크리스트로 정리해 줘.">문장 복사</button>
@@ -421,7 +502,7 @@
           <p class="muse-prompt-note">어린이집·유치원 등원 준비물과 요일별 챙길 목록을 한 번에 정리합니다.</p>
         </article>
 
-        <article class="muse-example-item">
+        <article id="ex-pet" class="muse-example-item">
           <div class="muse-example-head">
             <h3>③ 반려 · 반려용품 재구매 챙기기</h3>
             <button type="button" class="btn btn-primary btn-sm" data-copy="매달 쓰는 배변패드와 고양이 모래의 소진 주기에 맞춰 다음 재구매 날짜를 정리하고, 1장당·1kg당 단가와 배송비를 비교할 표 항목을 만들어 줘.">문장 복사</button>
@@ -451,6 +532,25 @@
           <h3>④ 추천 코드와 안내 작성 기준을 알 수 있을까요?</h3>
           <p>추천 코드예요, 저도 토큰을 받아요. 직접 써 본 후기가 아니라 공개 안내를 정리한 페이지입니다.</p>
         </div>
+      </div>
+    </section>
+
+    <section class="muse-section" aria-labelledby="revisitTitle">
+      <h2 id="revisitTitle">북마크해 두고 다시 쓰는 법</h2>
+      <div class="muse-warn-band">
+        <strong>매주 장보기·등원·반려용품 재구매 날에 이 페이지를 다시 열어 문장만 복사해 쓰세요.</strong>
+        추천 조건이나 앱 정책이 바뀌면 기준일과 함께 이 페이지 상단부터 바로 고칩니다.
+        <button type="button" class="btn btn-primary btn-sm" data-copy="https://whereisdw.github.io/picknote/muse/">이 가이드 링크 복사</button>
+      </div>
+    </section>
+
+    <section class="muse-section" aria-labelledby="feedbackTitle">
+      <h2 id="feedbackTitle">오류 제보 · 질문함 (제작자 직접 답변)</h2>
+      <div class="muse-warn-band">
+        <strong>바뀐 조건이나 궁금한 점이 있으면 바로 알려주세요.</strong>
+        확인 즉시 페이지를 고치고, 간단한 질문이라도 24시간 안에 직접 답장합니다.
+        <a href="mailto:support@dawonlabs.com?subject=%5Bpicknote-muse%5D%20%EC%A7%88%EB%AC%B8%C2%B7%EC%98%A4%EB%A5%98%20%EC%A0%9C%EB%B3%B4">이메일로 바로 묻기</a>
+        · <a href="../contact/">문의·정정 페이지</a>
       </div>
     </section>
 
