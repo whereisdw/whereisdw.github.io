@@ -90,7 +90,8 @@
             } catch(e) { flash('직접 복사해 주세요'); }
           }
           if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(text).then(function(){ flash(okLabel); }).catch(fallback);
+            flash(okLabel);
+            navigator.clipboard.writeText(text).catch(fallback);
           } else {
             fallback();
           }

@@ -151,7 +151,8 @@
             } catch(e) { flash('주소창에서 복사해 주세요'); }
           }
           if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(url).then(function(){ flash('링크 복사됨 ✓'); }).catch(fallback);
+            flash('링크 복사됨 ✓');
+            navigator.clipboard.writeText(url).catch(fallback);
           } else {
             fallback();
           }
@@ -174,7 +175,8 @@
             } catch(e) { flash('직접 복사해 주세요'); }
           }
           if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(txt).then(function(){ flash(okMsg); }).catch(fallback);
+            flash(okMsg);
+            navigator.clipboard.writeText(txt).catch(fallback);
           } else {
             fallback();
           }
