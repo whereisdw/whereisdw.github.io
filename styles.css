@@ -1137,6 +1137,18 @@ main { padding: 32px 0 96px; }
   padding: 2px 7px;
   border-radius: 5px;
 }
+.stale-price-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--warn);
+  background: var(--warn-soft);
+  border: 1px solid var(--deal-border);
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
 
 .spec-pills {
   display: flex;
