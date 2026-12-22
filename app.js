@@ -28,6 +28,7 @@ let state = {
   maxDepthCm: 95,
   maxHeightCm: 205,
   budgetWan: 350,
+  hasSavedRoom: false,
   compareId: 'w8-bathroom-heater',
   viewMode: 'front',
   overlayRoom: true,
@@ -60,26 +61,152 @@ const ELEC_PROFILES = {
   }
 };
 
+const STORAGE_KEYS = {
+  favs: 'picknote_favs_v3',
+  room: 'picknote_room_v1',
+  bundle: 'picknote_bundle_v1'
+};
+
 function loadFavs() {
   try {
-    const raw = JSON.parse(localStorage.getItem('picknote_favs_v3') || '[]');
+    const raw = JSON.parse(localStorage.getItem(STORAGE_KEYS.favs) || '[]');
     if (Array.isArray(raw)) state.favIds = new Set(raw);
+  } catch {}
+}
+
+function loadBundle() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(STORAGE_KEYS.bundle) || '[]');
+    if (Array.isArray(raw)) state.bundleIds = new Set(raw);
+  } catch {}
+}
+
+function loadRoom() {
+  try {
+    const rawText = localStorage.getItem(STORAGE_KEYS.room);
+    if (!rawText) return;
+    const raw = JSON.parse(rawText);
+    if (!raw || typeof raw !== 'object') return;
+    state.maxWidthCm = clampInt(raw.maxWidthCm, 20, 150, state.maxWidthCm);
+    state.maxDepthCm = clampInt(raw.maxDepthCm, 20, 120, state.maxDepthCm);
+    state.maxHeightCm = clampInt(raw.maxHeightCm, 25, 220, state.maxHeightCm);
+    state.budgetWan = clampInt(raw.budgetWan, 10, 360, state.budgetWan);
+    if (raw.housing && ['renter', 'owner'].includes(raw.housing)) state.housing = raw.housing;
+    if (raw.plumbing && ['none', '1.5', '6.0'].includes(raw.plumbing)) state.plumbing = raw.plumbing;
+    if (typeof raw.preset === 'string' && (raw.preset === '' || Object.prototype.hasOwnProperty.call(ROOM_PRESETS, raw.preset))) {
+      state.preset = raw.preset;
+    }
+    state.hasSavedRoom = true;
   } catch {}
 }
 
 let favStorageWarned = false;
 
+function warnStorageFallback() {
+  if (!favStorageWarned) {
+    favStorageWarned = true;
+    showToast('브라우저 개인정보 보호 모드에서는 기록이 임시 저장됩니다.');
+  }
+}
+
 function saveFavs() {
   try {
-    localStorage.setItem('picknote_favs_v3', JSON.stringify(Array.from(state.favIds)));
+    localStorage.setItem(STORAGE_KEYS.favs, JSON.stringify(Array.from(state.favIds)));
     return true;
   } catch {
-    if (!favStorageWarned) {
-      favStorageWarned = true;
-      showToast('브라우저 개인정보 보호 모드에서는 찜이 임시 저장됩니다.');
-    }
+    warnStorageFallback();
     return false;
   }
+}
+
+function saveBundle() {
+  try {
+    localStorage.setItem(STORAGE_KEYS.bundle, JSON.stringify(Array.from(state.bundleIds)));
+    return true;
+  } catch {
+    warnStorageFallback();
+    return false;
+  }
+}
+
+function saveRoom() {
+  state.hasSavedRoom = true;
+  try {
+    localStorage.setItem(
+      STORAGE_KEYS.room,
+      JSON.stringify({
+        maxWidthCm: state.maxWidthCm,
+        maxDepthCm: state.maxDepthCm,
+        maxHeightCm: state.maxHeightCm,
+        housing: state.housing,
+        plumbing: state.plumbing,
+        budgetWan: state.budgetWan,
+        preset: state.preset
+      })
+    );
+    return true;
+  } catch {
+    warnStorageFallback();
+    return false;
+  }
+}
+
+function renderReturnResumeBar() {
+  const bar = document.getElementById('returnResumeBar');
+  const summary = document.getElementById('returnResumeSummary');
+  const favBtn = document.getElementById('resumeFavBtn');
+  const bunBtn = document.getElementById('resumeBundleBtn');
+  if (!bar || !summary) return;
+  const hasAny = state.hasSavedRoom || state.favIds.size > 0 || state.bundleIds.size > 0;
+  bar.hidden = !hasAny;
+  if (!hasAny) return;
+  const parts = [];
+  if (state.hasSavedRoom) {
+    const housingLabel = state.housing === 'owner' ? '자가' : '전월세';
+    const plumbingLabel = state.plumbing === 'none' ? '수전 없음' : `수전 ${state.plumbing}m 이내`;
+    parts.push(`치수 ${state.maxWidthCm}×${state.maxDepthCm}×${state.maxHeightCm}cm (${housingLabel} · ${plumbingLabel} · 예산 ${state.budgetWan}만 원)`);
+  }
+  if (state.favIds.size > 0) parts.push(`찜 ${state.favIds.size}종`);
+  if (state.bundleIds.size > 0) parts.push(`패키지 ${state.bundleIds.size}종`);
+  summary.textContent = parts.join(' · ');
+  if (favBtn) {
+    favBtn.hidden = state.favIds.size === 0;
+    favBtn.textContent = `찜만 보기 (${state.favIds.size})`;
+  }
+  if (bunBtn) {
+    bunBtn.hidden = state.bundleIds.size === 0;
+    bunBtn.textContent = `패키지 보기 (${state.bundleIds.size})`;
+  }
+}
+
+function clearSavedState() {
+  const base = ROOM_PRESETS.free;
+  state.favIds.clear();
+  state.bundleIds.clear();
+  state.favOnly = false;
+  state.hasSavedRoom = false;
+  state.preset = 'free';
+  state.cat = base.cat;
+  state.maxWidthCm = base.w;
+  state.maxDepthCm = base.d;
+  state.maxHeightCm = base.h;
+  state.housing = base.housing;
+  state.plumbing = base.plumbing;
+  state.budgetWan = base.budget;
+  state.visibleCount = 8;
+  try {
+    localStorage.removeItem(STORAGE_KEYS.favs);
+    localStorage.removeItem(STORAGE_KEYS.room);
+    localStorage.removeItem(STORAGE_KEYS.bundle);
+  } catch {}
+  syncControlsFromState();
+  updateNavAndDock();
+  renderWinterStrip();
+  renderFitCards();
+  if (state.tab === 'tab-scale') renderScaleComparator();
+  if (state.tab === 'tab-planner') renderPlanner();
+  renderReturnResumeBar();
+  showToast('저장된 내 집 치수·찜·패키지를 초기화했습니다.');
 }
 
 function toggleFav(id) {
@@ -94,6 +221,7 @@ function toggleFav(id) {
   updateNavAndDock();
   renderWinterStrip();
   renderFitCards();
+  renderReturnResumeBar();
 }
 
 function updateNavAndDock() {
@@ -436,10 +564,12 @@ function renderFitCards() {
         state.bundleIds.add(id);
         state.dockDismissed = false;
       }
+      saveBundle();
       renderFitCards();
       renderWinterStrip();
       if (state.tab === 'tab-planner') renderPlanner();
       updateNavAndDock();
+      renderReturnResumeBar();
       showToast(state.bundleIds.has(id) ? '패키지에 담았습니다' : '패키지에서 뺐습니다');
     });
   });
@@ -699,10 +829,12 @@ function renderPlanner() {
       const id = cb.getAttribute('data-bundle-id');
       if (cb.checked) state.bundleIds.add(id);
       else state.bundleIds.delete(id);
+      saveBundle();
       renderPlanner();
       renderWinterStrip();
       renderFitCards();
       updateNavAndDock();
+      renderReturnResumeBar();
     });
   });
 
@@ -811,10 +943,12 @@ function wireEvents() {
     state.housing = p.housing;
     state.plumbing = p.plumbing;
     state.budgetWan = p.budget;
+    saveRoom();
     syncControlsFromState();
     renderFitCards();
     if (state.tab === 'tab-scale') renderScaleComparator();
     if (state.tab === 'tab-planner') renderPlanner();
+    renderReturnResumeBar();
   }));
 
   document.querySelectorAll('#viewChips .chip').forEach((v) => v.addEventListener('click', () => {
@@ -831,9 +965,11 @@ function wireEvents() {
   const onRoomChange = () => {
     state.preset = '';
     document.querySelectorAll('#presetChips .chip').forEach((x) => x.classList.remove('active'));
+    saveRoom();
     renderFitCards();
     if (state.tab === 'tab-scale') renderScaleComparator();
     if (state.tab === 'tab-planner') renderPlanner();
+    renderReturnResumeBar();
   };
 
   document.getElementById('housingType').addEventListener('change', (e) => { state.housing = e.target.value; onRoomChange(); });
@@ -964,6 +1100,23 @@ function wireEvents() {
   };
   document.getElementById('navBundleBtn')?.addEventListener('click', openPlanner);
   document.getElementById('dockOpenPlannerBtn')?.addEventListener('click', openPlanner);
+  document.getElementById('resumeBundleBtn')?.addEventListener('click', openPlanner);
+  document.getElementById('resumeFitBtn')?.addEventListener('click', () => {
+    state.favOnly = false;
+    switchTab('tab-fit');
+    updateNavAndDock();
+    renderFitCards();
+    document.getElementById('fitDiagCard')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  document.getElementById('resumeFavBtn')?.addEventListener('click', () => {
+    state.favOnly = true;
+    state.visibleCount = 8;
+    switchTab('tab-fit');
+    updateNavAndDock();
+    renderFitCards();
+    document.getElementById('fitResults')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  document.getElementById('resetSavedStateBtn')?.addEventListener('click', clearSavedState);
   document.getElementById('dockCloseBtn')?.addEventListener('click', () => {
     state.dockDismissed = true;
     updateNavAndDock();
@@ -1026,8 +1179,10 @@ function wireEvents() {
         state.housing = pr.housing;
         state.plumbing = pr.plumbing;
         state.budgetWan = pr.budget;
+        saveRoom();
         syncControlsFromState();
         renderFitCards();
+        renderReturnResumeBar();
       }
       switchTab(cfg.tab);
       if (cfg.tab === 'tab-scale') renderScaleComparator();
@@ -1090,10 +1245,12 @@ function renderWinterStrip() {
         state.bundleIds.add(id);
         state.dockDismissed = false;
       }
+      saveBundle();
       renderWinterStrip();
       renderFitCards();
       if (state.tab === 'tab-planner') renderPlanner();
       updateNavAndDock();
+      renderReturnResumeBar();
     });
   });
 }
@@ -1169,10 +1326,13 @@ function renderProductModalBody(p) {
   `;
 
   const syncFromModal = () => {
+    state.preset = '';
+    saveRoom();
     syncControlsFromState();
     renderFitCards();
     if (state.tab === 'tab-scale') renderScaleComparator();
     if (state.tab === 'tab-planner') renderPlanner();
+    renderReturnResumeBar();
     const updated = evaluateFit(p);
     const badge = document.getElementById('modalFitBadge');
     const reason = document.getElementById('modalFitReason');
@@ -1205,10 +1365,12 @@ function renderProductModalBody(p) {
   document.getElementById('modalBunBtn')?.addEventListener('click', () => {
     if (state.bundleIds.has(p.id)) state.bundleIds.delete(p.id);
     else { state.bundleIds.add(p.id); state.dockDismissed = false; }
+    saveBundle();
     renderWinterStrip();
     renderFitCards();
     if (state.tab === 'tab-planner') renderPlanner();
     updateNavAndDock();
+    renderReturnResumeBar();
     renderProductModalBody(p);
   });
   document.getElementById('modalCmpBtn')?.addEventListener('click', () => {
@@ -1273,6 +1435,8 @@ function wireDialogs() {
 
 async function init() {
   loadFavs();
+  loadBundle();
+  loadRoom();
   const res = await fetch('data.json');
   if (!res.ok) throw new Error('HTTP ' + res.status);
   APP_DATA = await res.json();
@@ -1281,6 +1445,11 @@ async function init() {
   if (cleanedFavs.length !== state.favIds.size) {
     state.favIds = new Set(cleanedFavs);
     saveFavs();
+  }
+  const cleanedBundle = Array.from(state.bundleIds).filter((id) => validProductIds.has(id));
+  if (cleanedBundle.length !== state.bundleIds.size) {
+    state.bundleIds = new Set(cleanedBundle);
+    saveBundle();
   }
   applyUrlParams();
   document.getElementById('disclosureTop').textContent = APP_DATA.meta.disclosure;
@@ -1299,6 +1468,7 @@ async function init() {
   wireDialogs();
   renderWinterStrip();
   updateNavAndDock();
+  renderReturnResumeBar();
   requestAnimationFrame(() => renderFitCards());
 }
 

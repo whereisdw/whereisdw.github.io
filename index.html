@@ -95,6 +95,19 @@
   </header>
 
   <main class="wrap no-print">
+    <section id="returnResumeBar" class="return-resume-bar" aria-label="브라우저에 저장된 내 비교 기록" hidden>
+      <div class="return-resume-info">
+        <strong class="return-resume-title">브라우저에 저장된 내 비교 기록</strong>
+        <p id="returnResumeSummary" class="return-resume-summary"></p>
+      </div>
+      <div class="return-resume-actions">
+        <button id="resumeFitBtn" class="btn btn-primary btn-sm" type="button">내 조건으로 이어 보기</button>
+        <button id="resumeFavBtn" class="btn btn-secondary btn-sm" type="button" hidden>찜만 보기</button>
+        <button id="resumeBundleBtn" class="btn btn-secondary btn-sm" type="button" hidden>패키지 보기</button>
+        <button id="resetSavedStateBtn" class="btn btn-ghost btn-sm" type="button">저장 비우기</button>
+      </div>
+    </section>
+
     <!-- Tab 1: Curated Hot Deals + 3D House-Fit Diagnostic -->
     <section id="tab-fit" class="panel active" aria-label="공식가 및 10초 3D 공간 진단">
       <div class="hot-section">
