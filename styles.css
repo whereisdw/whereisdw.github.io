@@ -1954,10 +1954,6 @@ footer p a:hover { color: var(--deal); }
   color: var(--ink);
   font-weight: 500;
 }
-.maker-tool-row-secondary {
-  padding: 8px 0 2px;
-  border-bottom: 0;
-}
 .maker-tool-head {
   display: flex;
   flex-wrap: wrap;
@@ -2052,100 +2048,11 @@ footer p a:hover { color: var(--deal); }
 .partner-offer-slot[hidden] {
   display: none;
 }
-.maker-guides {
-  margin-top: 6px;
-  padding-top: 0;
-}
-.maker-guides.maker-other-tools {
-  margin-top: 2px;
-  padding-top: 0;
-}
-.maker-guides summary {
-  cursor: pointer;
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--accent);
-  list-style: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 32px;
-}
-.maker-guides summary::-webkit-details-marker { display: none; }
-.maker-guides summary::after { content: '›'; transition: transform var(--motion-dur-160) ease; }
-.maker-guides[open] summary::after { transform: rotate(90deg); }
-.maker-guides ul {
-  margin-top: 4px;
-}
-.trust-principles-details {
-  padding: 12px 16px;
-}
-.trust-principles-details > summary {
-  cursor: pointer;
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--ink-2);
-  list-style: none;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  min-height: 36px;
-}
-.trust-principles-details > summary::-webkit-details-marker { display: none; }
-.trust-principles-details > summary::after {
-  content: '›';
-  font-size: 16px;
-  color: var(--subtle);
-  transition: transform var(--motion-dur-160) ease;
-}
-.trust-principles-details[open] > summary::after {
-  transform: rotate(90deg);
-}
-.trust-principles-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  margin-top: 12px;
-  padding-top: 12px;
-  border-top: 1px solid var(--line);
-}
 .trust-nav-row {
   margin-top: 14px;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-}
-.about-page .nav-pill-btn.about-exit-link {
-  height: 30px;
-  padding: 0 8px;
-  border-color: transparent;
-  background: transparent;
-  color: var(--subtle);
-  font-size: 12px;
-  font-weight: 500;
-}
-.about-page .nav-pill-btn.about-exit-link .nav-ic {
-  width: 12px;
-  height: 12px;
-  color: var(--subtle);
-}
-.about-page .nav-pill-btn.about-exit-link:hover {
-  color: var(--ink);
-  background: var(--surface-soft);
-  border-color: transparent;
-}
-.about-page .trust-nav-row .about-exit-link {
-  min-height: 32px;
-  padding: 4px 8px;
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--subtle);
-}
-.about-page.is-campaign-entry .about-exit-link,
-.about-page.is-campaign-entry .about-exit-wrap,
-.about-page.is-campaign-entry #site-principles {
-  display: none;
 }
 .trust-page footer {
   padding: 16px 0 28px;
@@ -2296,7 +2203,7 @@ dialog.inplace-dialog :focus-visible {
   .control-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .results-grid { grid-template-columns: 1fr; }
   .planner-layout, .pro-grid, .pro-inputs, .elec-sim-grid { grid-template-columns: 1fr; }
-  .trust-grid, .trust-principles-grid { grid-template-columns: 1fr; }
+  .trust-grid { grid-template-columns: 1fr; }
   .trust-channels, .trust-section.trust-wide .trust-channels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
