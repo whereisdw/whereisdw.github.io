@@ -1,5 +1,73 @@
 const fmtWon = (n) => Number(n).toLocaleString('ko-KR') + '원';
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PRICE_STALE_DAYS = 14;
+const AFFILIATE_REL = 'noopener noreferrer sponsored';
+
+function getPriceFreshness(p, now = new Date()) {
+  const rawDate = (p && p.priceDate) || (APP_DATA && APP_DATA.meta && APP_DATA.meta.updatedAt) || '';
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(rawDate).trim());
+  if (!m) return { dateStr: '', ageDays: null, isStale: false };
+  const priceUtc = Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  const todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  const ageDays = Math.floor((todayUtc - priceUtc) / 86400000);
+  return { dateStr: rawDate, ageDays, isStale: ageDays > PRICE_STALE_DAYS };
+}
+
+function renderStaleBadge(p) {
+  const info = getPriceFreshness(p);
+  if (!info.isStale) return '';
+  return `<span class="stale-price-badge" data-price-stale="true" data-price-age-days="${info.ageDays}">참고가 · ${info.ageDays}일 경과</span>`;
+}
+
+function productCtaLabel(p) {
+  return getPriceFreshness(p).isStale ? '최신가 확인 ↗' : '공식 스토어 특가 ↗';
+}
+
+function compareCtaLabel(p) {
+  return getPriceFreshness(p).isStale
+    ? `${p.name} (${fmtWon(p.price)}) · 최신가 확인 ↗`
+    : `${p.name} (${fmtWon(p.price)}) ↗`;
+}
+
+let roomRenderRafId = null;
+let pendingModalProduct = null;
+let pendingModalSync = false;
+let elecRenderRafId = null;
+
+function flushRoomRender() {
+  roomRenderRafId = null;
+  const modalProduct = pendingModalProduct;
+  const needSync = pendingModalSync;
+  pendingModalProduct = null;
+  pendingModalSync = false;
+  if (needSync) syncControlsFromState();
+  renderFitCards();
+  if (state.tab === 'tab-scale') renderScaleComparator();
+  if (state.tab === 'tab-planner') renderPlanner();
+  renderReturnResumeBar();
+  if (modalProduct) {
+    const updated = evaluateFit(modalProduct);
+    const badge = document.getElementById('modalFitBadge');
+    const reason = document.getElementById('modalFitReason');
+    if (badge) { badge.className = `status-pill pill-${updated.level}`; badge.textContent = updated.label; }
+    if (reason) reason.textContent = `진단 결과: ${updated.reason}`;
+  }
+}
+
+function scheduleRoomRender(modalProduct = null, syncControls = false) {
+  if (modalProduct) pendingModalProduct = modalProduct;
+  if (syncControls) pendingModalSync = true;
+  if (roomRenderRafId !== null) return;
+  roomRenderRafId = requestAnimationFrame(flushRoomRender);
+}
+
+function scheduleElecRender() {
+  if (elecRenderRafId !== null) return;
+  elecRenderRafId = requestAnimationFrame(() => {
+    elecRenderRafId = null;
+    renderElecSimulator(state.compareId);
+  });
+}
 
 const ROOM_PRESETS = {
   free: { cat: 'all', w: 105, d: 95, h: 205, housing: 'renter', plumbing: 'none', budget: 350 },
@@ -491,6 +559,7 @@ function renderFitCards() {
     const revText = p.reviews > 0 ? `리뷰 ${p.reviews.toLocaleString()}건${p.rating ? ` · ★${p.rating}` : ''}` : '신모델 · 리뷰 0건';
     const isFav = state.favIds.has(p.id);
     const cmpMatch = APP_DATA.comparisons.find((c) => c.leftId === p.id || c.rightId === p.id);
+    const freshness = getPriceFreshness(p);
     return `
       <article class="product-card status-${fit.level}">
         <div>
@@ -510,7 +579,8 @@ function renderFitCards() {
             <span class="price-now">${fmtWon(p.price)}</span>
             <span class="price-orig">${fmtWon(p.originalPrice)}</span>
             <span class="discount-badge">-${p.discountPct}%</span>
-            ${APP_DATA?.meta?.updatedAt ? `<span class="dialog-meta-date">기준일 ${esc(APP_DATA.meta.updatedAt)}</span>` : ''}
+            ${freshness.dateStr ? `<span class="dialog-meta-date">기준일 ${esc(freshness.dateStr)}</span>` : ''}
+            ${renderStaleBadge(p)}
           </div>
 
           <div class="spec-pills" style="margin-bottom: 12px;">
@@ -529,7 +599,7 @@ function renderFitCards() {
         </div>
 
         <div class="card-actions">
-          <a class="btn btn-primary" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">공식 스토어 특가 ↗</a>
+          <a class="btn btn-primary" data-affiliate="product" data-product-id="${esc(p.id)}" href="${esc(p.url)}" target="_blank" rel="${AFFILIATE_REL}">${esc(productCtaLabel(p))}</a>
           <button class="btn btn-secondary btn-sm" type="button" data-open-detail="${esc(p.id)}">상세·치수</button>
           ${cmpMatch ? `<button class="btn btn-secondary btn-sm" type="button" data-open-cmp="${esc(cmpMatch.id)}">도면 비교</button>` : ''}
           <button class="btn btn-secondary btn-sm" type="button" data-add-bundle="${esc(p.id)}">${state.bundleIds.has(p.id) ? '담김 ✓' : '+ 패키지'}</button>
@@ -650,8 +720,8 @@ function renderScaleComparator() {
     ? `<a class="btn btn-secondary" href="compare/${esc(cmp.slug)}/">단독 비교표 페이지 ↗</a>`
     : '';
   document.getElementById('cmpLinks').innerHTML = `
-    <a class="btn btn-primary" href="${esc(left.url)}" target="_blank" rel="noopener noreferrer">${esc(left.name)} (${fmtWon(left.price)}) ↗</a>
-    <a class="btn btn-deal" href="${esc(right.url)}" target="_blank" rel="noopener noreferrer">${esc(right.name)} (${fmtWon(right.price)}) ↗</a>
+    <a class="btn btn-primary" data-affiliate="product" data-product-id="${esc(left.id)}" href="${esc(left.url)}" target="_blank" rel="${AFFILIATE_REL}">${esc(compareCtaLabel(left))}</a>
+    <a class="btn btn-deal" data-affiliate="product" data-product-id="${esc(right.id)}" href="${esc(right.url)}" target="_blank" rel="${AFFILIATE_REL}">${esc(compareCtaLabel(right))}</a>
     ${ytBtn}
     ${staticPageBtn}
   `;
@@ -962,37 +1032,38 @@ function wireEvents() {
     renderScaleComparator();
   });
 
-  const onRoomChange = () => {
+  const onRoomChange = (batched = false) => {
     state.preset = '';
     document.querySelectorAll('#presetChips .chip').forEach((x) => x.classList.remove('active'));
     saveRoom();
-    renderFitCards();
-    if (state.tab === 'tab-scale') renderScaleComparator();
-    if (state.tab === 'tab-planner') renderPlanner();
-    renderReturnResumeBar();
+    if (batched) {
+      scheduleRoomRender();
+    } else {
+      flushRoomRender();
+    }
   };
 
-  document.getElementById('housingType').addEventListener('change', (e) => { state.housing = e.target.value; onRoomChange(); });
-  document.getElementById('plumbingDist').addEventListener('change', (e) => { state.plumbing = e.target.value; onRoomChange(); });
+  document.getElementById('housingType').addEventListener('change', (e) => { state.housing = e.target.value; onRoomChange(false); });
+  document.getElementById('plumbingDist').addEventListener('change', (e) => { state.plumbing = e.target.value; onRoomChange(false); });
   document.getElementById('maxWidthRange').addEventListener('input', (e) => {
     state.maxWidthCm = Number(e.target.value);
     document.getElementById('maxWidthVal').textContent = `${state.maxWidthCm} cm`;
-    onRoomChange();
+    onRoomChange(true);
   });
   document.getElementById('maxDepthRange').addEventListener('input', (e) => {
     state.maxDepthCm = Number(e.target.value);
     document.getElementById('maxDepthVal').textContent = `${state.maxDepthCm} cm`;
-    onRoomChange();
+    onRoomChange(true);
   });
   document.getElementById('maxHeightRange').addEventListener('input', (e) => {
     state.maxHeightCm = Number(e.target.value);
     document.getElementById('maxHeightVal').textContent = `${state.maxHeightCm} cm`;
-    onRoomChange();
+    onRoomChange(true);
   });
   document.getElementById('budgetRange').addEventListener('input', (e) => {
     state.budgetWan = Number(e.target.value);
     document.getElementById('budgetVal').textContent = `${state.budgetWan}만 원`;
-    onRoomChange();
+    onRoomChange(true);
   });
 
   document.getElementById('copyShareUrlBtn').addEventListener('click', async () => {
@@ -1124,7 +1195,9 @@ function wireEvents() {
 
   document.getElementById('dailyHoursRange')?.addEventListener('input', (e) => {
     state.dailyHours = Number(e.target.value);
-    renderElecSimulator(state.compareId);
+    const valEl = document.getElementById('dailyHoursVal');
+    if (valEl) valEl.textContent = `${state.dailyHours}시간 / 일`;
+    scheduleElecRender();
   });
 
   document.querySelectorAll('[data-metric-jump]').forEach((btn) => {
@@ -1207,6 +1280,7 @@ function renderWinterStrip() {
     if (!p) return '';
     const isFav = state.favIds.has(p.id);
     const inBun = state.bundleIds.has(p.id);
+    const freshness = getPriceFreshness(p);
     return `
       <div class="hot-card">
         <div>
@@ -1219,12 +1293,13 @@ function renderWinterStrip() {
             <span class="hot-card-price">${fmtWon(p.price)}</span>
             <span class="hot-card-orig">${fmtWon(p.originalPrice)}</span>
             <span class="discount-badge">-${p.discountPct}%</span>
-            ${APP_DATA?.meta?.updatedAt ? `<span class="dialog-meta-date">기준일 ${esc(APP_DATA.meta.updatedAt)}</span>` : ''}
+            ${freshness.dateStr ? `<span class="dialog-meta-date">기준일 ${esc(freshness.dateStr)}</span>` : ''}
+            ${renderStaleBadge(p)}
           </div>
           <div class="hot-card-meta">리뷰 ${p.reviews.toLocaleString()}건 · ★${p.rating}</div>
         </div>
         <div class="hot-card-actions">
-          <a class="btn btn-primary btn-sm" data-product-id="${esc(p.id)}" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">공식 스토어 특가 ↗</a>
+          <a class="btn btn-primary btn-sm" data-affiliate="product" data-product-id="${esc(p.id)}" href="${esc(p.url)}" target="_blank" rel="${AFFILIATE_REL}">${esc(productCtaLabel(p))}</a>
           <button class="btn btn-secondary btn-sm" type="button" data-hot-detail="${esc(p.id)}">상세</button>
           <button class="btn btn-secondary btn-sm" type="button" data-hot-bun="${esc(p.id)}">${inBun ? '담김 ✓' : '+ 담기'}</button>
         </div>
@@ -1266,7 +1341,7 @@ function renderProductModalBody(p) {
   const isFav = state.favIds.has(p.id);
   const inBun = state.bundleIds.has(p.id);
   const cmpMatch = APP_DATA.comparisons.find((c) => c.leftId === p.id || c.rightId === p.id);
-  const updatedAt = APP_DATA?.meta?.updatedAt || '';
+  const freshness = getPriceFreshness(p);
   const icRuler = '<svg class="dialog-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v10H3z"/><path d="M7 7v3M11 7v2M15 7v3M19 7v2"/></svg>';
   const icWrench = '<svg class="dialog-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"/></svg>';
   const icReturn = '<svg class="dialog-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>';
@@ -1279,7 +1354,8 @@ function renderProductModalBody(p) {
         <span class="price-now">${fmtWon(p.price)}</span>
         <span class="price-orig">${fmtWon(p.originalPrice)}</span>
         <span class="discount-badge">-${p.discountPct}%</span>
-        ${updatedAt ? `<span class="dialog-meta-date">기준일 ${esc(updatedAt)}</span>` : ''}
+        ${freshness.dateStr ? `<span class="dialog-meta-date">기준일 ${esc(freshness.dateStr)}</span>` : ''}
+        ${renderStaleBadge(p)}
       </div>
       <span class="status-pill pill-${fit.level}" id="modalFitBadge">${esc(fit.label)}</span>
     </div>
@@ -1318,45 +1394,42 @@ function renderProductModalBody(p) {
       </div>
     </div>
     <div class="dialog-actions">
-      <a class="btn btn-primary btn-sm" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">공식 스토어 특가 ↗</a>
+      <a class="btn btn-primary btn-sm" data-affiliate="product" data-product-id="${esc(p.id)}" href="${esc(p.url)}" target="_blank" rel="${AFFILIATE_REL}">${esc(productCtaLabel(p))}</a>
       <button class="btn btn-secondary btn-sm" type="button" id="modalFavBtn">${isFav ? '★ 찜 해제' : '☆ 찜하기'}</button>
       <button class="btn btn-secondary btn-sm" type="button" id="modalBunBtn">${inBun ? '패키지 담김 ✓' : '+ 패키지 담기'}</button>
       ${cmpMatch ? `<button class="btn btn-secondary btn-sm" type="button" id="modalCmpBtn">3면 도면 비교</button>` : ''}
     </div>
   `;
 
-  const syncFromModal = () => {
+  const syncFromModal = (batched = false) => {
     state.preset = '';
     saveRoom();
-    syncControlsFromState();
-    renderFitCards();
-    if (state.tab === 'tab-scale') renderScaleComparator();
-    if (state.tab === 'tab-planner') renderPlanner();
-    renderReturnResumeBar();
-    const updated = evaluateFit(p);
-    const badge = document.getElementById('modalFitBadge');
-    const reason = document.getElementById('modalFitReason');
-    if (badge) { badge.className = `status-pill pill-${updated.level}`; badge.textContent = updated.label; }
-    if (reason) reason.textContent = `진단 결과: ${updated.reason}`;
+    if (batched) {
+      scheduleRoomRender(p, true);
+    } else {
+      pendingModalProduct = p;
+      pendingModalSync = true;
+      flushRoomRender();
+    }
   };
   document.getElementById('mWidthRange')?.addEventListener('input', (e) => {
     state.maxWidthCm = Number(e.target.value);
     document.getElementById('mWidthVal').textContent = `${state.maxWidthCm} cm`;
-    syncFromModal();
+    syncFromModal(true);
   });
   document.getElementById('mDepthRange')?.addEventListener('input', (e) => {
     state.maxDepthCm = Number(e.target.value);
     document.getElementById('mDepthVal').textContent = `${state.maxDepthCm} cm`;
-    syncFromModal();
+    syncFromModal(true);
   });
   document.getElementById('mHeightRange')?.addEventListener('input', (e) => {
     state.maxHeightCm = Number(e.target.value);
     document.getElementById('mHeightVal').textContent = `${state.maxHeightCm} cm`;
-    syncFromModal();
+    syncFromModal(true);
   });
   document.getElementById('mHousingType')?.addEventListener('change', (e) => {
     state.housing = e.target.value;
-    syncFromModal();
+    syncFromModal(false);
   });
   document.getElementById('modalFavBtn')?.addEventListener('click', () => {
     toggleFav(p.id);
