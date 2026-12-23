@@ -1469,6 +1469,16 @@ function openProductModal(id) {
 }
 
 function wireDialogs() {
+  let lastAboutTrigger = null;
+  const aboutDialog = document.getElementById('aboutModal');
+  if (aboutDialog) {
+    aboutDialog.addEventListener('close', () => {
+      if (lastAboutTrigger && typeof lastAboutTrigger.focus === 'function' && lastAboutTrigger.isConnected) {
+        lastAboutTrigger.focus();
+      }
+      lastAboutTrigger = null;
+    });
+  }
   document.querySelectorAll('[data-close-dialog]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const dlg = document.getElementById(btn.getAttribute('data-close-dialog'));
@@ -1486,6 +1496,7 @@ function wireDialogs() {
       const dlg = document.getElementById('aboutModal');
       if (!dlg || typeof dlg.showModal !== 'function') return;
       e.preventDefault();
+      lastAboutTrigger = a;
       dlg.showModal();
     });
   });
@@ -1525,7 +1536,11 @@ async function init() {
     saveBundle();
   }
   applyUrlParams();
-  document.getElementById('disclosureTop').textContent = APP_DATA.meta.disclosure;
+  const baseDisclosure = String(APP_DATA.meta.disclosure || '').trim();
+  const disclosureTopText = baseDisclosure.includes('추가 부담')
+    ? baseDisclosure
+    : `${baseDisclosure} 구매자 추가 부담은 0원입니다.`.trim();
+  document.getElementById('disclosureTop').textContent = disclosureTopText;
   document.getElementById('footerBrand').textContent = APP_DATA.meta.brand;
   document.getElementById('footerDate').textContent = APP_DATA.meta.updatedAt;
   document.getElementById('footerHonesty').textContent = APP_DATA.meta.honestyNote;

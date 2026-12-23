@@ -135,29 +135,42 @@ html, body {
   background: var(--ink-dark-bg);
   color: var(--ink-on-dark-muted);
   font-size: 12px;
+  line-height: 1.45;
   letter-spacing: -0.01em;
-  padding: 7px 0;
+  padding: 6px 0;
   border-bottom: 1px solid var(--line-on-dark-subtle);
 }
 .disclosure-bar .wrap {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
+  gap: 8px 12px;
   flex-wrap: wrap;
 }
+#disclosureTop {
+  flex: 1 1 240px;
+  min-width: 0;
+}
 .shop-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
   color: var(--gold-on-dark);
   font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
-  padding: 2px 8px;
+  padding: 4px 11px;
   border-radius: 999px;
   border: 1px solid var(--gold-border-soft);
   background: var(--gold-bg-soft);
   transition: opacity var(--motion-dur-180) var(--ease), background var(--motion-dur-180) var(--ease);
 }
 .shop-pill:hover { opacity: 0.92; background: var(--gold-bg-hover); text-decoration: none; }
+.disclosure-bar .shop-pill:focus-visible {
+  outline: 2px solid var(--gold-on-dark);
+  outline-offset: 2px;
+}
 
 /* Sticky architectural top navigation */
 .topnav {
@@ -2244,9 +2257,14 @@ dialog.inplace-dialog :focus-visible {
 @media (max-width: 640px) {
   #fitResults, .tabs-wrap, #winterHotStrip { scroll-margin-top: 108px; }
   .wrap { padding: 0 16px; }
-  .disclosure-bar { font-size: 11px; line-height: 1.42; padding: 9px 0; }
-  .disclosure-bar .wrap { gap: 4px; }
-  .disclosure-bar .shop-pill { display: none; }
+  .disclosure-bar { font-size: 11px; line-height: 1.42; padding: 7px 0; }
+  .disclosure-bar .wrap { gap: 6px 10px; }
+  .disclosure-bar .shop-pill {
+    display: inline-flex;
+    min-height: 32px;
+    padding: 4px 10px;
+    font-size: 11px;
+  }
   .topnav-inner { flex-wrap: wrap; padding: 6px 16px; gap: 6px; min-height: 44px; }
   .brand-mark { width: 26px; height: 26px; border-radius: 6px; }
   .brand-name { font-size: 14px; }
