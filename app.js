@@ -987,6 +987,46 @@ function switchTab(tabId) {
 }
 
 function wireEvents() {
+  document.querySelector('nav.topnav .brand-lockup')?.addEventListener('click', (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    const hadChanges = Boolean(
+      state.search.trim() ||
+      state.favOnly ||
+      state.cat !== 'all' ||
+      state.tab !== 'tab-fit' ||
+      window.location.search ||
+      window.location.hash
+    );
+    document.querySelectorAll('dialog.inplace-dialog[open]').forEach((dlg) => {
+      if (typeof dlg.close === 'function') dlg.close();
+      else dlg.removeAttribute('open');
+    });
+    state.search = '';
+    state.favOnly = false;
+    state.cat = 'all';
+    state.visibleCount = 8;
+    const searchEl = document.getElementById('globalSearchInput');
+    if (searchEl) searchEl.value = '';
+    document.getElementById('clearSearchBtn')?.classList.remove('show');
+    if (window.location.search || window.location.hash) {
+      try {
+        window.history.replaceState(null, '', window.location.pathname);
+      } catch {}
+    }
+    switchTab('tab-fit');
+    syncControlsFromState();
+    updateNavAndDock();
+    renderFitCards();
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (window.scrollY > 0) {
+      window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+    }
+    if (hadChanges) {
+      showToast('홈 기본 화면으로 돌아왔습니다.');
+    }
+  });
+
   document.querySelectorAll('.tab-btn').forEach((b) => b.addEventListener('click', () => switchTab(b.getAttribute('data-tab'))));
   document.querySelectorAll('[data-jump]').forEach((b) => b.addEventListener('click', () => {
     switchTab(b.getAttribute('data-jump'));

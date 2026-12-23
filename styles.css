@@ -202,9 +202,32 @@ html, body {
   display: inline-flex;
   align-items: center;
   gap: 10px;
+  min-height: 44px;
+  padding: 4px 8px 4px 4px;
+  margin-left: -4px;
+  border-radius: var(--radius-lg);
   text-decoration: none;
   color: var(--ink);
   flex-shrink: 0;
+  transition: background var(--motion-dur-160) var(--ease), color var(--motion-dur-160) var(--ease), transform var(--motion-dur-160) var(--ease);
+}
+.brand-lockup:hover {
+  background: var(--accent-soft);
+}
+.brand-lockup:hover .brand-mark {
+  background: var(--accent-hover);
+}
+.brand-lockup:hover .brand-name {
+  color: var(--accent);
+}
+.brand-lockup:active {
+  background: var(--accent-tint-md);
+  transform: scale(0.985);
+}
+.brand-lockup:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  background: var(--accent-soft);
 }
 .brand-mark {
   width: 30px;
@@ -217,6 +240,7 @@ html, body {
   font-size: 13px;
   font-weight: 800;
   letter-spacing: -0.03em;
+  transition: background var(--motion-dur-160) var(--ease);
 }
 .brand-text {
   display: flex;
@@ -227,6 +251,7 @@ html, body {
   font-size: 15px;
   font-weight: 800;
   letter-spacing: -0.03em;
+  transition: color var(--motion-dur-160) var(--ease);
 }
 .brand-sub {
   font-size: 11px;
@@ -2098,6 +2123,22 @@ body.about-page {
 .about-page .brand-sub {
   color: var(--lid-muted);
 }
+.about-page .brand-lockup:hover {
+  background: var(--lid-btn-sub-hover);
+}
+.about-page .brand-lockup:hover .brand-mark {
+  background: var(--lid-btn-hover);
+}
+.about-page .brand-lockup:hover .brand-name {
+  color: var(--lid-ink);
+}
+.about-page .brand-lockup:active {
+  background: var(--lid-stage);
+}
+.about-page .brand-lockup:focus-visible {
+  outline-color: var(--lid-ink);
+  background: var(--lid-btn-sub-hover);
+}
 .about-page .hero {
   background: var(--lid-bg);
   border-bottom: 0;
@@ -2479,6 +2520,7 @@ dialog.inplace-dialog :focus-visible {
     font-size: 11px;
   }
   .topnav-inner { flex-wrap: wrap; padding: 6px 16px; gap: 6px; min-height: 44px; }
+  .brand-lockup { gap: 8px; padding: 4px 6px 4px 4px; }
   .brand-mark { width: 26px; height: 26px; border-radius: 6px; }
   .brand-name { font-size: 14px; }
   .brand-sub { font-size: 10.5px; }
@@ -2690,12 +2732,18 @@ dialog.inplace-dialog :focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .brand-lockup,
+  .brand-mark,
+  .brand-name,
   .cmp-sticky-bar,
   .btn,
   .card,
   .toast {
     transition: none !important;
     animation: none !important;
+  }
+  .brand-lockup:active {
+    transform: none;
   }
 }
 
