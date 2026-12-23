@@ -82,6 +82,17 @@
   --motion-dur-220: 0.22s;
   --motion-dur-240: 0.24s;
   --motion-dur-280: 0.28s;
+  --lid-bg: #ffffff;
+  --lid-surface: #ffffff;
+  --lid-stage: #f4f4f2;
+  --lid-ink: #111111;
+  --lid-ink-2: #404040;
+  --lid-muted: #666666;
+  --lid-line: #e5e5e5;
+  --lid-line-strong: #d4d4d4;
+  --lid-btn-hover: #262626;
+  --lid-btn-sub-hover: #f5f5f5;
+  --lid-shadow-app: 0 6px 16px rgba(17, 17, 17, 0.08);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -2071,6 +2082,188 @@ footer p a:hover { color: var(--deal); }
   padding: 16px 0 28px;
 }
 
+/* Lidnight /about/ monochrome alignment with lidnight.app/ko (social-0174) */
+body.about-page {
+  background: var(--lid-bg);
+  color: var(--lid-ink);
+}
+.about-page .topnav {
+  background: var(--lid-bg);
+  border-bottom: 1px solid var(--lid-line);
+}
+.about-page .brand-mark {
+  background: var(--lid-ink);
+  color: var(--lid-surface);
+}
+.about-page .brand-sub {
+  color: var(--lid-muted);
+}
+.about-page .hero {
+  background: var(--lid-bg);
+  border-bottom: 0;
+  padding: 32px 0 16px;
+}
+.about-page .hero h1 {
+  color: var(--lid-ink);
+}
+.about-page .hero-sub {
+  color: var(--lid-ink-2);
+}
+.about-page main.wrap {
+  padding-top: 8px;
+  padding-bottom: 48px;
+}
+.about-page .trust-section {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.about-page .trust-section h2 {
+  font-size: 12px;
+  color: var(--lid-muted);
+  margin: 0 0 12px;
+}
+.about-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+  gap: 32px;
+  align-items: start;
+}
+.about-page .maker-mobile-only {
+  margin-bottom: 16px;
+}
+.about-page .maker-tool-list {
+  margin-top: 0;
+  border-top: 0;
+}
+.about-page .maker-tool-row {
+  padding: 0;
+  border-bottom: 0;
+  gap: 16px;
+}
+.about-page .maker-tool-head strong {
+  font-size: 20px;
+  color: var(--lid-ink);
+}
+.about-page .maker-tool-sub {
+  color: var(--lid-muted);
+}
+.about-page .maker-tool-return {
+  font-size: 16px;
+  color: var(--lid-ink-2);
+}
+.about-page .maker-tool-terms {
+  padding: 16px 0 0;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--lid-line);
+  border-radius: 0;
+  color: var(--lid-muted) !important;
+}
+.about-page .maker-term-line:nth-child(2) {
+  color: var(--lid-ink);
+}
+.about-page .maker-term-note {
+  color: var(--lid-muted);
+}
+.about-page .maker-tool-actions {
+  padding-top: 4px;
+  gap: 8px;
+}
+.about-page .maker-tool-actions .maker-desktop-primary {
+  background: var(--lid-ink);
+  color: var(--lid-surface);
+  border-color: var(--lid-ink);
+  border-radius: var(--radius-lg);
+}
+.about-page .maker-tool-actions .maker-desktop-primary:hover {
+  background: var(--lid-btn-hover);
+}
+.about-page .maker-tool-actions .maker-action-sub {
+  background: var(--lid-surface);
+  border-color: var(--lid-line-strong);
+  color: var(--lid-ink);
+  border-radius: var(--radius-lg);
+}
+.about-page .maker-tool-actions .maker-action-sub:hover {
+  background: var(--lid-btn-sub-hover);
+  border-color: var(--lid-ink);
+  color: var(--lid-ink);
+}
+.about-app-preview {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.about-app-stage {
+  background: var(--lid-stage);
+  border: 1px solid var(--lid-line);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+}
+.about-app-stage img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  box-shadow: var(--lid-shadow-app);
+}
+.about-app-caption {
+  font-size: 12px;
+  color: var(--lid-muted);
+}
+.about-page .maker-report-preview {
+  margin-top: 32px;
+  padding: 24px 0 0;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--lid-line);
+  border-radius: 0;
+}
+.about-page .maker-report-head {
+  border-bottom: 0;
+  padding-bottom: 0;
+  margin-bottom: 12px;
+}
+.about-page .maker-report-title {
+  color: var(--lid-ink);
+}
+.about-page .maker-report-badge {
+  color: var(--lid-muted);
+}
+.about-page .maker-report-grid {
+  gap: 24px;
+}
+.about-page .maker-report-item {
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+.about-page .maker-report-item dt {
+  color: var(--lid-muted);
+}
+.about-page .maker-report-item dd {
+  color: var(--lid-ink);
+}
+.about-page footer {
+  background: var(--lid-bg);
+  border-top: 1px solid var(--lid-line);
+  color: var(--lid-muted);
+  padding: 24px 0 32px;
+}
+.about-page footer p a {
+  color: var(--lid-ink);
+}
+.about-page .footer-links a {
+  color: var(--lid-ink-2);
+}
+.about-page .footer-links a:hover {
+  color: var(--lid-ink);
+}
+
 /* In-place detail & settings modal */
 dialog.inplace-dialog {
   width: min(640px, calc(100vw - 24px));
@@ -2217,6 +2410,7 @@ dialog.inplace-dialog :focus-visible {
   .results-grid { grid-template-columns: 1fr; }
   .planner-layout, .pro-grid, .pro-inputs, .elec-sim-grid { grid-template-columns: 1fr; }
   .trust-grid { grid-template-columns: 1fr; }
+  .about-stage { grid-template-columns: 1fr; gap: 24px; }
   .trust-channels, .trust-section.trust-wide .trust-channels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
@@ -2250,6 +2444,25 @@ dialog.inplace-dialog :focus-visible {
     border-color: var(--ink);
     background: var(--surface-tint);
   }
+  .about-page .maker-tool-actions .maker-mobile-primary {
+    background: var(--lid-ink);
+    color: var(--lid-surface);
+    border-color: var(--lid-ink);
+  }
+  .about-page .maker-tool-actions .maker-mobile-primary:hover {
+    background: var(--lid-btn-hover);
+    color: var(--lid-surface);
+    border-color: var(--lid-ink);
+  }
+  .about-page .maker-tool-actions .maker-desktop-primary {
+    background: var(--lid-surface);
+    color: var(--lid-ink);
+    border-color: var(--lid-line-strong);
+  }
+  .about-page .maker-tool-actions .maker-desktop-primary:hover {
+    background: var(--lid-btn-sub-hover);
+    border-color: var(--lid-ink);
+  }
   .partner-offer-slot { flex: 1 1 auto; }
   .partner-offer-slot .btn { width: 100%; }
 }
@@ -2282,6 +2495,15 @@ dialog.inplace-dialog :focus-visible {
   .maker-report-preview { padding: 10px 11px; }
   .maker-report-grid { grid-template-columns: 1fr; gap: 6px; }
   .maker-report-item { padding: 7px 9px; }
+  .about-page .hero { padding: 16px 0 12px; }
+  .about-page main.wrap { padding-left: 16px; padding-right: 16px; }
+  .about-page .trust-section { padding: 0; }
+  .about-page .maker-tool-head strong { font-size: 16px; }
+  .about-page .maker-tool-return { font-size: 14px; }
+  .about-app-stage { padding: 12px; }
+  .about-page .maker-report-preview { margin-top: 24px; padding: 16px 0 0; }
+  .about-page .maker-report-grid { gap: 12px; }
+  .about-page .maker-report-item { padding: 0; }
   .trust-channels, .trust-section.trust-wide .trust-channels { grid-template-columns: 1fr; grid-auto-rows: auto; gap: 6px; margin-top: 6px; }
   .trust-channels .btn { font-size: 11px; padding: 6px 6px; min-height: 40px; gap: 4px; white-space: nowrap; }
   .trust-channels .ch-ic { width: 12px; height: 12px; }

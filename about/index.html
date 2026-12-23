@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#1A3A2A">
+  <meta name="theme-color" content="#111111">
   <meta name="naver-site-verification" content="9ff2d4d61c4e5f095ddf558d286bec88e35dd63d">
   <title>Lidnight · 밤새 뚜껑을 닫아도 Mac 작업을 이어 주는 도구</title>
   <meta name="description" content="Apple Silicon Mac에서 Claude Code·Codex 야간 작업을 이어 주는 Lidnight입니다.">
@@ -16,7 +16,7 @@
   <meta property="og:image" content="https://whereisdw.github.io/img/og-default.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://whereisdw.github.io/about/">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231A3A2A'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='18' font-weight='800' fill='%23f5f2eb' font-family='sans-serif'%3EP%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111111'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='18' font-weight='800' fill='%23f5f2eb' font-family='sans-serif'%3EL%3C/text%3E%3C/svg%3E">
   <link rel="alternate" type="application/rss+xml" title="사기 전 노트 RSS" href="https://whereisdw.github.io/rss.xml">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preload" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" onload="this.onload=null;this.rel='stylesheet'">
@@ -42,23 +42,31 @@
     <section class="trust-section trust-wide" id="maker-tools">
       <h2>직접 만드는 Mac 도구</h2>
       <p class="maker-mobile-only">모바일에서 보셨다면 내게 설치 링크를 보내거나 복사해 Mac에서 바로 열어 볼 수 있습니다.</p>
-      <div class="maker-tool-list">
-        <div class="maker-tool-row">
-          <div class="maker-tool-head">
-            <strong>Lidnight</strong>
-            <span class="maker-tool-sub">Apple Silicon Mac · macOS 13 이상</span>
-          </div>
-          <p class="maker-tool-return">Claude Code·Codex 야간 작업 중 뚜껑을 닫아 두고 5시간·주간 한도를 보여 주고 폰 알림·승인을 처리하며, 아침에 작업 리포트를 바로 확인할 수 있습니다. 사용 기록은 이 Mac에만 저장됩니다.</p>
-          <p class="maker-tool-terms"><span class="maker-term-line">무료 체험 7일 또는 뚜껑 닫힘 5회(각 10분 이상) 중 먼저 오는 때까지</span><span class="maker-term-line">Pro 한 번 결제 · 1대 $9.99 · 3대 $14.99</span><span class="maker-term-note">부가세 포함 $10.99 · $16.49 · 카드·Apple Pay · 원화 자동 환산</span><span class="maker-term-line">14일 전액 환불 · 무료 기능은 계속 사용</span></p>
-          <div class="maker-tool-actions">
-            <a class="btn btn-primary btn-sm maker-desktop-primary" href="https://lidnight.app/download/Lidnight.dmg?from=sad-c-about" target="_blank" rel="noopener noreferrer">Lidnight 무료로 받기 ↗</a>
-            <button class="btn btn-secondary btn-sm js-copy-text maker-action-sub" type="button" data-copy-text="brew install --cask whereisdw/tap/lidnight" data-default-label="Mac 설치 명령 복사 (brew)" data-copied-label="터미널에 붙여넣기 복사됨 ✓">Mac 설치 명령 복사 (brew)</button>
-            <button class="btn btn-secondary btn-sm js-copy-text maker-action-sub" type="button" data-copy-text="https://lidnight.app/?from=sad-c-about" data-default-label="Mac에서 열 링크 복사" data-copied-label="링크 복사됨 ✓">Mac에서 열 링크 복사</button>
-            <button class="btn btn-secondary btn-sm js-self-send maker-mobile-primary maker-action-sub" type="button" data-share-title="[Mac에서 열기] Lidnight" data-share-text="brew install --cask whereisdw/tap/lidnight&#10;https://lidnight.app/?from=sad-c-share" data-share-url="https://lidnight.app/?from=sad-c-share" data-mailto-href="mailto:?subject=%5BMac%EC%97%90%EC%84%9C%20%EC%97%B4%EA%B8%B0%5D%20Lidnight&amp;body=brew%20install%20--cask%20whereisdw%2Ftap%2Flidnight%0Ahttps%3A%2F%2Flidnight.app%2F%3Ffrom%3Dsad-c-share" data-default-label="내게 설치 링크 보내기">내게 설치 링크 보내기</button>
-            <a class="btn btn-secondary btn-sm maker-action-sub" href="https://lidnight.app/guides/claude-code-mac-sleep/?from=sad-c-about" target="_blank" rel="noopener noreferrer">무료 해결법 먼저 보기 ↗</a>
-            <span class="partner-offer-slot" data-partner-offer-slot="lidnight" data-offer-owner="lidnight-session" hidden></span>
+      <div class="about-stage">
+        <div class="maker-tool-list">
+          <div class="maker-tool-row">
+            <div class="maker-tool-head">
+              <strong>Lidnight</strong>
+              <span class="maker-tool-sub">Apple Silicon Mac · macOS 13 이상</span>
+            </div>
+            <p class="maker-tool-return">Claude Code·Codex 야간 작업 중 뚜껑을 닫아 두고 5시간·주간 한도를 보여 주고 폰 알림·승인을 처리하며, 아침에 작업 리포트를 바로 확인할 수 있습니다. 사용 기록은 이 Mac에만 저장됩니다.</p>
+            <p class="maker-tool-terms"><span class="maker-term-line">무료 체험 7일 또는 뚜껑 닫힘 5회(각 10분 이상) 중 먼저 오는 때까지</span><span class="maker-term-line">Pro 한 번 결제 · 1대 $9.99 · 3대 $14.99</span><span class="maker-term-note">부가세 포함 $10.99 · $16.49 · 카드·Apple Pay · 원화 자동 환산</span><span class="maker-term-line">14일 전액 환불 · 무료 기능은 계속 사용</span></p>
+            <div class="maker-tool-actions">
+              <a class="btn btn-primary btn-sm maker-desktop-primary" href="https://lidnight.app/download/Lidnight.dmg?from=sad-c-about" target="_blank" rel="noopener noreferrer">Lidnight 무료로 받기 ↗</a>
+              <button class="btn btn-secondary btn-sm js-copy-text maker-action-sub" type="button" data-copy-text="brew install --cask whereisdw/tap/lidnight" data-default-label="Mac 설치 명령 복사 (brew)" data-copied-label="터미널에 붙여넣기 복사됨 ✓">Mac 설치 명령 복사 (brew)</button>
+              <button class="btn btn-secondary btn-sm js-copy-text maker-action-sub" type="button" data-copy-text="https://lidnight.app/?from=sad-c-about" data-default-label="Mac에서 열 링크 복사" data-copied-label="링크 복사됨 ✓">Mac에서 열 링크 복사</button>
+              <button class="btn btn-secondary btn-sm js-self-send maker-mobile-primary maker-action-sub" type="button" data-share-title="[Mac에서 열기] Lidnight" data-share-text="brew install --cask whereisdw/tap/lidnight&#10;https://lidnight.app/?from=sad-c-share" data-share-url="https://lidnight.app/?from=sad-c-share" data-mailto-href="mailto:?subject=%5BMac%EC%97%90%EC%84%9C%20%EC%97%B4%EA%B8%B0%5D%20Lidnight&amp;body=brew%20install%20--cask%20whereisdw%2Ftap%2Flidnight%0Ahttps%3A%2F%2Flidnight.app%2F%3Ffrom%3Dsad-c-share" data-default-label="내게 설치 링크 보내기">내게 설치 링크 보내기</button>
+              <a class="btn btn-secondary btn-sm maker-action-sub" href="https://lidnight.app/guides/claude-code-mac-sleep/?from=sad-c-about" target="_blank" rel="noopener noreferrer">무료 해결법 먼저 보기 ↗</a>
+              <span class="partner-offer-slot" data-partner-offer-slot="lidnight" data-offer-owner="lidnight-session" hidden></span>
+            </div>
           </div>
         </div>
+        <figure class="about-app-preview">
+          <div class="about-app-stage">
+            <img src="../img/lidnight-app-ko-1080.avif" srcset="../img/lidnight-app-ko.avif 640w, ../img/lidnight-app-ko-1080.avif 1080w, ../img/lidnight-app-ko-1360.avif 1360w" sizes="(max-width: 960px) calc(100vw - 56px), 520px" alt="Lidnight 메뉴바 창: 승인을 기다리는 세션 1개와 작업 중 2개, Claude·Codex 5시간·주간 한도, CPU·GPU·메모리·디스크·네트워크·배터리 (예시 데이터)" width="580" height="500" loading="eager" decoding="async">
+          </div>
+          <figcaption class="about-app-caption">실제 앱 화면 · 예시 데이터</figcaption>
+        </figure>
       </div>
       <div class="maker-report-preview" aria-label="아침 작업 리포트 미리보기">
         <div class="maker-report-head">
