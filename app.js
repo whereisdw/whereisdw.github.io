@@ -1676,7 +1676,7 @@ function renderWinterStrip() {
     ['airmade-amh4502', '리뷰 4,467 · 자동건조 60분'],
     ['zuko-4l', '10만 원대 스텐 가습기'],
     ['minix-max-3l', '리뷰 26,926 · 폭 19.5cm 3L'],
-    ['hanil-carbon-mat', '리뷰 23,222 · 6만 원대 매트']
+    ['inock-carbon-mat', '70W · 폭 67.5cm 1인용 매트']
   ];
   host.innerHTML = picks.map(([id, tag]) => {
     const p = APP_DATA.products.find((x) => x.id === id);
