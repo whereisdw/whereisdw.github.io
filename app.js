@@ -500,18 +500,81 @@ function syncControlsFromState() {
   document.getElementById('clearSearchBtn')?.classList.toggle('show', state.search.trim().length > 0);
 }
 
+const SEARCH_QUICK_PICKS = ['바툼', '미닉스', '펫드라이룸', '식기세척기'];
+
+function normalizeSearchCompact(str) {
+  return String(str ?? '').toLowerCase().replace(/[\s\-_/·]+/g, '');
+}
+
+function matchesProductQuery(p, rawQuery) {
+  const trimmed = String(rawQuery ?? '').trim().toLowerCase();
+  if (!trimmed) return true;
+  const tokens = trimmed.split(/\s+/).filter(Boolean);
+  const hay = `${p.name} ${p.brand} ${p.categoryLabel} ${p.installNote} ${p.bestFor} ${p.kc}`.toLowerCase();
+  const compactHay = normalizeSearchCompact(hay);
+  return tokens.every((tok) => {
+    if (hay.includes(tok)) return true;
+    const compactTok = normalizeSearchCompact(tok);
+    return compactTok.length > 0 && compactHay.includes(compactTok);
+  });
+}
+
+function getGlobalSearchMatches(rawQuery) {
+  if (!APP_DATA) return [];
+  const rank = { ok: 0, warn: 1, bad: 2 };
+  return APP_DATA.products
+    .filter((p) => matchesProductQuery(p, rawQuery))
+    .map((p) => ({ p, fit: evaluateFit(p) }))
+    .sort((a, b) => rank[a.fit.level] - rank[b.fit.level] || b.p.reviews - a.p.reviews);
+}
+
+function highlightSearchText(text, rawQuery) {
+  const src = String(text ?? '');
+  const tokens = Array.from(new Set(String(rawQuery ?? '').trim().split(/\s+/).filter(Boolean)))
+    .sort((a, b) => b.length - a.length);
+  if (!tokens.length) return esc(src);
+  const pattern = new RegExp(`(${tokens.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'gi');
+  return src.split(pattern).map((part, idx) => (idx % 2 === 1 ? `<mark class="nav-search-hl">${esc(part)}</mark>` : esc(part))).join('');
+}
+
+let suggestActiveIndex = -1;
+let suggestItems = [];
+let lastRenderedSuggestQuery = null;
+let emptySuggestTimer = null;
+
+function closeSearchSuggest() {
+  clearTimeout(emptySuggestTimer);
+  emptySuggestTimer = null;
+  const box = document.getElementById('searchSuggestBox');
+  const inp = document.getElementById('globalSearchInput');
+  if (box) box.hidden = true;
+  if (inp) {
+    inp.setAttribute('aria-expanded', 'false');
+    inp.removeAttribute('aria-activedescendant');
+  }
+  suggestActiveIndex = -1;
+  lastRenderedSuggestQuery = null;
+}
+
+function clearSearchQueryParam() {
+  if (!window.location.search) return;
+  const qs = new URLSearchParams(window.location.search);
+  if (!qs.has('q')) return;
+  qs.delete('q');
+  const nextSearch = qs.toString();
+  const nextUrl = `${window.location.pathname}${nextSearch ? `?${nextSearch}` : ''}${window.location.hash || ''}`;
+  try {
+    window.history.replaceState(null, '', nextUrl);
+  } catch {}
+}
+
 function renderFitCards() {
   if (!APP_DATA) return 0;
   const wrap = document.getElementById('fitResults');
-  const q = state.search.trim().toLowerCase();
   const items = APP_DATA.products
     .filter((p) => state.cat === 'all' || p.category === state.cat)
     .filter((p) => !state.favOnly || state.favIds.has(p.id))
-    .filter((p) => {
-      if (!q) return true;
-      const hay = `${p.name} ${p.brand} ${p.categoryLabel} ${p.installNote} ${p.bestFor} ${p.kc}`.toLowerCase();
-      return hay.includes(q);
-    })
+    .filter((p) => matchesProductQuery(p, state.search))
     .map((p) => ({ p, fit: evaluateFit(p) }))
     .sort((a, b) => {
       const rank = { ok: 0, warn: 1, bad: 2 };
@@ -1009,6 +1072,7 @@ function wireEvents() {
     const searchEl = document.getElementById('globalSearchInput');
     if (searchEl) searchEl.value = '';
     document.getElementById('clearSearchBtn')?.classList.remove('show');
+    closeSearchSuggest();
     if (window.location.search || window.location.hash) {
       try {
         window.history.replaceState(null, '', window.location.pathname);
@@ -1139,52 +1203,338 @@ function wireEvents() {
 
   const sInput = document.getElementById('globalSearchInput');
   const sClear = document.getElementById('clearSearchBtn');
-  if (sInput) {
-    let searchDebounce = null;
-    const applySearchInput = () => {
-      state.search = sInput.value;
-      state.visibleCount = 8;
-      sClear?.classList.toggle('show', state.search.length > 0);
-      if (state.search.trim().length > 0 && state.tab !== 'tab-fit') switchTab('tab-fit');
-      renderFitCards();
-    };
-    sInput.addEventListener('input', (e) => {
-      sClear?.classList.toggle('show', sInput.value.length > 0);
-      if (e.isComposing) return;
-      clearTimeout(searchDebounce);
-      searchDebounce = setTimeout(applySearchInput, 150);
+  const sBox = document.getElementById('searchSuggestBox');
+
+  const releaseSearchFilterTrap = () => {
+    if (state.cat === 'all' && !state.favOnly) return;
+    state.cat = 'all';
+    state.favOnly = false;
+    syncControlsFromState();
+    updateNavAndDock();
+  };
+
+  const updateSuggestSelection = (nextIndex) => {
+    if (!sBox || !sInput || !suggestItems.length) return;
+    suggestActiveIndex = nextIndex;
+    const opts = sBox.querySelectorAll('.nav-search-opt');
+    opts.forEach((opt, idx) => {
+      const isSel = idx === suggestActiveIndex;
+      opt.setAttribute('aria-selected', isSel ? 'true' : 'false');
+      if (isSel) {
+        sInput.setAttribute('aria-activedescendant', opt.id);
+        opt.scrollIntoView({ block: 'nearest' });
+      }
     });
-    sInput.addEventListener('compositionend', () => {
-      clearTimeout(searchDebounce);
-      searchDebounce = setTimeout(applySearchInput, 60);
-    });
-    sInput.addEventListener('keydown', (e) => {
-      if (e.key !== 'Enter') return;
+    if (suggestActiveIndex < 0) {
+      sInput.removeAttribute('aria-activedescendant');
+    }
+  };
+
+  const submitSearchToGrid = () => {
+    if (!sInput) return;
+    closeSearchSuggest();
+    state.search = sInput.value;
+    state.visibleCount = 8;
+    const q = state.search.trim();
+    if (q) releaseSearchFilterTrap();
+    if (state.tab !== 'tab-fit') switchTab('tab-fit');
+    const totalCount = renderFitCards();
+    document.getElementById('fitResults')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    sInput.blur();
+    if (!q) {
+      showToast(`전체 ${APP_DATA.products.length}종을 표시합니다.`);
+    } else if (totalCount > state.visibleCount) {
+      showToast(`'${q}' 검색 결과 ${totalCount}종 (상위 ${state.visibleCount}종 표시).`);
+    } else {
+      showToast(`'${q}' 검색 결과 ${totalCount}종을 표시합니다.`);
+    }
+  };
+
+  const renderSearchSuggest = (rawQuery, opts = {}) => {
+    if (!sBox || !sInput || !APP_DATA) return;
+    const deferEmpty = Boolean(opts && opts.deferEmpty);
+    clearTimeout(emptySuggestTimer);
+    emptySuggestTimer = null;
+    const q = String(rawQuery ?? '').trim();
+    if (!q) {
+      closeSearchSuggest();
+      return;
+    }
+    const matches = getGlobalSearchMatches(q);
+    if (matches.length === 0 && deferEmpty) {
+      emptySuggestTimer = setTimeout(() => {
+        emptySuggestTimer = null;
+        if (sInput.value.trim() === q) {
+          applySearchInput({ allowComposingEmpty: true });
+        }
+      }, 400);
+      return;
+    }
+    suggestItems = matches.slice(0, 6);
+    suggestActiveIndex = -1;
+    lastRenderedSuggestQuery = q;
+    sInput.removeAttribute('aria-activedescendant');
+
+    if (matches.length === 0) {
+      sBox.innerHTML = `
+        <div class="nav-search-empty">
+          <strong class="nav-search-empty-title">'${esc(q)}'에 맞는 모델이 없습니다</strong>
+          <p class="nav-search-empty-sub">이런 검색어로 찾아보세요</p>
+          <div class="nav-search-chips">
+            ${SEARCH_QUICK_PICKS.map((term) => `<button type="button" class="nav-search-chip" data-suggest-chip="${esc(term)}">${esc(term)}</button>`).join('')}
+          </div>
+        </div>
+      `;
+    } else {
+      const rows = suggestItems.map(({ p, fit }, idx) => {
+        const freshness = getPriceFreshness(p);
+        const staleHtml = renderStaleBadge(p);
+        const priceMetaHtml = staleHtml || (freshness.dateStr ? `<span class="nav-search-opt-date">기준일 ${esc(freshness.dateStr)}</span>` : '');
+        return `
+        <button type="button" class="nav-search-opt" role="option" id="searchSuggestOpt-${idx}" aria-selected="false" data-suggest-id="${esc(p.id)}" data-suggest-idx="${idx}">
+          <span class="nav-search-opt-main">
+            <span class="nav-search-opt-name">${highlightSearchText(p.name, q)}</span>
+            <span class="nav-search-opt-meta">${esc(p.brand)} · ${esc(p.categoryLabel)}</span>
+          </span>
+          <span class="nav-search-opt-right">
+            <span class="nav-search-opt-price">${fmtWon(p.price)}</span>
+            <span class="nav-search-opt-badges">
+              ${priceMetaHtml}
+              <span class="nav-search-opt-pill pill-${fit.level}">${esc(fit.label)}</span>
+            </span>
+          </span>
+        </button>
+      `;
+      }).join('');
+      sBox.innerHTML = `
+        <div class="nav-search-head">
+          <span>검색 결과 ${matches.length}종</span>
+          <span class="nav-search-head-hint">↓↑ 이동 · Enter 상세</span>
+        </div>
+        ${rows}
+        <button type="button" class="nav-search-more" data-suggest-all="true">전체 ${matches.length}종 비교 목록으로 보기 →</button>
+      `;
+    }
+    sBox.hidden = false;
+    sInput.setAttribute('aria-expanded', 'true');
+  };
+
+  let suppressNextFocusSuggest = false;
+  let searchDebounce = null;
+
+  if (sBox) {
+    sBox.addEventListener('mousedown', (e) => {
       e.preventDefault();
-      clearTimeout(searchDebounce);
-      state.search = sInput.value;
-      state.visibleCount = 8;
-      if (state.tab !== 'tab-fit') switchTab('tab-fit');
-      const totalCount = renderFitCards();
-      const q = state.search.trim();
-      document.getElementById('fitResults')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      sInput.blur();
-      if (!q) {
-        showToast(`전체 ${APP_DATA.products.length}종을 표시합니다.`);
-      } else if (totalCount > state.visibleCount) {
-        showToast(`'${q}' 검색 결과 ${totalCount}종 (상위 ${state.visibleCount}종 표시).`);
-      } else {
-        showToast(`'${q}' 검색 결과 ${totalCount}종을 표시합니다.`);
+    });
+    sBox.addEventListener('click', (e) => {
+      const opt = e.target.closest('[data-suggest-id]');
+      if (opt) {
+        const id = opt.getAttribute('data-suggest-id');
+        clearTimeout(searchDebounce);
+        closeSearchSuggest();
+        suppressNextFocusSuggest = true;
+        openProductModal(id);
+        return;
+      }
+      const allBtn = e.target.closest('[data-suggest-all]');
+      if (allBtn) {
+        clearTimeout(searchDebounce);
+        submitSearchToGrid();
+        return;
+      }
+      const chip = e.target.closest('[data-suggest-chip]');
+      if (chip && sInput) {
+        e.stopPropagation();
+        clearTimeout(searchDebounce);
+        const term = chip.getAttribute('data-suggest-chip') || '';
+        sInput.value = term;
+        state.search = term;
+        state.visibleCount = 8;
+        sClear?.classList.toggle('show', term.length > 0);
+        releaseSearchFilterTrap();
+        if (state.tab !== 'tab-fit') switchTab('tab-fit');
+        renderFitCards();
+        renderSearchSuggest(term);
+        sInput.focus();
       }
     });
   }
+
+  const syncGridAfterSuggestClose = () => {
+    if (!sInput) return;
+    state.search = sInput.value;
+    state.visibleCount = 8;
+    const trimmed = state.search.trim();
+    if (trimmed.length > 0) {
+      releaseSearchFilterTrap();
+      if (state.tab !== 'tab-fit') switchTab('tab-fit');
+    } else {
+      clearSearchQueryParam();
+    }
+    renderFitCards();
+  };
+
+  let isImeComposing = false;
+  const applySearchInput = (opts = {}) => {
+    if (!sInput) return;
+    const allowComposingEmpty = Boolean(opts && opts.allowComposingEmpty);
+    const composing = Boolean(opts && opts.composing !== undefined ? opts.composing : isImeComposing);
+    state.search = sInput.value;
+    state.visibleCount = 8;
+    const trimmed = state.search.trim();
+    sClear?.classList.toggle('show', state.search.length > 0);
+    const deferComposingEmpty =
+      !allowComposingEmpty && composing && trimmed.length > 0 && getGlobalSearchMatches(trimmed).length === 0;
+    if (deferComposingEmpty) {
+      if (!emptySuggestTimer && sBox && document.activeElement === sInput) {
+        renderSearchSuggest(state.search, { deferEmpty: true });
+      }
+      return;
+    }
+    if (trimmed.length > 0) {
+      releaseSearchFilterTrap();
+      if (state.tab !== 'tab-fit') switchTab('tab-fit');
+    } else {
+      clearSearchQueryParam();
+    }
+    renderFitCards();
+    if (!trimmed) {
+      closeSearchSuggest();
+    } else if (
+      sBox &&
+      document.activeElement === sInput &&
+      (allowComposingEmpty || sBox.hidden || lastRenderedSuggestQuery !== trimmed)
+    ) {
+      renderSearchSuggest(state.search, { deferEmpty: composing && !allowComposingEmpty });
+    }
+  };
+  if (sInput) {
+    sInput.addEventListener('compositionstart', () => {
+      isImeComposing = true;
+    });
+    sInput.addEventListener('input', (e) => {
+      state.search = sInput.value;
+      const trimmed = sInput.value.trim();
+      sClear?.classList.toggle('show', sInput.value.length > 0);
+      if (!trimmed) {
+        clearSearchQueryParam();
+      }
+      const composing = Boolean(e.isComposing || isImeComposing);
+      renderSearchSuggest(sInput.value, { deferEmpty: composing });
+      clearTimeout(searchDebounce);
+      searchDebounce = setTimeout(() => applySearchInput({ composing }), 150);
+    });
+    sInput.addEventListener('compositionend', () => {
+      isImeComposing = false;
+      clearTimeout(emptySuggestTimer);
+      emptySuggestTimer = null;
+      clearTimeout(searchDebounce);
+      searchDebounce = setTimeout(() => applySearchInput({ composing: false }), 60);
+    });
+    sInput.addEventListener('focus', () => {
+      if (suppressNextFocusSuggest) {
+        suppressNextFocusSuggest = false;
+        return;
+      }
+      if (sInput.value.trim() && sBox && sBox.hidden) renderSearchSuggest(sInput.value);
+    });
+    sInput.addEventListener('keydown', (e) => {
+      if (e.isComposing || e.keyCode === 229) {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'Enter') return;
+      }
+      if (e.key === 'ArrowDown') {
+        if (sBox && sBox.hidden && sInput.value.trim()) renderSearchSuggest(sInput.value);
+        if (suggestItems.length > 0) {
+          e.preventDefault();
+          const nextIdx = (suggestActiveIndex + 1) % suggestItems.length;
+          updateSuggestSelection(nextIdx);
+        }
+        return;
+      }
+      if (e.key === 'ArrowUp') {
+        if (sBox && !sBox.hidden && suggestItems.length > 0) {
+          e.preventDefault();
+          const nextIdx = suggestActiveIndex <= 0 ? suggestItems.length - 1 : suggestActiveIndex - 1;
+          updateSuggestSelection(nextIdx);
+        }
+        return;
+      }
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        clearTimeout(searchDebounce);
+        if (sBox && !sBox.hidden) {
+          closeSearchSuggest();
+          syncGridAfterSuggestClose();
+        } else if (sInput.value) {
+          state.search = '';
+          state.visibleCount = 8;
+          sInput.value = '';
+          sClear?.classList.remove('show');
+          clearSearchQueryParam();
+          renderFitCards();
+        }
+        return;
+      }
+      if (e.key !== 'Enter') return;
+      e.preventDefault();
+      clearTimeout(searchDebounce);
+      if (sBox && !sBox.hidden && suggestActiveIndex >= 0 && suggestItems[suggestActiveIndex]) {
+        const pickedId = suggestItems[suggestActiveIndex].p.id;
+        closeSearchSuggest();
+        suppressNextFocusSuggest = true;
+        openProductModal(pickedId);
+        return;
+      }
+      submitSearchToGrid();
+    });
+  }
+  const navSearchWrap = sInput?.closest('.nav-search');
+  if (navSearchWrap) {
+    navSearchWrap.addEventListener('focusout', (e) => {
+      const nextFocus = e.relatedTarget;
+      if (nextFocus && navSearchWrap.contains(nextFocus)) return;
+      closeSearchSuggest();
+    });
+    navSearchWrap.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || e.target === sInput) return;
+      if (sBox && !sBox.hidden) {
+        e.preventDefault();
+        clearTimeout(searchDebounce);
+        closeSearchSuggest();
+        syncGridAfterSuggestClose();
+        suppressNextFocusSuggest = true;
+        sInput?.focus();
+      }
+    });
+  }
+  document.addEventListener('click', (e) => {
+    const path = typeof e.composedPath === 'function' ? e.composedPath() : [];
+    if (navSearchWrap && (navSearchWrap.contains(e.target) || path.includes(navSearchWrap))) return;
+    closeSearchSuggest();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+    const active = document.activeElement;
+    const tag = active ? active.tagName.toLowerCase() : '';
+    if (tag === 'input' || tag === 'textarea' || tag === 'select' || active?.isContentEditable) return;
+    if (document.querySelector('dialog.inplace-dialog[open]')) return;
+    if (!sInput) return;
+    e.preventDefault();
+    sInput.focus();
+    sInput.select();
+    if (sInput.value.trim()) renderSearchSuggest(sInput.value);
+  });
   if (sClear) {
     sClear.addEventListener('click', () => {
+      clearTimeout(searchDebounce);
       state.search = '';
       state.visibleCount = 8;
       if (sInput) sInput.value = '';
       sClear.classList.remove('show');
+      closeSearchSuggest();
+      clearSearchQueryParam();
       renderFitCards();
+      if (sInput) sInput.focus();
       showToast(`검색어를 지웠습니다 (전체 ${APP_DATA.products.length}종).`);
     });
   }
