@@ -1565,6 +1565,10 @@ main { padding: 32px 0 96px; }
   .diff-table th, .diff-table td { padding: 9px 7px; }
   .diff-table th { font-size: 11.5px; }
   .diff-table th:first-child, .diff-table td:first-child { width: 28%; font-size: 11px; }
+  .diff-table.is-3col { font-size: 11px; line-height: 1.4; }
+  .diff-table.is-3col th, .diff-table.is-3col td { padding: 7px 4px; }
+  .diff-table.is-3col th { font-size: 10.5px; }
+  .diff-table.is-3col th:first-child, .diff-table.is-3col td:first-child { width: 22%; font-size: 10.5px; }
 }
 
 /* Bundle Planner & Pro Concierge */
