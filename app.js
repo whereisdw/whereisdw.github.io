@@ -13,6 +13,18 @@ function getPriceFreshness(p, now = new Date()) {
   return { dateStr: rawDate, ageDays, isStale: ageDays > PRICE_STALE_DAYS };
 }
 
+function recallLabel(p) {
+  return p.recall ? `${String(p.recall.date).slice(0, 4)}년 리콜 이력` : '';
+}
+
+function recallCardLine(p) {
+  return p.recall ? `<div class="recall-card-line">${esc(recallLabel(p))}</div>` : '';
+}
+
+function withRecallLabel(p, linkHtml) {
+  return p.recall ? `<span class="qp-recalled">${recallCardLine(p)}${linkHtml}</span>` : linkHtml;
+}
+
 function renderStaleBadge(p) {
   const info = getPriceFreshness(p);
   if (!info.isStale) return '';
@@ -630,6 +642,7 @@ function renderFitCards() {
             <div>
               <div class="cat-tag">${esc(p.categoryLabel)} · ${esc(revText)}</div>
               <h3 class="product-title">${esc(p.name)}</h3>
+              ${recallCardLine(p)}
               <div class="product-brand">${esc(p.brand)} · KC ${esc(p.kc)}</div>
             </div>
             <div style="display:flex; align-items:center; gap:6px;">
@@ -783,8 +796,8 @@ function renderScaleComparator() {
     ? `<a class="btn btn-secondary" href="compare/${esc(cmp.slug)}/">단독 비교표 페이지 ↗</a>`
     : '';
   document.getElementById('cmpLinks').innerHTML = `
-    <a class="btn btn-primary" data-affiliate="product" data-product-id="${esc(left.id)}" href="${esc(left.url)}" target="_blank" rel="${AFFILIATE_REL}">${esc(compareCtaLabel(left))}</a>
-    <a class="btn btn-deal" data-affiliate="product" data-product-id="${esc(right.id)}" href="${esc(right.url)}" target="_blank" rel="${AFFILIATE_REL}">${esc(compareCtaLabel(right))}</a>
+    ${withRecallLabel(left, `<a class="btn btn-primary" data-affiliate="product" data-product-id="${esc(left.id)}" href="${esc(left.url)}" target="_blank" rel="${AFFILIATE_REL}">${esc(compareCtaLabel(left))}</a>`)}
+    ${withRecallLabel(right, `<a class="btn btn-deal" data-affiliate="product" data-product-id="${esc(right.id)}" href="${esc(right.url)}" target="_blank" rel="${AFFILIATE_REL}">${esc(compareCtaLabel(right))}</a>`)}
     ${ytBtn}
     ${staticPageBtn}
   `;
@@ -1012,7 +1025,7 @@ function renderPrintReport() {
         <td>${p.widthMm}×${p.depthMm}×${p.heightMm} mm</td>
         <td>${fmtWon(p.price)}</td>
         <td><strong>${esc(f.label)}</strong><br><small>${esc(f.reason)}</small></td>
-        <td><small>${esc(p.url)}</small></td>
+        <td>${recallCardLine(p)}<small>${esc(p.url)}</small></td>
       </tr>
     `;
   }).join('');
@@ -1191,7 +1204,7 @@ function wireEvents() {
       `[사기 전 노트(Picknote) 가전 패키지 실측 체크리스트 · ${APP_DATA.meta.updatedAt}]`,
       `입력 공간: 가로 ${state.maxWidthCm}cm × 깊이 ${state.maxDepthCm}cm × 높이 ${state.maxHeightCm}cm`,
       `합산 공식 스토어가: ${fmtWon(total)} (${picked.length}종)`,
-      ...picked.map((p) => `- ${p.name} (${fmtWon(p.price)}) | ${p.widthMm}×${p.depthMm}×${p.heightMm}mm | ${p.installNote} | ${p.url}`),
+      ...picked.map((p) => `- ${p.name} (${fmtWon(p.price)}) | ${p.widthMm}×${p.depthMm}×${p.heightMm}mm | ${p.installNote} | ${p.recall ? `${recallLabel(p)} | ` : ''}${p.url}`),
       `크리에이터 샵 모음: ${APP_DATA.meta.creatorShopUrl}`
     ];
     try { await navigator.clipboard.writeText(lines.join('\n')); showToast('체크리스트와 공식 링크를 복사했습니다.'); }
@@ -1686,6 +1699,7 @@ function renderWinterStrip() {
             ${freshness.dateStr ? `<span class="dialog-meta-date">기준일 ${esc(freshness.dateStr)}</span>` : ''}
             ${renderStaleBadge(p)}
           </div>
+          ${recallCardLine(p)}
           <div class="hot-card-meta">리뷰 ${p.reviews.toLocaleString()}건 · ★${p.rating}</div>
         </div>
         <div class="hot-card-actions">
@@ -1783,6 +1797,12 @@ function renderProductModalBody(p) {
         </select>
       </div>
     </div>
+    ${p.recall ? `<aside class="recall-notice" aria-label="리콜 이력 안내">
+      ${p.recall.summary ? `<p><strong>리콜 이력</strong> ${esc(p.recall.summary)}</p>` : ''}
+      ${p.recall.followUp ? `<p><strong>후속 시험</strong> ${esc(p.recall.followUp)}</p>` : ''}
+      ${p.recall.askSeller ? `<p><strong>주문 전 확인</strong> ${esc(p.recall.askSeller)}</p>` : ''}
+      ${Array.isArray(p.recall.sources) && p.recall.sources.length ? `<div class="recall-notice-sources">${p.recall.sources.map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label || s.url)}</a>`).join('')}</div>` : ''}
+    </aside>` : ''}
     <div class="dialog-actions">
       <a class="btn btn-primary btn-sm" data-affiliate="product" data-product-id="${esc(p.id)}" href="${esc(p.url)}" target="_blank" rel="${AFFILIATE_REL}">${esc(productCtaLabel(p))}</a>
       <button class="btn btn-secondary btn-sm" type="button" id="modalFavBtn">${isFav ? '★ 찜 해제' : '☆ 찜하기'}</button>

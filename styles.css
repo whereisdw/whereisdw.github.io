@@ -2698,7 +2698,62 @@ dialog.inplace-dialog :focus-visible {
   .partner-offer-slot .btn { width: 100%; }
 }
 
+
+.recall-notice {
+  margin: 10px 0 12px;
+  padding: 10px 13px;
+  background: var(--surface-tint);
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.48;
+  word-break: keep-all;
+}
+.recall-notice p {
+  margin: 0 0 4px;
+  color: var(--ink-2);
+}
+.recall-notice p:last-of-type {
+  margin-bottom: 0;
+}
+.recall-notice strong {
+  color: var(--ink);
+  font-weight: 700;
+  margin-right: 4px;
+}
+.recall-notice-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-top: 6px;
+  font-size: 12px;
+}
+.recall-notice-sources a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.recall-card-line {
+  margin: 3px 0 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.recall-inline { display: block; font-size: 12px; }
+.cmp-quick-picks { align-items: flex-end; }
+.qp-recalled {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
 @media (max-width: 640px) {
+  .recall-notice { margin: 6px 0 8px; padding: 7px 10px; font-size: 13px; line-height: 1.35; }
+  .recall-notice p { margin: 0 0 2px; }
+  .recall-notice-sources { margin-top: 4px; gap: 4px 10px; font-size: 12px; }
   #fitResults, .tabs-wrap, #winterHotStrip { scroll-margin-top: 108px; }
   .wrap { padding: 0 16px; }
   .disclosure-bar { font-size: 11px; line-height: 1.42; padding: 7px 0; }
