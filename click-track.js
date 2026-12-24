@@ -1,30 +1,64 @@
-/* 사기 전 노트 경량 익명 클릭 계측 (외부 분석 서비스 0 · 쿠키 0 · 개인정보 0 · 브라우저 저장소 0) */
+/* 사기 전 노트 경량 익명 합계 계측 (외부 분석 서비스 0 · 쿠키 0 · 개인정보 0 · 브라우저 저장소 0) */
 (function () {
   var cfg = window.PICKNOTE_TRACK || {};
   var endpoint = typeof cfg.beaconUrl === "string" ? cfg.beaconUrl.trim() : "";
-  if (!endpoint) return;
+  if (!endpoint || endpoint.indexOf("https://") !== 0 || !navigator.sendBeacon) return;
+
+  var SLUG_RE = /^[a-z0-9-]{1,60}$/;
+  var TOKEN_RE = /^[A-Za-z0-9_-]{0,60}$/;
+  var SOURCE_RE = /^[A-Za-z0-9_-]{0,40}$/;
+
+  function cleanSlug(val) {
+    var s = String(val || "").trim().toLowerCase().slice(0, 60);
+    return SLUG_RE.test(s) ? s : "";
+  }
+
+  function cleanToken(val) {
+    var s = String(val || "").trim().slice(0, 60);
+    return TOKEN_RE.test(s) ? s : "";
+  }
+
+  function cleanSource(val) {
+    var s = String(val || "").trim().slice(0, 40);
+    return SOURCE_RE.test(s) ? s : "";
+  }
+
+  var pathMatch = window.location.pathname.match(/\/compare\/([a-z0-9-]{1,60})(?:\/|$)/i);
+  var pageSlug = cleanSlug(pathMatch ? pathMatch[1] : "");
+  var qs = new URLSearchParams(window.location.search);
+  var utmSource = cleanSource(qs.get("utm_source") || "direct") || "direct";
+
+  function send(eventName, slug, prod, slot) {
+    var safeSlug = cleanSlug(slug);
+    if (!safeSlug) return;
+    var payload = JSON.stringify({
+      e: eventName,
+      slug: safeSlug,
+      prod: cleanToken(prod),
+      slot: cleanToken(slot),
+      utm_source: utmSource
+    });
+    try {
+      navigator.sendBeacon(endpoint, new Blob([payload], { type: "text/plain" }));
+    } catch (_) {
+      /* non-blocking: never delay navigation */
+    }
+  }
+
+  if (pageSlug) {
+    send("view", pageSlug, "", "");
+  }
+
   document.addEventListener(
     "click",
     function (ev) {
       var target = ev.target;
-      var anchor = target && target.closest ? target.closest("a[data-aff-slug]") : null;
-      if (!anchor || !navigator.sendBeacon) return;
-      var qs = new URLSearchParams(window.location.search);
-      var payload = JSON.stringify({
-        e: "aff_click",
-        slug: anchor.getAttribute("data-aff-slug") || "",
-        prod: anchor.getAttribute("data-aff-prod") || "",
-        slot: anchor.getAttribute("data-aff-slot") || "",
-        utm_source: qs.get("utm_source") || "direct",
-        utm_medium: qs.get("utm_medium") || "",
-        utm_content: qs.get("utm_content") || "",
-        ts: Math.floor(Date.now() / 1000)
-      });
-      try {
-        navigator.sendBeacon(endpoint, new Blob([payload], { type: "text/plain" }));
-      } catch (_) {
-        /* non-blocking: never delay navigation */
-      }
+      var anchor = target && target.closest ? target.closest("a[data-affiliate]") : null;
+      if (!anchor) return;
+      var slug = pageSlug || anchor.getAttribute("data-aff-slug") || "";
+      var prod = anchor.getAttribute("data-aff-prod") || "";
+      var slot = anchor.getAttribute("data-aff-slot") || "";
+      send("aff_click", slug, prod, slot);
     },
     { passive: true }
   );

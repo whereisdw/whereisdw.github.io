@@ -1607,7 +1607,7 @@ function wireEvents() {
       } else if (kind === 'comparisons') {
         switchTab('tab-scale');
         document.querySelector('.tabs-wrap')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        showToast(`${APP_DATA.comparisons.length}개 핵심 비교와 3면 실측 CAD 도면을 열었습니다.`);
+        showToast(`${APP_DATA.comparisons.length}개 핵심 비교와 3면 규격 CAD 도면을 열었습니다.`);
       } else if (kind === 'reviews') {
         switchTab('tab-fit');
         document.getElementById('winterHotStrip')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
