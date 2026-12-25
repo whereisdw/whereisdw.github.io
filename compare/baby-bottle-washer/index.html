@@ -53,8 +53,8 @@
     </aside>
     <p class="hero-verdict" aria-label="1초 핵심 결론">가격과 반품비는 오르테가 낮고, 소베맘에는 빨대노즐이 들어 있습니다.</p>
     <div class="hero-cta-box u-mt14">
-      <a class="btn btn-deal" href="https://naver.me/xAf0oYLv" target="_blank" rel="noopener noreferrer sponsored" data-affiliate="naver-bc" data-aff-slug="baby-bottle-washer" data-aff-prod="orte-bottle-washer" data-aff-slot="hero_primary">오르테 4in1 젖병세척기 네이버 공식 스토어 확인 ↗</a>
-      <a class="btn btn-secondary" href="https://naver.me/x9VfH6QR" target="_blank" rel="noopener noreferrer sponsored" data-affiliate="naver-bc" data-aff-slug="baby-bottle-washer" data-aff-prod="sobemom-bottle-washer" data-aff-slot="hero_secondary">소베맘 2세대 젖병세척기 네이버 공식 스토어 확인 ↗</a>
+      <a class="btn btn-deal" href="https://naver.me/xAf0oYLv" target="_blank" rel="noopener noreferrer sponsored" data-affiliate="naver-bc" data-aff-slug="baby-bottle-washer" data-aff-prod="orte-bottle-washer" data-aff-slot="hero_primary">오르테 4in1 젖병세척기 네이버 공식 스토어 확인 ↗</a>
+      <a class="btn btn-secondary" href="https://naver.me/x9VfH6QR" target="_blank" rel="noopener noreferrer sponsored" data-affiliate="naver-bc" data-aff-slug="baby-bottle-washer" data-aff-prod="sobemom-bottle-washer" data-aff-slot="hero_secondary">소베맘 2세대 젖병세척기 네이버 공식 스토어 확인 ↗</a>
     </div>
   </div></header>
   <main class="wrap"><div class="card">
@@ -92,36 +92,7 @@
       </article>
     </section>
     <div class="tco-box"><strong>총비용 · 배송·반품 리스크 체크</strong>두 모델 모두 싱크대 상판 250×340×410mm 공간을 차지해 상부장 아래 높이가 45cm 이상인지 먼저 재야 합니다. 630W 기준 1일 2회(회당 약 1.5h 가정) 사용 시 월 전력 부담은 크지 않으며, 단순변심 왕복 반품비는 오르테 10,000원 vs 소베맘 12,000원입니다.</div>
-    <section class="elec-sim" aria-label="월 전기세 간편 시뮬레이터">
-      <div class="elec-sim-head">
-        <h2>월 예상 전기세 즉시 계산기</h2>
-        <span class="chip" id="cmpElecHoursLabel">하루 2시간 × 30일 기준</span>
-      </div>
-      <input id="cmpElecSlider" type="range" min="0.5" max="14" step="0.5" value="2" aria-label="하루 사용 시간" class="u-range-full">
-      <div class="elec-sim-grid u-elec-grid-auto">
-        <div class="elec-card" data-watt="630"><span>오르테 4in1 젖병세척기 (630W)</span><strong class="js-elec-won">-</strong><small class="js-elec-kwh">215원/kWh 추정 참고치</small></div>
-      </div>
-    </section>
-    <script>
-      (function(){
-        var sl = document.getElementById('cmpElecSlider');
-        var lb = document.getElementById('cmpElecHoursLabel');
-        if (!sl) return;
-        function update() {
-          var h = parseFloat(sl.value || '1');
-          lb.textContent = '하루 ' + h + '시간 × 30일 기준';
-          document.querySelectorAll('.elec-card[data-watt]').forEach(function(el){
-            var w = parseFloat(el.getAttribute('data-watt') || '0');
-            var kwh = (w / 1000) * h * 30;
-            var won = Math.round(kwh * 215);
-            el.querySelector('.js-elec-won').textContent = '약 ' + won.toLocaleString('ko-KR') + '원/월';
-            el.querySelector('.js-elec-kwh').textContent = '월 ' + kwh.toFixed(1) + 'kWh · 215원/kWh 추정 참고치';
-          });
-        }
-        sl.addEventListener('input', update);
-        requestAnimationFrame(update);
-      })();
-    </script>
+
     <div class="table-scroll"><table class="diff-table">
       <thead><tr><th>비교 항목</th><th>오르테 4in1 젖병세척기 (세척·살균·건조·보관)</th><th>소베맘 25년형 2세대 올인원 젖병세척기 (SBM&#8209;DW01)</th></tr></thead>
       <tbody><tr class="is-diff"><td>판매가 (12-04)</td><td>369,000원 (-38%, 멤버십가는 링크 확인)</td><td>399,000원</td></tr>
