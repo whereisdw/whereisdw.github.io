@@ -291,11 +291,19 @@ function clearSavedState() {
 
 function toggleFav(id) {
   if (state.favIds.has(id)) {
+    const wasLastFav = state.favIds.size === 1;
     state.favIds.delete(id);
-    showToast('찜 목록에서 제외했습니다.');
+    showToast(
+      state.favOnly && wasLastFav
+        ? '마지막 찜 항목을 해제했습니다. 전체 목록에서 다시 담아 보세요.'
+        : '찜 목록에서 제외했습니다.'
+    );
   } else {
     state.favIds.add(id);
-    showToast('찜 목록에 저장했습니다. 언제든 다시 비교할 수 있어요.');
+    const toastEl = document.getElementById('toast');
+    if (!(toastEl && toastEl.classList.contains('show') && toastEl.classList.contains('has-action'))) {
+      showToast('찜 목록에 저장했습니다. 언제든 다시 비교할 수 있어요.');
+    }
   }
   saveFavs();
   updateNavAndDock();
@@ -304,16 +312,107 @@ function toggleFav(id) {
   renderReturnResumeBar();
 }
 
+function renderFavModeBanner(visibleCount = null) {
+  const banner = document.getElementById('favModeBanner');
+  if (!banner) return;
+  const totalFavs = state.favIds.size;
+  const shouldShow = state.favOnly && totalFavs > 0;
+  banner.hidden = !shouldShow;
+  const batchBtn = document.getElementById('favBatchBundleBtn');
+  const clearBtn = document.getElementById('favClearAllBtn');
+  if (!shouldShow) {
+    if (batchBtn) batchBtn.hidden = true;
+    if (clearBtn) clearBtn.hidden = true;
+    return;
+  }
+  const title = document.getElementById('favModeTitle');
+  const sub = document.getElementById('favModeSub');
+  const shownCount = visibleCount === null
+    ? (APP_DATA
+        ? APP_DATA.products.filter((p) => (state.cat === 'all' || p.category === state.cat) && state.favIds.has(p.id) && matchesProductQuery(p, state.search)).length
+        : totalFavs)
+    : visibleCount;
+  if (title) title.textContent = `찜 모아보기 · ${totalFavs}종`;
+  if (sub) {
+    if (shownCount < totalFavs) {
+      sub.textContent = `찜한 ${totalFavs}종 중 현재 필터에 맞는 ${shownCount}종을 표시하고 있습니다.`;
+    } else {
+      sub.textContent = `내 집 치수(${state.maxWidthCm}×${state.maxDepthCm}×${state.maxHeightCm}cm) 기준으로 찜한 ${totalFavs}종을 비교 중입니다.`;
+    }
+  }
+  if (batchBtn) {
+    const notInBundle = Array.from(state.favIds).filter((id) => !state.bundleIds.has(id)).length;
+    batchBtn.hidden = false;
+    batchBtn.textContent = notInBundle > 0 ? `패키지 일괄 담기 (${notInBundle})` : '패키지 모두 담김 ✓';
+    batchBtn.disabled = notInBundle === 0;
+  }
+  if (clearBtn) {
+    clearBtn.hidden = false;
+  }
+}
+
+function enterFavMode() {
+  state.favOnly = true;
+  state.cat = 'all';
+  state.search = '';
+  state.visibleCount = 8;
+  const sEl = document.getElementById('globalSearchInput');
+  if (sEl) sEl.value = '';
+  document.getElementById('clearSearchBtn')?.classList.remove('show');
+  closeSearchSuggest();
+  clearSearchQueryParam();
+  if (state.tab !== 'tab-fit') switchTab('tab-fit');
+  syncControlsFromState();
+  updateNavAndDock();
+  const shown = renderFitCards();
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const banner = document.getElementById('favModeBanner');
+  const target = (banner && !banner.hidden)
+    ? banner
+    : (document.querySelector('#fitResults .fav-empty-card') || document.getElementById('fitResults'));
+  target?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+  showToast(
+    state.favIds.size > 0
+      ? `찜한 가전 ${shown}종만 표시합니다.`
+      : '찜한 가전이 0건입니다. 카드의 ☆ 버튼으로 담아 보세요.'
+  );
+}
+
+function exitFavMode(opts = {}) {
+  state.favOnly = false;
+  state.cat = 'all';
+  state.search = '';
+  state.visibleCount = 8;
+  const sEl = document.getElementById('globalSearchInput');
+  if (sEl) sEl.value = '';
+  document.getElementById('clearSearchBtn')?.classList.remove('show');
+  closeSearchSuggest();
+  clearSearchQueryParam();
+  syncControlsFromState();
+  updateNavAndDock();
+  const shownTotal = renderFitCards();
+  if (!opts.silent) {
+    showToast(`전체 ${shownTotal}종으로 돌아왔습니다.`);
+  }
+}
+
 function updateNavAndDock() {
   const favEl = document.getElementById('navFavCount');
   const bunEl = document.getElementById('navBundleCount');
   const favBtn = document.getElementById('favFilterBtn');
-  if (favEl) favEl.textContent = String(state.favIds.size);
+  const favCount = state.favIds.size;
+  if (favEl) favEl.textContent = String(favCount);
   if (bunEl) bunEl.textContent = String(state.bundleIds.size);
   if (favBtn) {
     favBtn.classList.toggle('active', state.favOnly);
+    favBtn.classList.toggle('has-favs', favCount > 0);
     favBtn.setAttribute('aria-pressed', state.favOnly ? 'true' : 'false');
+    favBtn.setAttribute(
+      'aria-label',
+      state.favOnly ? `찜한 가전 ${favCount}종 모아보기 해제` : `찜한 가전 ${favCount}종 모아보기`
+    );
   }
+  renderFavModeBanner();
   if (!APP_DATA) return;
   const picked = APP_DATA.products.filter((p) => state.bundleIds.has(p.id));
   const total = picked.reduce((a, b) => a + b.price, 0);
@@ -415,13 +514,38 @@ function buildShareUrl(tabOverride) {
   return `${base}?${qs.toString()}`;
 }
 
-function showToast(msg) {
+function showToast(msg, opts = null) {
   const el = document.getElementById('toast');
   if (!el) return;
-  el.textContent = msg;
-  el.classList.add('show');
   clearTimeout(window.__toastTimer);
-  window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+  const hasAction = Boolean(opts && opts.actionLabel && typeof opts.onAction === 'function');
+  if (hasAction) {
+    el.classList.add('has-action');
+    const textSpan = document.createElement('span');
+    textSpan.className = 'toast-msg';
+    textSpan.textContent = msg;
+    const actionBtn = document.createElement('button');
+    actionBtn.type = 'button';
+    actionBtn.className = 'toast-action';
+    actionBtn.textContent = opts.actionLabel;
+    let handled = false;
+    actionBtn.addEventListener('click', () => {
+      if (handled) return;
+      handled = true;
+      clearTimeout(window.__toastTimer);
+      opts.onAction();
+    });
+    el.replaceChildren(textSpan, actionBtn);
+  } else {
+    el.classList.remove('has-action');
+    el.textContent = msg;
+  }
+  el.classList.add('show');
+  const duration = hasAction ? Math.max(6000, Number(opts.duration) || 7000) : 2400;
+  window.__toastTimer = setTimeout(() => {
+    el.classList.remove('show', 'has-action');
+    if (hasAction) el.replaceChildren();
+  }, duration);
 }
 
 function evaluateFit(p) {
@@ -593,6 +717,8 @@ function renderFitCards() {
       return rank[a.fit.level] - rank[b.fit.level] || b.p.reviews - a.p.reviews;
     });
 
+  renderFavModeBanner(items.length);
+
   const cOk = items.filter((x) => x.fit.level === 'ok').length;
   const cWarn = items.filter((x) => x.fit.level === 'warn').length;
   const cBad = items.filter((x) => x.fit.level === 'bad').length;
@@ -604,13 +730,50 @@ function renderFitCards() {
   document.getElementById('overlayRoomDimLabel').textContent = `${state.maxWidthCm}×${state.maxDepthCm}×${state.maxHeightCm}cm`;
 
   if (items.length === 0) {
+    const lmEmpty = document.getElementById('fitLoadMore');
+    if (lmEmpty) lmEmpty.innerHTML = '';
+    if (state.favOnly && state.favIds.size === 0) {
+      wrap.innerHTML = `<div class="card fav-empty-card" data-empty-kind="fav">
+        <span class="fav-empty-icon" aria-hidden="true">☆</span>
+        <strong class="fav-empty-title">아직 찜한 가전이 없습니다</strong>
+        <p class="fav-empty-desc">각 상품 카드의 ☆ 버튼을 눌러 마음에 드는 모델을 담아 두면, 여기에서 치수·반품비를 한눈에 모아 비교할 수 있습니다.</p>
+        <div class="fav-empty-actions">
+          <button id="favEmptyShowAllBtn" class="btn btn-primary btn-sm" type="button">전체 ${APP_DATA.products.length}종 보기</button>
+          <button id="favEmptyHotBtn" class="btn btn-secondary btn-sm" type="button">자주 찾는 대표 비교 보기</button>
+        </div>
+      </div>`;
+      document.getElementById('favEmptyShowAllBtn')?.addEventListener('click', () => exitFavMode());
+      document.getElementById('favEmptyHotBtn')?.addEventListener('click', () => {
+        exitFavMode({ silent: true });
+        const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        document.getElementById('winterHotStrip')?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+      });
+      return 0;
+    }
+    if (state.favOnly && state.favIds.size > 0) {
+      wrap.innerHTML = `<div class="card fav-empty-card" data-empty-kind="fav-filtered">
+        <strong class="fav-empty-title">현재 선택한 카테고리에 찜한 가전이 없습니다</strong>
+        <p class="fav-empty-desc">다른 카테고리에 찜한 가전 ${state.favIds.size}종이 저장되어 있습니다.</p>
+        <div class="fav-empty-actions">
+          <button id="favEmptyResetCatBtn" class="btn btn-primary btn-sm" type="button">찜 ${state.favIds.size}종 모두 보기</button>
+          <button id="favEmptyShowAllBtn" class="btn btn-secondary btn-sm" type="button">전체 ${APP_DATA.products.length}종 보기</button>
+        </div>
+      </div>`;
+      document.getElementById('favEmptyResetCatBtn')?.addEventListener('click', () => {
+        state.cat = 'all';
+        state.search = '';
+        state.visibleCount = 8;
+        syncControlsFromState();
+        renderFitCards();
+      });
+      document.getElementById('favEmptyShowAllBtn')?.addEventListener('click', () => exitFavMode());
+      return 0;
+    }
     wrap.innerHTML = `<div class="card" style="grid-column:1/-1; text-align:center; padding:36px 20px;">
       <strong style="display:block; font-size:16px; margin-bottom:6px;">조건에 맞는 상품이 없습니다</strong>
       <p style="margin:0 0 14px; color:var(--muted); font-size:13.5px;">검색어나 찜 필터를 초기화하면 대조된 ${APP_DATA.products.length}종 전체를 바로 비교할 수 있습니다.</p>
       <button id="resetEmptyFilterBtn" class="btn btn-secondary btn-sm" type="button">필터 초기화</button>
     </div>`;
-    const lmEmpty = document.getElementById('fitLoadMore');
-    if (lmEmpty) lmEmpty.innerHTML = '';
     const rb = document.getElementById('resetEmptyFilterBtn');
     if (rb) rb.addEventListener('click', () => {
       state.search = '';
@@ -620,6 +783,7 @@ function renderFitCards() {
       const inp = document.getElementById('globalSearchInput');
       if (inp) inp.value = '';
       document.getElementById('clearSearchBtn')?.classList.remove('show');
+      clearSearchQueryParam();
       updateNavAndDock();
       syncControlsFromState();
       renderFitCards();
@@ -1552,20 +1716,92 @@ function wireEvents() {
     });
   }
   document.getElementById('favFilterBtn')?.addEventListener('click', () => {
-    state.favOnly = !state.favOnly;
-    state.visibleCount = 8;
-    if (state.tab !== 'tab-fit') switchTab('tab-fit');
-    updateNavAndDock();
-    renderFitCards();
-    if (state.favOnly) {
-      document.getElementById('fitResults')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      showToast(
-        state.favIds.size > 0
-          ? `찜한 가전 ${state.favIds.size}종만 표시합니다.`
-          : '찜한 가전이 0건입니다. 카드의 ☆ 버튼으로 담아 보세요.'
-      );
+    if (state.favOnly && state.tab === 'tab-fit') exitFavMode();
+    else enterFavMode();
+  });
+  document.getElementById('favShowAllBtn')?.addEventListener('click', () => exitFavMode());
+  document.getElementById('favBatchBundleBtn')?.addEventListener('click', () => {
+    let added = 0;
+    state.favIds.forEach((id) => {
+      if (!state.bundleIds.has(id)) {
+        state.bundleIds.add(id);
+        added += 1;
+      }
+    });
+    if (added > 0) {
+      state.dockDismissed = false;
+      saveBundle();
+      renderWinterStrip();
+      renderFitCards();
+      if (state.tab === 'tab-planner') renderPlanner();
+      updateNavAndDock();
+      renderReturnResumeBar();
+      showToast(`찜 ${added}종을 패키지에 담았습니다.`);
     } else {
-      showToast(`전체 ${APP_DATA.products.length}종으로 돌아왔습니다.`);
+      showToast('찜한 가전이 이미 모두 패키지에 담겨 있습니다.');
+    }
+  });
+  document.getElementById('favClearAllBtn')?.addEventListener('click', () => {
+    if (state.favIds.size === 0) return;
+    const clearedIds = Array.from(state.favIds);
+    const count = clearedIds.length;
+    state.favIds.clear();
+    saveFavs();
+    updateNavAndDock();
+    renderWinterStrip();
+    renderFitCards();
+    renderReturnResumeBar();
+    showToast(`찜 목록 ${count}종을 모두 비웠습니다.`, {
+      actionLabel: '되돌리기',
+      duration: 7000,
+      onAction: () => {
+        clearedIds.forEach((id) => state.favIds.add(id));
+        saveFavs();
+        updateNavAndDock();
+        renderWinterStrip();
+        renderFitCards();
+        renderReturnResumeBar();
+        showToast(`찜 목록 ${count}종을 되돌렸습니다.`);
+      }
+    });
+  });
+  window.addEventListener('storage', (e) => {
+    if (!APP_DATA) return;
+    if (e.key && e.key !== STORAGE_KEYS.favs && e.key !== STORAGE_KEYS.bundle && e.key !== STORAGE_KEYS.room) return;
+    const validIds = new Set(APP_DATA.products.map((p) => p.id));
+    if (!e.key || e.key === STORAGE_KEYS.favs) {
+      state.favIds.clear();
+      loadFavs();
+      state.favIds = new Set(Array.from(state.favIds).filter((id) => validIds.has(id)));
+    }
+    if (!e.key || e.key === STORAGE_KEYS.bundle) {
+      state.bundleIds.clear();
+      loadBundle();
+      state.bundleIds = new Set(Array.from(state.bundleIds).filter((id) => validIds.has(id)));
+    }
+    if (!e.key || e.key === STORAGE_KEYS.room) {
+      const base = ROOM_PRESETS.free;
+      state.hasSavedRoom = false;
+      state.preset = 'free';
+      state.maxWidthCm = base.w;
+      state.maxDepthCm = base.d;
+      state.maxHeightCm = base.h;
+      state.housing = base.housing;
+      state.plumbing = base.plumbing;
+      state.budgetWan = base.budget;
+      loadRoom();
+      syncControlsFromState();
+    }
+    updateNavAndDock();
+    renderWinterStrip();
+    renderFitCards();
+    if (state.tab === 'tab-scale') renderScaleComparator();
+    if (state.tab === 'tab-planner') renderPlanner();
+    renderReturnResumeBar();
+    const openDlg = document.getElementById('detailModal');
+    if (openDlg && openDlg.open && activeModalProductId) {
+      const p = APP_DATA.products.find((x) => x.id === activeModalProductId);
+      if (p) renderProductModalBody(p);
     }
   });
   const openPlanner = () => {
@@ -1582,14 +1818,7 @@ function wireEvents() {
     renderFitCards();
     document.getElementById('fitDiagCard')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
-  document.getElementById('resumeFavBtn')?.addEventListener('click', () => {
-    state.favOnly = true;
-    state.visibleCount = 8;
-    switchTab('tab-fit');
-    updateNavAndDock();
-    renderFitCards();
-    document.getElementById('fitResults')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  });
+  document.getElementById('resumeFavBtn')?.addEventListener('click', () => enterFavMode());
   document.getElementById('resetSavedStateBtn')?.addEventListener('click', clearSavedState);
   document.getElementById('dockCloseBtn')?.addEventListener('click', () => {
     state.dockDismissed = true;

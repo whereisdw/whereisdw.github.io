@@ -120,8 +120,8 @@
       </div>
 
       <div class="nav-actions">
-        <button id="favFilterBtn" class="nav-pill-btn" type="button" aria-pressed="false">
-          <svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <button id="favFilterBtn" class="nav-pill-btn" type="button" aria-pressed="false" aria-label="찜한 가전 0종 모아보기">
+          <svg class="nav-ic nav-ic-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
           <span>찜</span><span class="nav-count" id="navFavCount">0</span>
         </button>
         <button id="navBundleBtn" class="nav-pill-btn" type="button">
@@ -324,6 +324,18 @@
           </div>
         </div>
       </div>
+
+      <section id="favModeBanner" class="fav-mode-banner" aria-label="찜 모아보기" hidden>
+        <div class="fav-mode-info">
+          <strong id="favModeTitle" class="fav-mode-title">찜 모아보기 · 0종</strong>
+          <p id="favModeSub" class="fav-mode-sub">찜한 가전만 모아서 비교하고 있습니다.</p>
+        </div>
+        <div class="fav-mode-actions">
+          <button id="favBatchBundleBtn" class="btn btn-primary btn-sm" type="button" hidden>패키지 일괄 담기</button>
+          <button id="favClearAllBtn" class="btn btn-ghost btn-sm" type="button" hidden>찜 비우기</button>
+          <button id="favShowAllBtn" class="btn btn-secondary btn-sm" type="button">전체 보기</button>
+        </div>
+      </section>
 
       <div id="fitResults" class="results-grid"></div>
       <div id="fitLoadMore" class="load-more-wrap"></div>
