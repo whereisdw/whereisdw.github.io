@@ -489,6 +489,34 @@ function applyUrlParams() {
   }
 }
 
+function scrollToScaleDeepLink() {
+  const qs = new URLSearchParams(window.location.search);
+  const rawTab = qs.get('tab');
+  const isScaleTab = rawTab === 'scale' || rawTab === 'tab-scale';
+  const cmp = qs.get('cmp');
+  if (!isScaleTab || !cmp || !APP_DATA || !APP_DATA.comparisons.some((c) => c.id === cmp)) {
+    return;
+  }
+  const navEntry =
+    window.performance && typeof window.performance.getEntriesByType === 'function'
+      ? window.performance.getEntriesByType('navigation')[0]
+      : null;
+  if ((navEntry && navEntry.type === 'back_forward') || window.location.hash || window.scrollY > 0) {
+    return;
+  }
+  const titleEl = document.getElementById('cmpTitle');
+  const svgEl = document.getElementById('scaleSvg');
+  if (!titleEl || !svgEl) return;
+  const nav = document.querySelector('nav.topnav');
+  const navHeight = nav ? Math.ceil(nav.getBoundingClientRect().height) : 0;
+  const titleTopDoc = window.scrollY + titleEl.getBoundingClientRect().top;
+  const targetTop = Math.max(0, Math.round(titleTopDoc - navHeight - 8));
+  const reducedMotion = Boolean(
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
+  window.scrollTo({ top: targetTop, behavior: reducedMotion ? 'auto' : 'smooth' });
+}
+
 function buildShareUrl(tabOverride) {
   const base = window.location.origin + window.location.pathname;
   const qs = new URLSearchParams();
@@ -2196,7 +2224,10 @@ async function init() {
   renderWinterStrip();
   updateNavAndDock();
   renderReturnResumeBar();
-  requestAnimationFrame(() => renderFitCards());
+  requestAnimationFrame(() => {
+    renderFitCards();
+    scrollToScaleDeepLink();
+  });
 }
 
 init().catch((err) => {
