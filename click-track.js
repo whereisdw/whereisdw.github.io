@@ -1,8 +1,10 @@
 /* 사기 전 노트 경량 익명 합계 계측 (외부 분석 서비스 0 · 쿠키 0 · 개인정보 0 · 브라우저 저장소 0) */
 (function () {
-  var cfg = window.PICKNOTE_TRACK || {};
-  var endpoint = typeof cfg.beaconUrl === "string" ? cfg.beaconUrl.trim() : "";
-  if (!endpoint || endpoint.indexOf("https://") !== 0 || !navigator.sendBeacon) return;
+  function getEndpoint() {
+    var cfg = window.PICKNOTE_TRACK || {};
+    var url = typeof cfg.beaconUrl === "string" ? cfg.beaconUrl.trim() : "";
+    return url.indexOf("https://") === 0 ? url : "";
+  }
 
   var SLUG_RE = /^[a-z0-9-]{1,60}$/;
   var TOKEN_RE = /^[A-Za-z0-9_-]{0,60}$/;
@@ -23,12 +25,14 @@
     return SOURCE_RE.test(s) ? s : "";
   }
 
-  var pathMatch = window.location.pathname.match(/\/compare\/([a-z0-9-]{1,60})(?:\/|$)/i);
+  var pathMatch = window.location.pathname.match(/\/(?:compare|product|category)\/([a-z0-9-]{1,60})(?:\/|$)/i);
   var pageSlug = cleanSlug(pathMatch ? pathMatch[1] : "");
   var qs = new URLSearchParams(window.location.search);
   var utmSource = cleanSource(qs.get("utm_source") || "direct") || "direct";
 
   function send(eventName, slug, prod, slot) {
+    var endpoint = getEndpoint();
+    if (!endpoint || !navigator.sendBeacon) return;
     var safeSlug = cleanSlug(slug);
     if (!safeSlug) return;
     var payload = JSON.stringify({
@@ -53,7 +57,7 @@
     "click",
     function (ev) {
       var target = ev.target;
-      var anchor = target && target.closest ? target.closest("a[data-affiliate]") : null;
+      var anchor = target && target.closest ? target.closest("a[data-affiliate], a[data-hero-cta][data-aff-slug]") : null;
       if (!anchor) return;
       var slug = pageSlug || anchor.getAttribute("data-aff-slug") || "";
       var prod = anchor.getAttribute("data-aff-prod") || "";

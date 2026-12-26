@@ -2568,6 +2568,87 @@ function wireDialogs() {
   });
 }
 
+function formatManFromWon(won) {
+  const n = Number(won);
+  if (!Number.isFinite(n) || n <= 0) return '';
+  const man = Math.round((n / 10000) * 10) / 10;
+  return `${Number.isInteger(man) ? String(man) : man.toFixed(1)}만`;
+}
+
+function isNaverConnectedUrl(rawUrl) {
+  try {
+    const host = new URL(String(rawUrl || '')).hostname.toLowerCase();
+    return host === 'naver.me' || host.endsWith('.naver.com');
+  } catch {
+    return false;
+  }
+}
+
+function renderHeroCtas() {
+  if (!APP_DATA) return;
+  const prodById = new Map((APP_DATA.products || []).map((p) => [p.id, p]));
+  const cmpBySlug = new Map((APP_DATA.comparisons || []).filter((c) => c.slug).map((c) => [c.slug, c]));
+  const heroProducts = [];
+
+  document.querySelectorAll('header.hero .hero-cta-box a[data-hero-cta]').forEach((anchor) => {
+    const key = anchor.getAttribute('data-hero-cta');
+    if (key === 'creator-shop') {
+      const products = APP_DATA.products || [];
+      const totalCount = products.length;
+      const naverCount = products.filter((p) => isNaverConnectedUrl(p.url)).length;
+      if (APP_DATA.meta && APP_DATA.meta.creatorShopUrl) {
+        anchor.setAttribute('href', APP_DATA.meta.creatorShopUrl);
+      }
+      anchor.setAttribute('data-naver-count', String(naverCount));
+      anchor.setAttribute('data-total-count', String(totalCount));
+      anchor.setAttribute(
+        'aria-label',
+        `네이버 크리에이터 샵 새 창으로 열기 (네이버 연결 ${naverCount}종 · 전체 ${totalCount}종)`
+      );
+      anchor.textContent = `네이버 크리에이터 샵 · ${naverCount}/${totalCount}종 (새 창)\u00A0↗`;
+      return;
+    }
+
+    const cmp = cmpBySlug.get(key);
+    if (!cmp) return;
+    const ids = [cmp.leftId, cmp.rightId, ...(Array.isArray(cmp.altIds) ? cmp.altIds : [])];
+    const items = ids.map((id) => prodById.get(id)).filter(Boolean);
+    if (!items.length) return;
+    heroProducts.push(...items);
+
+    const prices = items.map((p) => Number(p.price)).filter((n) => Number.isFinite(n) && n > 0);
+    const minPrice = prices.length ? Math.min(...prices) : null;
+    const label = anchor.getAttribute('data-hero-label') || cmp.badge || key;
+    const pricePart = minPrice ? ` (${formatManFromWon(minPrice)}~)` : '';
+    anchor.setAttribute('data-item-count', String(items.length));
+    if (minPrice) anchor.setAttribute('data-min-price', String(minPrice));
+    anchor.textContent = `${label} ${items.length}종 비교${pricePart}\u00A0→`;
+  });
+
+  const noteEl = document.getElementById('heroCtaNote');
+  if (!noteEl) return;
+  const targets = heroProducts.length ? heroProducts : [null];
+  const freshList = targets.map((p) => getPriceFreshness(p));
+  const dates = Array.from(new Set(freshList.map((f) => f.dateStr).filter(Boolean))).sort();
+  const dateRange = dates.length > 1
+    ? `${dates[0]}~${dates[dates.length - 1]}`
+    : (dates[0] || String((APP_DATA.meta && APP_DATA.meta.updatedAt) || ''));
+  const staleList = freshList.filter((f) => f.isStale && Number.isFinite(f.ageDays));
+
+  if (staleList.length > 0) {
+    const maxAge = Math.max(...staleList.map((f) => f.ageDays));
+    noteEl.setAttribute('data-price-stale', 'true');
+    noteEl.setAttribute('data-price-age-days', String(maxAge));
+    noteEl.classList.add('is-stale');
+    noteEl.textContent = `기준일 ${dateRange} 참고가 · ${maxAge}일 경과 (최신가는 공식 스토어에서 확인)`;
+  } else {
+    noteEl.setAttribute('data-price-stale', 'false');
+    noteEl.removeAttribute('data-price-age-days');
+    noteEl.classList.remove('is-stale');
+    noteEl.textContent = `기준일 ${dateRange} 공식 스토어 참고가 · 판매처별 변동 가능`;
+  }
+}
+
 async function init() {
   loadFavs();
   loadBundle();
@@ -2606,6 +2687,15 @@ async function init() {
     el.textContent = String(APP_DATA.comparisons.length);
   });
 
+  if (APP_DATA.meta && typeof APP_DATA.meta.countUrl === 'string') {
+    const cu = APP_DATA.meta.countUrl.trim();
+    if (cu.startsWith('https://')) {
+      window.PICKNOTE_TRACK = { beaconUrl: cu };
+    } else if (cu === '') {
+      window.PICKNOTE_TRACK = { beaconUrl: '' };
+    }
+  }
+  renderHeroCtas();
   wireEvents();
   wireDialogs();
   renderWinterStrip();
