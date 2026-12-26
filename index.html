@@ -124,7 +124,7 @@
           <svg class="nav-ic nav-ic-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
           <span>찜</span><span class="nav-count" id="navFavCount">0</span>
         </button>
-        <button id="navBundleBtn" class="nav-pill-btn" type="button">
+        <button id="navBundleBtn" class="nav-pill-btn" type="button" aria-pressed="false" aria-label="패키지 0종 보기">
           <svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>
           <span>패키지</span><span class="nav-count" id="navBundleCount">0</span>
         </button>
@@ -399,9 +399,13 @@
 
     <!-- Tab 3: Bundle Planner -->
     <section id="tab-planner" class="panel" aria-label="혼수 이사 패키지 및 실측 체크">
+      <div class="planner-topbar">
+        <button id="plannerBackToFitBtn" class="btn btn-secondary btn-sm" type="button">← 공간 진단으로 돌아가기</button>
+        <button id="plannerClearBtn" class="btn btn-ghost btn-sm" type="button" hidden>패키지 비우기</button>
+      </div>
       <div class="planner-layout">
         <div class="card">
-          <h2 class="u-planner-h2">우리 집 가전 패키지 조합하기</h2>
+          <h2 id="plannerHeading" class="u-planner-h2" tabindex="-1">우리 집 가전 패키지 조합하기</h2>
           <p class="u-planner-lead">같이 살 가전을 고르면 합산 할인가와 현재 집 치수 기준 감지된 설치 리스크·체크리스트가 바로 계산됩니다.</p>
           <div id="bundleList"></div>
         </div>
@@ -418,6 +422,7 @@
             <div class="u-bundle-total">
               <span>공식 스토어 합산가</span><strong id="bundleTotal" class="u-text-accent">0원</strong>
             </div>
+            <div id="bundlePriceMeta" class="bundle-summary-meta"></div>
           </div>
 
           <div id="bundleRiskBox" class="risk-summary-box"></div>

@@ -96,6 +96,7 @@ let APP_DATA = null;
 let explicitViewOverride = false;
 let state = {
   tab: 'tab-fit',
+  prevTabBeforePlanner: 'tab-fit',
   cat: 'all',
   preset: 'free',
   search: '',
@@ -400,9 +401,12 @@ function updateNavAndDock() {
   const favEl = document.getElementById('navFavCount');
   const bunEl = document.getElementById('navBundleCount');
   const favBtn = document.getElementById('favFilterBtn');
+  const bundleBtn = document.getElementById('navBundleBtn');
   const favCount = state.favIds.size;
+  const bundleCount = state.bundleIds.size;
+  const isPlanner = state.tab === 'tab-planner';
   if (favEl) favEl.textContent = String(favCount);
-  if (bunEl) bunEl.textContent = String(state.bundleIds.size);
+  if (bunEl) bunEl.textContent = String(bundleCount);
   if (favBtn) {
     favBtn.classList.toggle('active', state.favOnly);
     favBtn.classList.toggle('has-favs', favCount > 0);
@@ -410,6 +414,17 @@ function updateNavAndDock() {
     favBtn.setAttribute(
       'aria-label',
       state.favOnly ? `찜한 가전 ${favCount}종 모아보기 해제` : `찜한 가전 ${favCount}종 모아보기`
+    );
+  }
+  if (bundleBtn) {
+    bundleBtn.classList.toggle('active', isPlanner);
+    bundleBtn.classList.toggle('has-bundle', bundleCount > 0);
+    bundleBtn.setAttribute('aria-pressed', isPlanner ? 'true' : 'false');
+    bundleBtn.setAttribute(
+      'aria-label',
+      isPlanner
+        ? `패키지 ${bundleCount}종 보기 닫기 · 이전 화면으로`
+        : `패키지 ${bundleCount}종 보기`
     );
   }
   renderFavModeBanner();
@@ -1140,48 +1155,50 @@ function collectBundleRisks(picked) {
   return risks;
 }
 
-function renderPlanner() {
+function renderPlannerSummary() {
   if (!APP_DATA) return;
-  const listWrap = document.getElementById('bundleList');
-  listWrap.innerHTML = APP_DATA.products.map((p) => {
-    const sel = state.bundleIds.has(p.id);
-    return `
-      <label class="bundle-item ${sel ? 'checked' : ''}">
-        <div class="bundle-left">
-          <input type="checkbox" ${sel ? 'checked' : ''} data-bundle-id="${esc(p.id)}">
-          <div>
-            <div style="font-weight:700; font-size:14.5px;">${esc(p.name)}</div>
-            <div style="font-size:12.5px; color:var(--muted);">${esc(p.categoryLabel)} · 규격 ${p.widthMm}×${p.depthMm}×${p.heightMm}mm</div>
-          </div>
-        </div>
-        <div class="bundle-price">
-          <div style="font-weight:800; font-size:15px;">${fmtWon(p.price)}</div>
-          <div style="font-size:12px; color:var(--deal);">정가 대비 -${fmtWon(p.originalPrice - p.price)}</div>
-        </div>
-      </label>
-    `;
-  }).join('');
-
-  listWrap.querySelectorAll('[data-bundle-id]').forEach((cb) => {
-    cb.addEventListener('change', () => {
-      const id = cb.getAttribute('data-bundle-id');
-      if (cb.checked) state.bundleIds.add(id);
-      else state.bundleIds.delete(id);
-      saveBundle();
-      renderPlanner();
-      renderWinterStrip();
-      renderFitCards();
-      updateNavAndDock();
-      renderReturnResumeBar();
-    });
-  });
-
   const picked = APP_DATA.products.filter((p) => state.bundleIds.has(p.id));
+  const unpickedCount = APP_DATA.products.length - picked.length;
+
+  const selectedHeading = document.querySelector('#bundleList [data-bundle-group="selected"]');
+  if (selectedHeading) {
+    selectedHeading.textContent = `먼저 담아 둔 항목 · 현재 선택 ${picked.length}종`;
+  }
+  const unselectedHeading = document.querySelector('#bundleList [data-bundle-group="unselected"]');
+  if (unselectedHeading) {
+    unselectedHeading.textContent = `다른 가전 목록 · 미선택 ${unpickedCount}종 (다시 열면 선택 항목 상단 정렬)`;
+  }
+
+  const clearBtn = document.getElementById('plannerClearBtn');
+  if (clearBtn) {
+    clearBtn.hidden = picked.length === 0;
+    clearBtn.textContent = `패키지 비우기 (${picked.length})`;
+  }
+
   const total = picked.reduce((acc, p) => acc + p.price, 0);
   const origTotal = picked.reduce((acc, p) => acc + p.originalPrice, 0);
   document.getElementById('bundleCount').textContent = picked.length + '개';
   document.getElementById('bundleTotal').textContent = fmtWon(total);
   document.getElementById('bundleSaved').textContent = fmtWon(origTotal - total);
+
+  const priceMetaEl = document.getElementById('bundlePriceMeta');
+  if (priceMetaEl) {
+    const targetForMeta = picked.length > 0 ? picked : [null];
+    const freshList = targetForMeta.map((p) => getPriceFreshness(p));
+    const dates = Array.from(new Set(freshList.map((f) => f.dateStr).filter(Boolean))).sort();
+    const staleItems = freshList.filter((f) => f.isStale);
+    const dateLabel = dates.length === 0
+      ? ''
+      : (dates.length === 1 ? `가격 기준일 ${dates[0]}` : `가격 기준일 ${dates[0]} ~ ${dates[dates.length - 1]}`);
+    const maxAge = staleItems.length > 0 ? Math.max(...staleItems.map((f) => f.ageDays)) : null;
+    const staleBadgeHtml = staleItems.length > 0
+      ? `<span class="stale-price-badge" data-price-stale="true" data-price-age-days="${maxAge}">참고가 · ${maxAge}일 경과</span>`
+      : '<span class="bundle-ref-note">공식 기준일 참고가</span>';
+    priceMetaEl.innerHTML = `
+      ${dateLabel ? `<span class="dialog-meta-date">${esc(dateLabel)}</span>` : ''}
+      ${staleBadgeHtml}
+    `;
+  }
 
   const risks = collectBundleRisks(picked);
   const riskBox = document.getElementById('bundleRiskBox');
@@ -1203,6 +1220,79 @@ function renderPlanner() {
     picked.forEach((p) => checks.push(`[${p.name}] ${p.installNote}`));
   }
   document.getElementById('bundleChecklist').innerHTML = checks.map((c) => `<li style="margin-bottom:6px;">${esc(c)}</li>`).join('');
+}
+
+function renderPlanner() {
+  if (!APP_DATA) return;
+  const listWrap = document.getElementById('bundleList');
+  const picked = APP_DATA.products.filter((p) => state.bundleIds.has(p.id));
+  const unpicked = APP_DATA.products.filter((p) => !state.bundleIds.has(p.id));
+
+  const renderBundleItem = (p, sel) => {
+    const freshness = getPriceFreshness(p);
+    const staleHtml = renderStaleBadge(p);
+    return `
+      <label class="bundle-item ${sel ? 'checked' : ''}" data-bundle-selected="${sel ? 'true' : 'false'}">
+        <div class="bundle-left">
+          <input type="checkbox" ${sel ? 'checked' : ''} data-bundle-id="${esc(p.id)}">
+          <div class="bundle-item-body">
+            <div class="bundle-item-name">${esc(p.name)}</div>
+            <div class="bundle-item-spec">${esc(p.categoryLabel)} · 규격 ${p.widthMm}×${p.depthMm}×${p.heightMm}mm</div>
+            <div class="bundle-item-meta">
+              ${freshness.dateStr ? `<span class="dialog-meta-date">기준일 ${esc(freshness.dateStr)}</span>` : ''}
+              ${staleHtml || '<span class="bundle-ref-note">공식 참고가</span>'}
+            </div>
+          </div>
+        </div>
+        <div class="bundle-price">
+          <div class="bundle-price-now">${fmtWon(p.price)}</div>
+          <div class="bundle-price-save">정가 대비 -${fmtWon(p.originalPrice - p.price)}</div>
+        </div>
+      </label>
+    `;
+  };
+
+  if (picked.length > 0) {
+    listWrap.innerHTML = `
+      <div class="bundle-section-label" data-bundle-group="selected">먼저 담아 둔 항목 · 현재 선택 ${picked.length}종</div>
+      ${picked.map((p) => renderBundleItem(p, true)).join('')}
+      ${unpicked.length > 0 ? `<div class="bundle-section-label bundle-section-label-rest" data-bundle-group="unselected">다른 가전 목록 · 미선택 ${unpicked.length}종 (다시 열면 선택 항목 상단 정렬)</div>` : ''}
+      ${unpicked.map((p) => renderBundleItem(p, false)).join('')}
+    `;
+  } else {
+    listWrap.innerHTML = unpicked.map((p) => renderBundleItem(p, false)).join('');
+  }
+
+  listWrap.querySelectorAll('[data-bundle-id]').forEach((cb) => {
+    cb.addEventListener('change', () => {
+      const id = cb.getAttribute('data-bundle-id');
+      const itemEl = cb.closest('.bundle-item');
+      const beforeTop = itemEl ? itemEl.getBoundingClientRect().top : null;
+      if (cb.checked) state.bundleIds.add(id);
+      else state.bundleIds.delete(id);
+      saveBundle();
+      if (itemEl) {
+        itemEl.classList.toggle('checked', cb.checked);
+        itemEl.setAttribute('data-bundle-selected', cb.checked ? 'true' : 'false');
+      }
+      renderPlannerSummary();
+      renderWinterStrip();
+      renderFitCards();
+      updateNavAndDock();
+      renderReturnResumeBar();
+      if (itemEl && beforeTop !== null) {
+        const deltaY = itemEl.getBoundingClientRect().top - beforeTop;
+        if (Math.abs(deltaY) > 0.5) {
+          window.scrollBy(0, deltaY);
+        }
+      }
+      if (typeof cb.focus === 'function') {
+        cb.focus({ preventScroll: true });
+      }
+    });
+  });
+
+  renderPlannerSummary();
 }
 
 function renderPrintReport() {
@@ -1245,7 +1335,29 @@ function renderPrintReport() {
   `;
 }
 
+function closeOpenDialogs() {
+  document.querySelectorAll('dialog.inplace-dialog[open]').forEach((dlg) => {
+    if (typeof dlg.close === 'function') dlg.close();
+    else dlg.removeAttribute('open');
+  });
+}
+
+function scrollToElement(el, offsetExtra = 10) {
+  if (!el) return;
+  const nav = document.querySelector('nav.topnav');
+  const navHeight = nav ? Math.ceil(nav.getBoundingClientRect().height) : 0;
+  const topDoc = window.scrollY + el.getBoundingClientRect().top;
+  const targetTop = Math.max(0, Math.round(topDoc - navHeight - offsetExtra));
+  const reducedMotion = Boolean(
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
+  window.scrollTo({ top: targetTop, behavior: reducedMotion ? 'auto' : 'smooth' });
+}
+
 function switchTab(tabId) {
+  if (tabId === 'tab-planner' && state.tab && state.tab !== 'tab-planner') {
+    state.prevTabBeforePlanner = state.tab;
+  }
   state.tab = tabId;
   document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b.getAttribute('data-tab') === tabId));
   document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('active', p.id === tabId));
@@ -1833,12 +1945,86 @@ function wireEvents() {
     }
   });
   const openPlanner = () => {
+    if (state.tab !== 'tab-planner') {
+      state.prevTabBeforePlanner = state.tab || 'tab-fit';
+    }
+    closeOpenDialogs();
+    closeSearchSuggest();
     switchTab('tab-planner');
-    document.querySelector('.tabs-wrap')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    scrollToElement(document.getElementById('tab-planner'), 10);
+    const heading = document.getElementById('plannerHeading');
+    if (heading && typeof heading.focus === 'function') {
+      heading.focus({ preventScroll: true });
+    }
   };
-  document.getElementById('navBundleBtn')?.addEventListener('click', openPlanner);
+  const closePlannerToPrevious = () => {
+    closeOpenDialogs();
+    closeSearchSuggest();
+    const targetTab = (state.prevTabBeforePlanner && state.prevTabBeforePlanner !== 'tab-planner')
+      ? state.prevTabBeforePlanner
+      : 'tab-fit';
+    switchTab(targetTab);
+    const targetEl = targetTab === 'tab-scale'
+      ? document.getElementById('tab-scale')
+      : document.getElementById('fitDiagCard');
+    scrollToElement(targetEl, 10);
+    showToast(
+      targetTab === 'tab-scale'
+        ? '도면·전기요금 비교 화면으로 돌아왔습니다.'
+        : '공간 진단 화면으로 돌아왔습니다.'
+    );
+  };
+  document.getElementById('navBundleBtn')?.addEventListener('click', () => {
+    if (state.tab === 'tab-planner') closePlannerToPrevious();
+    else openPlanner();
+  });
   document.getElementById('dockOpenPlannerBtn')?.addEventListener('click', openPlanner);
   document.getElementById('resumeBundleBtn')?.addEventListener('click', openPlanner);
+  document.getElementById('plannerBackToFitBtn')?.addEventListener('click', () => {
+    closeOpenDialogs();
+    closeSearchSuggest();
+    switchTab('tab-fit');
+    scrollToElement(document.getElementById('fitDiagCard'), 10);
+    const fitFocusTarget =
+      document.querySelector('#fitDiagCard #catChips .chip.active') ||
+      document.querySelector('#fitDiagCard button, #fitDiagCard input, #fitDiagCard select');
+    fitFocusTarget?.focus({ preventScroll: true });
+    showToast('공간 진단 화면으로 돌아왔습니다.');
+  });
+  document.getElementById('plannerClearBtn')?.addEventListener('click', () => {
+    if (state.bundleIds.size === 0) return;
+    const clearedIds = Array.from(state.bundleIds);
+    const count = clearedIds.length;
+    state.bundleIds.clear();
+    saveBundle();
+    renderPlanner();
+    renderWinterStrip();
+    renderFitCards();
+    updateNavAndDock();
+    renderReturnResumeBar();
+    showToast(`패키지 ${count}종을 모두 비웠습니다.`, {
+      actionLabel: '되돌리기',
+      duration: 7000,
+      onAction: () => {
+        clearedIds.forEach((id) => state.bundleIds.add(id));
+        saveBundle();
+        renderPlanner();
+        renderWinterStrip();
+        renderFitCards();
+        updateNavAndDock();
+        renderReturnResumeBar();
+        showToast(`패키지 ${count}종을 되돌렸습니다.`);
+        const restoreFocusTarget =
+          document.getElementById('plannerClearBtn') ||
+          document.getElementById('plannerHeading');
+        restoreFocusTarget?.focus({ preventScroll: true });
+      }
+    });
+    const clearFocusTarget =
+      document.querySelector('#toast .toast-action') ||
+      document.getElementById('plannerHeading');
+    clearFocusTarget?.focus({ preventScroll: true });
+  });
   document.getElementById('resumeFitBtn')?.addEventListener('click', () => {
     state.favOnly = false;
     switchTab('tab-fit');
@@ -1917,9 +2103,13 @@ function wireEvents() {
         renderFitCards();
         renderReturnResumeBar();
       }
-      switchTab(cfg.tab);
-      if (cfg.tab === 'tab-scale') renderScaleComparator();
-      document.querySelector('.tabs-wrap')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (cfg.tab === 'tab-planner') {
+        openPlanner();
+      } else {
+        switchTab(cfg.tab);
+        if (cfg.tab === 'tab-scale') renderScaleComparator();
+        scrollToElement(cfg.tab === 'tab-scale' ? document.getElementById('tab-scale') : document.querySelector('.tabs-wrap'), 10);
+      }
     });
   });
 }
