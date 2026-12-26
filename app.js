@@ -53,6 +53,7 @@ function flushRoomRender() {
   pendingModalProduct = null;
   pendingModalSync = false;
   if (needSync) syncControlsFromState();
+  renderWinterStrip();
   renderFitCards();
   if (state.tab === 'tab-scale') renderScaleComparator();
   if (state.tab === 'tab-planner') renderPlanner();
@@ -235,32 +236,73 @@ function saveRoom() {
 function renderReturnResumeBar() {
   const bar = document.getElementById('returnResumeBar');
   const summary = document.getElementById('returnResumeSummary');
+  const fitBtn = document.getElementById('resumeFitBtn');
   const favBtn = document.getElementById('resumeFavBtn');
   const bunBtn = document.getElementById('resumeBundleBtn');
   if (!bar || !summary) return;
   const hasAny = state.hasSavedRoom || state.favIds.size > 0 || state.bundleIds.size > 0;
   bar.hidden = !hasAny;
-  if (!hasAny) return;
+  if (!hasAny) {
+    if (fitBtn) fitBtn.hidden = true;
+    if (favBtn) {
+      favBtn.hidden = true;
+      favBtn.classList.remove('active');
+      favBtn.setAttribute('aria-pressed', 'false');
+    }
+    if (bunBtn) {
+      bunBtn.hidden = true;
+      bunBtn.classList.remove('active');
+      bunBtn.setAttribute('aria-pressed', 'false');
+    }
+    return;
+  }
   const parts = [];
   if (state.hasSavedRoom) {
     const housingLabel = state.housing === 'owner' ? '자가' : '전월세';
     const plumbingLabel = state.plumbing === 'none' ? '수전 없음' : `수전 ${state.plumbing}m 이내`;
-    parts.push(`치수 ${state.maxWidthCm}×${state.maxDepthCm}×${state.maxHeightCm}cm (${housingLabel} · ${plumbingLabel} · 예산 ${state.budgetWan}만 원)`);
+    const fitOkCount = APP_DATA
+      ? APP_DATA.products.filter((p) => evaluateFit(p).level === 'ok').length
+      : null;
+    const fitCountPart = fitOkCount !== null ? ` · 맞는 가전 ${fitOkCount}종` : '';
+    parts.push(`치수 ${state.maxWidthCm}×${state.maxDepthCm}×${state.maxHeightCm}cm (${housingLabel} · ${plumbingLabel} · 예산 ${state.budgetWan}만 원)${fitCountPart}`);
   }
   if (state.favIds.size > 0) parts.push(`찜 ${state.favIds.size}종`);
   if (state.bundleIds.size > 0) parts.push(`패키지 ${state.bundleIds.size}종`);
   summary.textContent = parts.join(' · ');
+  if (fitBtn) {
+    fitBtn.hidden = !state.hasSavedRoom;
+  }
   if (favBtn) {
+    const isFavActive = state.favOnly && state.tab === 'tab-fit';
     favBtn.hidden = state.favIds.size === 0;
     favBtn.textContent = `찜만 보기 (${state.favIds.size})`;
+    favBtn.classList.toggle('active', isFavActive);
+    favBtn.setAttribute('aria-pressed', isFavActive ? 'true' : 'false');
   }
   if (bunBtn) {
+    const isBundleActive = state.tab === 'tab-planner';
     bunBtn.hidden = state.bundleIds.size === 0;
     bunBtn.textContent = `패키지 보기 (${state.bundleIds.size})`;
+    bunBtn.classList.toggle('active', isBundleActive);
+    bunBtn.setAttribute('aria-pressed', isBundleActive ? 'true' : 'false');
   }
 }
 
 function clearSavedState() {
+  const prevSnapshot = {
+    hasSavedRoom: state.hasSavedRoom,
+    preset: state.preset,
+    cat: state.cat,
+    maxWidthCm: state.maxWidthCm,
+    maxDepthCm: state.maxDepthCm,
+    maxHeightCm: state.maxHeightCm,
+    housing: state.housing,
+    plumbing: state.plumbing,
+    budgetWan: state.budgetWan,
+    favIds: Array.from(state.favIds),
+    bundleIds: Array.from(state.bundleIds),
+    favOnly: state.favOnly
+  };
   const base = ROOM_PRESETS.free;
   state.favIds.clear();
   state.bundleIds.clear();
@@ -287,7 +329,43 @@ function clearSavedState() {
   if (state.tab === 'tab-scale') renderScaleComparator();
   if (state.tab === 'tab-planner') renderPlanner();
   renderReturnResumeBar();
-  showToast('저장된 내 집 치수·찜·패키지를 초기화했습니다.');
+  showToast('저장된 내 집 치수·찜·패키지를 비웠습니다.', {
+    actionLabel: '되돌리기',
+    duration: 7000,
+    onAction: () => {
+      prevSnapshot.favIds.forEach((id) => state.favIds.add(id));
+      prevSnapshot.bundleIds.forEach((id) => state.bundleIds.add(id));
+      if (prevSnapshot.hasSavedRoom) {
+        state.preset = prevSnapshot.preset;
+        state.cat = prevSnapshot.cat;
+        state.maxWidthCm = prevSnapshot.maxWidthCm;
+        state.maxDepthCm = prevSnapshot.maxDepthCm;
+        state.maxHeightCm = prevSnapshot.maxHeightCm;
+        state.housing = prevSnapshot.housing;
+        state.plumbing = prevSnapshot.plumbing;
+        state.budgetWan = prevSnapshot.budgetWan;
+        saveRoom();
+      }
+      if (state.favIds.size > 0) saveFavs();
+      if (state.bundleIds.size > 0) {
+        state.dockDismissed = false;
+        saveBundle();
+      }
+      if (prevSnapshot.favOnly && state.favIds.size > 0) {
+        state.favOnly = true;
+      }
+      syncControlsFromState();
+      updateNavAndDock();
+      renderWinterStrip();
+      renderFitCards();
+      if (state.tab === 'tab-scale') renderScaleComparator();
+      if (state.tab === 'tab-planner') renderPlanner();
+      renderReturnResumeBar();
+      showToast('저장된 비교 기록을 되돌렸습니다.');
+      document.getElementById('resetSavedStateBtn')?.focus({ preventScroll: true });
+    }
+  });
+  document.querySelector('#toast .toast-action')?.focus({ preventScroll: true });
 }
 
 function toggleFav(id) {
@@ -428,6 +506,7 @@ function updateNavAndDock() {
     );
   }
   renderFavModeBanner();
+  renderReturnResumeBar();
   if (!APP_DATA) return;
   const picked = APP_DATA.products.filter((p) => state.bundleIds.has(p.id));
   const total = picked.reduce((a, b) => a + b.price, 0);
@@ -1410,8 +1489,14 @@ function wireEvents() {
 
   document.querySelectorAll('.tab-btn').forEach((b) => b.addEventListener('click', () => switchTab(b.getAttribute('data-tab'))));
   document.querySelectorAll('[data-jump]').forEach((b) => b.addEventListener('click', () => {
-    switchTab(b.getAttribute('data-jump'));
-    document.querySelector('.tabs-wrap')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const targetTab = b.getAttribute('data-jump');
+    closeOpenDialogs();
+    closeSearchSuggest();
+    switchTab(targetTab);
+    scrollToElement(document.getElementById(targetTab), 10);
+    if (targetTab === 'tab-scale') {
+      document.getElementById('cmpTitle')?.focus({ preventScroll: true });
+    }
   }));
 
   document.querySelectorAll('#catChips .chip').forEach((c) => c.addEventListener('click', () => {
@@ -1436,6 +1521,7 @@ function wireEvents() {
     state.budgetWan = p.budget;
     saveRoom();
     syncControlsFromState();
+    renderWinterStrip();
     renderFitCards();
     if (state.tab === 'tab-scale') renderScaleComparator();
     if (state.tab === 'tab-planner') renderPlanner();
@@ -1979,7 +2065,10 @@ function wireEvents() {
     else openPlanner();
   });
   document.getElementById('dockOpenPlannerBtn')?.addEventListener('click', openPlanner);
-  document.getElementById('resumeBundleBtn')?.addEventListener('click', openPlanner);
+  document.getElementById('resumeBundleBtn')?.addEventListener('click', () => {
+    if (state.tab === 'tab-planner') closePlannerToPrevious();
+    else openPlanner();
+  });
   document.getElementById('plannerBackToFitBtn')?.addEventListener('click', () => {
     closeOpenDialogs();
     closeSearchSuggest();
@@ -1989,6 +2078,14 @@ function wireEvents() {
       document.querySelector('#fitDiagCard #catChips .chip.active') ||
       document.querySelector('#fitDiagCard button, #fitDiagCard input, #fitDiagCard select');
     fitFocusTarget?.focus({ preventScroll: true });
+    showToast('공간 진단 화면으로 돌아왔습니다.');
+  });
+  document.getElementById('scaleBackToFitBtn')?.addEventListener('click', () => {
+    closeOpenDialogs();
+    closeSearchSuggest();
+    switchTab('tab-fit');
+    scrollToElement(document.getElementById('winterHotStrip'), 10);
+    document.querySelector('.hot-links [data-jump="tab-scale"]')?.focus({ preventScroll: true });
     showToast('공간 진단 화면으로 돌아왔습니다.');
   });
   document.getElementById('plannerClearBtn')?.addEventListener('click', () => {
@@ -2026,13 +2123,25 @@ function wireEvents() {
     clearFocusTarget?.focus({ preventScroll: true });
   });
   document.getElementById('resumeFitBtn')?.addEventListener('click', () => {
+    closeOpenDialogs();
+    closeSearchSuggest();
     state.favOnly = false;
     switchTab('tab-fit');
     updateNavAndDock();
     renderFitCards();
-    document.getElementById('fitDiagCard')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    scrollToElement(document.getElementById('fitDiagCard'), 10);
+    const fitFocusTarget =
+      document.querySelector('#fitDiagCard #catChips .chip.active') ||
+      document.querySelector('#fitDiagCard button, #fitDiagCard input, #fitDiagCard select');
+    fitFocusTarget?.focus({ preventScroll: true });
+    showToast(`저장된 내 집 조건(${state.maxWidthCm}×${state.maxDepthCm}×${state.maxHeightCm}cm)으로 공간 진단을 이어 봅니다.`);
   });
-  document.getElementById('resumeFavBtn')?.addEventListener('click', () => enterFavMode());
+  document.getElementById('resumeFavBtn')?.addEventListener('click', () => {
+    closeOpenDialogs();
+    closeSearchSuggest();
+    if (state.favOnly && state.tab === 'tab-fit') exitFavMode();
+    else enterFavMode();
+  });
   document.getElementById('resetSavedStateBtn')?.addEventListener('click', clearSavedState);
   document.getElementById('dockCloseBtn')?.addEventListener('click', () => {
     state.dockDismissed = true;
@@ -2100,6 +2209,7 @@ function wireEvents() {
         state.budgetWan = pr.budget;
         saveRoom();
         syncControlsFromState();
+        renderWinterStrip();
         renderFitCards();
         renderReturnResumeBar();
       }
@@ -2117,6 +2227,20 @@ function wireEvents() {
 function renderWinterStrip() {
   const host = document.getElementById('winterHotStrip');
   if (!host || !APP_DATA) return;
+  let restoreSelector = null;
+  const activeEl = document.activeElement;
+  if (activeEl && host.contains(activeEl)) {
+    const favId = activeEl.getAttribute('data-hot-fav');
+    const bunId = activeEl.getAttribute('data-hot-bun');
+    const detailId = activeEl.getAttribute('data-hot-detail');
+    if (favId) restoreSelector = `[data-hot-fav="${favId}"]`;
+    else if (bunId) restoreSelector = `[data-hot-bun="${bunId}"]`;
+    else if (detailId) {
+      restoreSelector = activeEl.classList.contains('hot-card-title-btn')
+        ? `.hot-card-title-btn[data-hot-detail="${detailId}"]`
+        : `.hot-card-actions [data-hot-detail="${detailId}"]`;
+    }
+  }
   const picks = [
     ['batum-heater-4', '2,000W · 욕실 벽걸이'],
     ['clizen-6l', '6L 대용량 · 900W'],
@@ -2131,14 +2255,19 @@ function renderWinterStrip() {
     const isFav = state.favIds.has(p.id);
     const inBun = state.bundleIds.has(p.id);
     const freshness = getPriceFreshness(p);
+    const fit = evaluateFit(p);
+    const shortName = p.name.split('(')[0].trim();
     return `
       <div class="hot-card">
         <div>
           <div class="hot-card-top">
-            <span class="hot-card-tag">${esc(tag)}</span>
-            <button class="fav-icon-btn ${isFav ? 'is-fav' : ''}" type="button" data-hot-fav="${esc(p.id)}" aria-label="찜하기">${isFav ? '★' : '☆'}</button>
+            <div class="hot-card-tags">
+              <span class="hot-card-tag">${esc(tag)}</span>
+              <span class="status-pill pill-${fit.level} hot-card-fit" data-hot-fit="${fit.level}">${esc(fit.label)}</span>
+            </div>
+            <button class="fav-icon-btn ${isFav ? 'is-fav' : ''}" type="button" data-hot-fav="${esc(p.id)}" aria-pressed="${isFav ? 'true' : 'false'}" aria-label="${esc(shortName)} ${isFav ? '찜 해제' : '찜하기'}">${isFav ? '★' : '☆'}</button>
           </div>
-          <button class="hot-card-title-btn hot-card-title" type="button" data-hot-detail="${esc(p.id)}">${esc(p.name.split('(')[0].trim())}</button>
+          <button class="hot-card-title-btn hot-card-title" type="button" data-hot-detail="${esc(p.id)}">${esc(shortName)}</button>
           <div class="hot-card-price-row">
             <span class="hot-card-price">${fmtWon(p.price)}</span>
             <span class="hot-card-orig">${fmtWon(p.originalPrice)}</span>
@@ -2152,7 +2281,7 @@ function renderWinterStrip() {
         <div class="hot-card-actions">
           <a class="btn btn-primary btn-sm" data-affiliate="product" data-product-id="${esc(p.id)}" href="${esc(p.url)}" target="_blank" rel="${AFFILIATE_REL}">${esc(productCtaLabel(p))}</a>
           <button class="btn btn-secondary btn-sm" type="button" data-hot-detail="${esc(p.id)}">상세</button>
-          <button class="btn btn-secondary btn-sm" type="button" data-hot-bun="${esc(p.id)}">${inBun ? '담김 ✓' : '+ 담기'}</button>
+          <button class="btn btn-secondary btn-sm" type="button" data-hot-bun="${esc(p.id)}" aria-pressed="${inBun ? 'true' : 'false'}" aria-label="${esc(shortName)} ${inBun ? '패키지에서 빼기' : '패키지에 담기'}">${inBun ? '담김 ✓' : '+ 담기'}</button>
         </div>
       </div>
     `;
@@ -2161,7 +2290,7 @@ function renderWinterStrip() {
     b.addEventListener('click', () => toggleFav(b.getAttribute('data-hot-fav')));
   });
   host.querySelectorAll('[data-hot-detail]').forEach((b) => {
-    b.addEventListener('click', () => openProductModal(b.getAttribute('data-hot-detail')));
+    b.addEventListener('click', () => openProductModal(b.getAttribute('data-hot-detail'), b));
   });
   host.querySelectorAll('[data-hot-bun]').forEach((b) => {
     b.addEventListener('click', () => {
@@ -2177,11 +2306,20 @@ function renderWinterStrip() {
       if (state.tab === 'tab-planner') renderPlanner();
       updateNavAndDock();
       renderReturnResumeBar();
+      showToast(state.bundleIds.has(id) ? '패키지에 담았습니다' : '패키지에서 뺐습니다');
     });
   });
+  if (restoreSelector) {
+    const nextFocus = host.querySelector(restoreSelector);
+    if (nextFocus && typeof nextFocus.focus === 'function') {
+      nextFocus.focus({ preventScroll: true });
+    }
+  }
 }
 
 let activeModalProductId = null;
+let lastDetailTrigger = null;
+let lastDetailTriggerSelector = null;
 
 function renderProductModalBody(p) {
   const fit = evaluateFit(p);
@@ -2305,56 +2443,112 @@ function renderProductModalBody(p) {
   });
   document.getElementById('modalCmpBtn')?.addEventListener('click', () => {
     if (!cmpMatch) return;
+    lastDetailTrigger = null;
+    lastDetailTriggerSelector = null;
     document.getElementById('detailModal')?.close();
     state.compareId = cmpMatch.id;
     explicitViewOverride = false;
     switchTab('tab-scale');
     renderScaleComparator();
-    document.querySelector('.tabs-wrap')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    scrollToElement(document.getElementById('tab-scale'), 10);
+    document.getElementById('cmpTitle')?.focus({ preventScroll: true });
   });
 }
 
-function openProductModal(id) {
+function syncDialogScrollLock() {
+  const hasOpenDialog = Boolean(document.querySelector('dialog.inplace-dialog[open]'));
+  document.documentElement.classList.toggle('modal-open', hasOpenDialog);
+  document.body.classList.toggle('modal-open', hasOpenDialog);
+}
+
+function openProductModal(id, triggerEl = null) {
   if (!APP_DATA) return;
   const p = APP_DATA.products.find((x) => x.id === id);
   const dlg = document.getElementById('detailModal');
   if (!p || !dlg) return;
+  const src = triggerEl || document.activeElement;
+  lastDetailTrigger = src && typeof src.focus === 'function' ? src : null;
+  lastDetailTriggerSelector = null;
+  if (src && src.closest && src.closest('#winterHotStrip') && src.hasAttribute('data-hot-detail')) {
+    const did = src.getAttribute('data-hot-detail');
+    lastDetailTriggerSelector = src.classList.contains('hot-card-title-btn')
+      ? `#winterHotStrip .hot-card-title-btn[data-hot-detail="${did}"]`
+      : `#winterHotStrip .hot-card-actions [data-hot-detail="${did}"]`;
+  }
   activeModalProductId = id;
   renderProductModalBody(p);
   if (typeof dlg.showModal === 'function') dlg.showModal();
   else dlg.setAttribute('open', '');
+  syncDialogScrollLock();
 }
 
 function wireDialogs() {
   let lastAboutTrigger = null;
+  const aboutTriggers = Array.from(document.querySelectorAll('a[data-inplace-about]'));
+  aboutTriggers.forEach((a) => {
+    a.setAttribute('aria-haspopup', 'dialog');
+    a.setAttribute('aria-controls', 'aboutModal');
+    a.setAttribute('aria-expanded', 'false');
+  });
   const aboutDialog = document.getElementById('aboutModal');
   if (aboutDialog) {
     aboutDialog.addEventListener('close', () => {
+      aboutTriggers.forEach((a) => a.setAttribute('aria-expanded', 'false'));
+      syncDialogScrollLock();
       if (lastAboutTrigger && typeof lastAboutTrigger.focus === 'function' && lastAboutTrigger.isConnected) {
-        lastAboutTrigger.focus();
+        lastAboutTrigger.focus({ preventScroll: true });
       }
       lastAboutTrigger = null;
+    });
+  }
+  const detailDialog = document.getElementById('detailModal');
+  if (detailDialog) {
+    detailDialog.addEventListener('close', () => {
+      syncDialogScrollLock();
+      const target =
+        (lastDetailTrigger && lastDetailTrigger.isConnected && lastDetailTrigger) ||
+        (lastDetailTriggerSelector ? document.querySelector(lastDetailTriggerSelector) : null);
+      lastDetailTrigger = null;
+      lastDetailTriggerSelector = null;
+      if (target && typeof target.focus === 'function') {
+        target.focus({ preventScroll: true });
+      }
     });
   }
   document.querySelectorAll('[data-close-dialog]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const dlg = document.getElementById(btn.getAttribute('data-close-dialog'));
-      if (dlg) typeof dlg.close === 'function' ? dlg.close() : dlg.removeAttribute('open');
+      if (dlg) {
+        if (typeof dlg.close === 'function') dlg.close();
+        else {
+          dlg.removeAttribute('open');
+          syncDialogScrollLock();
+        }
+      }
     });
   });
   document.querySelectorAll('dialog.inplace-dialog').forEach((dlg) => {
     dlg.addEventListener('click', (e) => {
-      if (e.target === dlg) typeof dlg.close === 'function' ? dlg.close() : dlg.removeAttribute('open');
+      if (e.target === dlg) {
+        if (typeof dlg.close === 'function') dlg.close();
+        else {
+          dlg.removeAttribute('open');
+          syncDialogScrollLock();
+        }
+      }
     });
   });
-  document.querySelectorAll('[data-inplace-about]').forEach((a) => {
+  aboutTriggers.forEach((a) => {
     a.addEventListener('click', (e) => {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
       const dlg = document.getElementById('aboutModal');
       if (!dlg || typeof dlg.showModal !== 'function') return;
       e.preventDefault();
+      closeSearchSuggest();
       lastAboutTrigger = a;
+      aboutTriggers.forEach((el) => el.setAttribute('aria-expanded', el === a ? 'true' : 'false'));
       dlg.showModal();
+      syncDialogScrollLock();
     });
   });
   document.querySelectorAll('[data-inplace-cat]').forEach((a) => {
@@ -2402,6 +2596,9 @@ async function init() {
   document.getElementById('footerDate').textContent = APP_DATA.meta.updatedAt;
   document.getElementById('footerHonesty').textContent = APP_DATA.meta.honestyNote;
   document.getElementById('footerDisclosure').textContent = APP_DATA.meta.disclosure;
+  document.querySelectorAll('[data-meta="updatedAt"]').forEach((el) => {
+    el.textContent = String(APP_DATA.meta.updatedAt || '');
+  });
   document.querySelectorAll('[data-count="products"]').forEach((el) => {
     el.textContent = String(APP_DATA.products.length);
   });

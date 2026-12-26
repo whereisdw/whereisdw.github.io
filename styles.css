@@ -103,12 +103,16 @@ select:focus-visible {
 .fav-empty-card,
 .tabs-wrap,
 #winterHotStrip,
+#fitDiagCard,
+#tab-scale,
+#cmpTitle,
 #tab-planner,
 #plannerHeading {
   scroll-margin-top: 76px;
 }
 
-#plannerHeading:focus-visible {
+#plannerHeading:focus-visible,
+#cmpTitle:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 4px;
   border-radius: 6px;
@@ -940,6 +944,29 @@ main { padding: 32px 0 96px; }
   flex-wrap: wrap;
 }
 .return-resume-actions [hidden] { display: none; }
+.return-resume-actions .btn {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px 14px;
+}
+.return-resume-actions .btn-ghost {
+  color: var(--ink-2);
+  border-color: var(--accent-border);
+}
+.return-resume-actions .btn-ghost:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+.return-resume-actions .btn.active {
+  background: var(--accent);
+  color: var(--surface);
+  border-color: var(--accent);
+}
+.return-resume-actions .btn.active:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: var(--surface);
+}
 .fav-mode-banner {
   display: flex;
   align-items: center;
@@ -1069,6 +1096,9 @@ main { padding: 32px 0 96px; }
   gap: 8px;
   flex-wrap: wrap;
 }
+.hot-links .btn-sm {
+  min-height: 44px;
+}
 .hot-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1093,9 +1123,16 @@ main { padding: 32px 0 96px; }
 .hot-card-top {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
   gap: 8px;
   margin-bottom: 8px;
+}
+.hot-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
 }
 .hot-card-tag {
   font-size: 11.5px;
@@ -1104,6 +1141,10 @@ main { padding: 32px 0 96px; }
   background: var(--accent-soft);
   padding: 3px 9px;
   border-radius: 6px;
+}
+.hot-card-fit {
+  font-size: 11px;
+  padding: 3px 8px;
 }
 .fav-icon-btn {
   width: 36px;
@@ -1117,6 +1158,13 @@ main { padding: 32px 0 96px; }
   place-items: center;
   font-size: 15px;
   transition: all var(--motion-dur-180) var(--ease);
+}
+.hot-card .fav-icon-btn {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  flex-shrink: 0;
 }
 .fav-icon-btn:hover { border-color: var(--deal); color: var(--deal); }
 .fav-icon-btn.is-fav {
@@ -1156,8 +1204,14 @@ main { padding: 32px 0 96px; }
 }
 .hot-card-actions {
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: minmax(0, 1fr) auto auto;
   gap: 8px;
+  align-items: stretch;
+}
+.hot-card-actions .btn-sm {
+  min-height: 44px;
+  padding: 8px 11px;
+  white-space: nowrap;
 }
 
 /* Filter Chips & Controls */
@@ -2604,6 +2658,12 @@ footer p a:hover { color: var(--deal); }
 }
 
 /* In-place detail & settings modal */
+html.modal-open,
+body.modal-open,
+html:has(dialog.inplace-dialog[open]),
+body:has(dialog.inplace-dialog[open]) {
+  overflow: hidden;
+}
 dialog.inplace-dialog {
   width: min(640px, calc(100vw - 24px));
   max-height: min(88vh, 760px);
@@ -2644,11 +2704,16 @@ dialog.inplace-dialog::backdrop {
   margin-top: 2px;
 }
 .dialog-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   border: 1px solid var(--line-strong);
   background: var(--surface-tint);
   color: var(--ink);
-  width: 34px;
-  height: 34px;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
   border-radius: 9px;
   cursor: pointer;
   font-size: 15px;
@@ -2663,6 +2728,19 @@ dialog.inplace-dialog :focus-visible {
   padding: 16px 20px 20px;
   display: grid;
   gap: 12px;
+}
+.dialog-meta-bar {
+  padding: 8px 12px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  border-radius: 9px;
+  font-size: 12.5px;
+  color: var(--ink-2);
+  line-height: 1.45;
+}
+.dialog-meta-bar strong {
+  color: var(--accent);
+  font-weight: 800;
 }
 .dialog-spec-grid {
   display: grid;
@@ -2724,6 +2802,9 @@ dialog.inplace-dialog :focus-visible {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+}
+.dialog-actions .btn {
+  min-height: 44px;
 }
 .hot-card-title-btn {
   display: block;
@@ -2844,7 +2925,7 @@ dialog.inplace-dialog :focus-visible {
   .recall-notice { margin: 6px 0 8px; padding: 7px 10px; font-size: 13px; line-height: 1.35; }
   .recall-notice p { margin: 0 0 2px; }
   .recall-notice-sources { margin-top: 4px; gap: 4px 10px; font-size: 12px; }
-  #favModeBanner, #fitResults, .fav-empty-card, .tabs-wrap, #winterHotStrip, #tab-planner, #plannerHeading { scroll-margin-top: 116px; }
+  #favModeBanner, #fitResults, .fav-empty-card, .tabs-wrap, #winterHotStrip, #fitDiagCard, #tab-scale, #cmpTitle, #tab-planner, #plannerHeading { scroll-margin-top: 116px; }
   .planner-topbar .btn { min-height: 44px; }
   .bundle-item { flex-direction: column; align-items: stretch; gap: 8px; padding: 12px; }
   .bundle-price { text-align: left; padding-left: 28px; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
@@ -2887,6 +2968,33 @@ dialog.inplace-dialog :focus-visible {
   .nav-actions { gap: 4px; }
   .nav-actions .btn { min-height: 44px; padding: 6px 10px; font-size: 12px; }
   .nav-pill-btn { min-height: 44px; height: auto; padding: 0 7px; font-size: 11.5px; gap: 3px; border-radius: 8px; }
+  .return-resume-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 12px 14px;
+    margin-bottom: 18px;
+  }
+  .return-resume-summary {
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .return-resume-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .return-resume-actions .btn {
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 10px;
+    font-size: 12.5px;
+    white-space: nowrap;
+  }
+  .return-resume-actions #resumeFitBtn {
+    grid-column: 1 / -1;
+  }
   .fav-mode-banner { padding: 12px 14px; }
   .fav-mode-actions { width: 100%; }
   .fav-mode-actions .btn { flex: 1 1 auto; min-height: 44px; }
@@ -2917,6 +3025,10 @@ dialog.inplace-dialog :focus-visible {
   .situation-btn span { font-size: 10.5px; line-height: 1.28; }
   .tabs-wrap { margin-top: 12px; }
   .cmp-quick-picks { display: none; }
+  .hot-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; }
+  .hot-links .btn-sm { min-height: 44px; padding: 8px 10px; font-size: 12px; text-align: center; }
+  #compareChips { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
+  #compareChips .chip { flex-shrink: 0; white-space: nowrap; }
   .hot-grid { grid-template-columns: 1fr; }
   .control-grid { grid-template-columns: 1fr; }
   .card { padding: 18px 16px; }
@@ -2944,8 +3056,9 @@ dialog.inplace-dialog :focus-visible {
   .dialog-head { padding: 11px 14px; gap: 8px; }
   .dialog-head h2 { font-size: 15.5px; }
   .dialog-sub { font-size: 11.5px; }
-  .dialog-close { width: 40px; height: 40px; font-size: 14px; }
+  .dialog-close { width: 44px; height: 44px; min-width: 44px; min-height: 44px; font-size: 14px; }
   .dialog-body { padding: 10px 14px 16px; gap: 9px; }
+  .dialog-meta-bar { padding: 7px 10px; font-size: 11.5px; }
   .dialog-body .fit-box { padding: 9px 11px; font-size: 12px; }
   .dialog-body .fit-box strong { font-size: 12.5px; }
   .dialog-body .fit-note { font-size: 11.5px; line-height: 1.38; margin-top: 3px; }
@@ -2958,7 +3071,7 @@ dialog.inplace-dialog :focus-visible {
   .dialog-controls .field label { font-size: 11px; margin-bottom: 2px; }
   .dialog-controls .field select { height: 34px; font-size: 12px; padding: 0 8px; }
   .dialog-actions { gap: 6px; padding-bottom: 2px; }
-  .dialog-actions .btn { min-height: 40px; padding: 7px 11px; font-size: 12px; }
+  .dialog-actions .btn { min-height: 44px; padding: 7px 11px; font-size: 12px; }
 }
 
 @media (max-width: 420px) {
@@ -3075,6 +3188,7 @@ dialog.inplace-dialog :focus-visible {
   .cmp-sticky-bar,
   .btn,
   .card,
+  .hot-card,
   .toast {
     transition: none !important;
     animation: none !important;
