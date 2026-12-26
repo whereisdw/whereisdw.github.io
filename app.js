@@ -478,13 +478,26 @@ function exitFavMode(opts = {}) {
 function updateNavAndDock() {
   const favEl = document.getElementById('navFavCount');
   const bunEl = document.getElementById('navBundleCount');
+  const tabBunEl = document.getElementById('tabBundleCount');
   const favBtn = document.getElementById('favFilterBtn');
   const bundleBtn = document.getElementById('navBundleBtn');
+  const tabPlannerBtn = document.getElementById('tabBtnPlanner');
   const favCount = state.favIds.size;
   const bundleCount = state.bundleIds.size;
   const isPlanner = state.tab === 'tab-planner';
   if (favEl) favEl.textContent = String(favCount);
   if (bunEl) bunEl.textContent = String(bundleCount);
+  if (tabBunEl) {
+    tabBunEl.textContent = String(bundleCount);
+    tabBunEl.hidden = bundleCount === 0;
+  }
+  if (tabPlannerBtn) {
+    tabPlannerBtn.classList.toggle('has-bundle', bundleCount > 0);
+    tabPlannerBtn.setAttribute(
+      'aria-label',
+      bundleCount > 0 ? `3. 패키지 체크 (${bundleCount}종 선택됨)` : '3. 패키지 체크'
+    );
+  }
   if (favBtn) {
     favBtn.classList.toggle('active', state.favOnly);
     favBtn.classList.toggle('has-favs', favCount > 0);
@@ -601,10 +614,13 @@ function scrollToScaleDeepLink() {
   const titleEl = document.getElementById('cmpTitle');
   const svgEl = document.getElementById('scaleSvg');
   if (!titleEl || !svgEl) return;
-  const nav = document.querySelector('nav.topnav');
-  const navHeight = nav ? Math.ceil(nav.getBoundingClientRect().height) : 0;
+  const navHeight = syncStickyOffsets();
+  const tabsWrap = document.querySelector('.tabs-wrap');
+  const tabsStickyH = (tabsWrap && window.getComputedStyle(tabsWrap).position === 'sticky')
+    ? Math.ceil(tabsWrap.getBoundingClientRect().height)
+    : 0;
   const titleTopDoc = window.scrollY + titleEl.getBoundingClientRect().top;
-  const targetTop = Math.max(0, Math.round(titleTopDoc - navHeight - 8));
+  const targetTop = Math.max(0, Math.round(titleTopDoc - navHeight - tabsStickyH - (tabsStickyH > 0 ? 2 : 8)));
   const reducedMotion = Boolean(
     window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
   );
@@ -984,7 +1000,7 @@ function renderFitCards() {
       explicitViewOverride = false;
       switchTab('tab-scale');
       renderScaleComparator();
-      document.querySelector('.tabs-wrap')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      scrollToElement(document.getElementById('tab-scale'), 10);
     });
   });
 
@@ -1362,7 +1378,7 @@ function renderPlanner() {
       if (itemEl && beforeTop !== null) {
         const deltaY = itemEl.getBoundingClientRect().top - beforeTop;
         if (Math.abs(deltaY) > 0.5) {
-          window.scrollBy(0, deltaY);
+          window.scrollBy({ top: deltaY, left: 0, behavior: 'instant' });
         }
       }
       if (typeof cb.focus === 'function') {
@@ -1421,28 +1437,86 @@ function closeOpenDialogs() {
   });
 }
 
+function syncStickyOffsets() {
+  const nav = document.querySelector('nav.topnav');
+  if (!nav) return 0;
+  const navHeight = Math.ceil(nav.getBoundingClientRect().height);
+  if (navHeight > 0) {
+    document.documentElement.style.setProperty('--topnav-h', `${navHeight}px`);
+  }
+  return navHeight;
+}
+
 function scrollToElement(el, offsetExtra = 10) {
   if (!el) return;
-  const nav = document.querySelector('nav.topnav');
-  const navHeight = nav ? Math.ceil(nav.getBoundingClientRect().height) : 0;
-  const topDoc = window.scrollY + el.getBoundingClientRect().top;
-  const targetTop = Math.max(0, Math.round(topDoc - navHeight - offsetExtra));
+  const navHeight = syncStickyOffsets();
+  const tabsWrap = document.querySelector('.tabs-wrap');
+  const tabsStickyH = (tabsWrap && window.getComputedStyle(tabsWrap).position === 'sticky')
+    ? Math.ceil(tabsWrap.getBoundingClientRect().height)
+    : 0;
+  const targetEl = (el === tabsWrap && tabsStickyH > 0)
+    ? (document.querySelector('.panel.active') || el)
+    : el;
+  const topDoc = window.scrollY + targetEl.getBoundingClientRect().top;
+  const targetTop = Math.max(0, Math.round(topDoc - navHeight - tabsStickyH - offsetExtra));
   const reducedMotion = Boolean(
     window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
   );
   window.scrollTo({ top: targetTop, behavior: reducedMotion ? 'auto' : 'smooth' });
 }
 
-function switchTab(tabId) {
-  if (tabId === 'tab-planner' && state.tab && state.tab !== 'tab-planner') {
+function resolveTabFromSearch(searchStr) {
+  const qs = new URLSearchParams(searchStr || '');
+  const tabMap = { fit: 'tab-fit', scale: 'tab-scale', planner: 'tab-planner' };
+  const raw = qs.get('tab');
+  const mapped = tabMap[raw] || (raw && raw.startsWith('tab-') ? raw : null);
+  if (mapped && document.getElementById(mapped)) return mapped;
+  const cmp = qs.get('cmp');
+  if (cmp && APP_DATA && APP_DATA.comparisons.some((c) => c.id === cmp)) return 'tab-scale';
+  if (qs.get('bundle') && APP_DATA) {
+    const valid = new Set(APP_DATA.products.map((p) => p.id));
+    if (qs.get('bundle').split(',').some((id) => valid.has(id))) return 'tab-planner';
+  }
+  return 'tab-fit';
+}
+
+function switchTab(tabId, opts = {}) {
+  const validTab = tabId && document.getElementById(tabId) ? tabId : 'tab-fit';
+  if (validTab === 'tab-planner' && state.tab && state.tab !== 'tab-planner') {
     state.prevTabBeforePlanner = state.tab;
   }
-  state.tab = tabId;
-  document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b.getAttribute('data-tab') === tabId));
-  document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('active', p.id === tabId));
-  if (tabId === 'tab-scale') renderScaleComparator();
-  if (tabId === 'tab-planner') renderPlanner();
+  state.tab = validTab;
+  let activeBtn = null;
+  document.querySelectorAll('.tab-btn').forEach((b) => {
+    const isCur = b.getAttribute('data-tab') === validTab;
+    b.classList.toggle('active', isCur);
+    b.setAttribute('aria-selected', isCur ? 'true' : 'false');
+    b.setAttribute('tabindex', isCur ? '0' : '-1');
+    if (isCur) activeBtn = b;
+  });
+  document.querySelectorAll('.panel').forEach((p) => {
+    const isCur = p.id === validTab;
+    p.classList.toggle('active', isCur);
+    p.hidden = !isCur;
+  });
+  if (validTab === 'tab-scale') renderScaleComparator();
+  if (validTab === 'tab-planner') renderPlanner();
   updateNavAndDock();
+  if (opts.focusTab && activeBtn && typeof activeBtn.focus === 'function') {
+    activeBtn.focus({ preventScroll: true });
+  }
+  if (opts.syncUrl !== false) {
+    try {
+      const qs = new URLSearchParams(window.location.search);
+      qs.set('tab', validTab.replace(/^tab-/, ''));
+      const nextSearch = qs.toString();
+      const nextUrl = `${window.location.pathname}${nextSearch ? `?${nextSearch}` : ''}${window.location.hash || ''}`;
+      const currentUrl = `${window.location.pathname}${window.location.search}${window.location.hash || ''}`;
+      if (nextUrl !== currentUrl) {
+        window.history.pushState({ tab: validTab }, '', nextUrl);
+      }
+    } catch {}
+  }
 }
 
 function wireEvents() {
@@ -1474,7 +1548,7 @@ function wireEvents() {
         window.history.replaceState(null, '', window.location.pathname);
       } catch {}
     }
-    switchTab('tab-fit');
+    switchTab('tab-fit', { syncUrl: false });
     syncControlsFromState();
     updateNavAndDock();
     renderFitCards();
@@ -1487,7 +1561,27 @@ function wireEvents() {
     }
   });
 
-  document.querySelectorAll('.tab-btn').forEach((b) => b.addEventListener('click', () => switchTab(b.getAttribute('data-tab'))));
+  const tabButtons = Array.from(document.querySelectorAll('nav.tabs .tab-btn'));
+  tabButtons.forEach((b) => b.addEventListener('click', () => switchTab(b.getAttribute('data-tab'))));
+  document.querySelector('nav.tabs')?.addEventListener('keydown', (e) => {
+    if (!tabButtons.length) return;
+    const curIdx = tabButtons.indexOf(e.target.closest('.tab-btn'));
+    if (curIdx < 0) return;
+    let nextIdx = -1;
+    if (e.key === 'ArrowRight') nextIdx = (curIdx + 1) % tabButtons.length;
+    else if (e.key === 'ArrowLeft') nextIdx = (curIdx - 1 + tabButtons.length) % tabButtons.length;
+    else if (e.key === 'Home') nextIdx = 0;
+    else if (e.key === 'End') nextIdx = tabButtons.length - 1;
+    if (nextIdx < 0) return;
+    e.preventDefault();
+    const nextTab = tabButtons[nextIdx].getAttribute('data-tab');
+    if (nextTab) switchTab(nextTab, { focusTab: true });
+  });
+  window.addEventListener('popstate', () => {
+    const nextTab = resolveTabFromSearch(window.location.search);
+    switchTab(nextTab, { syncUrl: false });
+  });
+  window.addEventListener('resize', syncStickyOffsets);
   document.querySelectorAll('[data-jump]').forEach((b) => b.addEventListener('click', () => {
     const targetTab = b.getAttribute('data-jump');
     closeOpenDialogs();
@@ -1601,7 +1695,7 @@ function wireEvents() {
     catch { showToast('복사 권한이 없어 직접 선택해 주세요.'); }
   });
 
-  switchTab(state.tab);
+  switchTab(state.tab, { syncUrl: false });
   syncControlsFromState();
 
   const sInput = document.getElementById('globalSearchInput');
@@ -2171,7 +2265,7 @@ function wireEvents() {
         showToast(`공식 제공고시 대조 ${APP_DATA.products.length}종 전체를 표시합니다.`);
       } else if (kind === 'comparisons') {
         switchTab('tab-scale');
-        document.querySelector('.tabs-wrap')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        scrollToElement(document.getElementById('tab-scale'), 10);
         showToast(`${APP_DATA.comparisons.length}개 핵심 비교와 3면 규격 CAD 도면을 열었습니다.`);
       } else if (kind === 'reviews') {
         switchTab('tab-fit');
@@ -2698,10 +2792,12 @@ async function init() {
   renderHeroCtas();
   wireEvents();
   wireDialogs();
+  syncStickyOffsets();
   renderWinterStrip();
   updateNavAndDock();
   renderReturnResumeBar();
   requestAnimationFrame(() => {
+    syncStickyOffsets();
     renderFitCards();
     scrollToScaleDeepLink();
   });

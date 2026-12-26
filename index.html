@@ -169,8 +169,16 @@
       </div>
     </section>
 
+    <div class="tabs-wrap u-mb22">
+      <nav class="tabs" role="tablist" aria-label="사기 전 노트 작업 모드">
+        <button id="tabBtnFit" class="tab-btn active" type="button" role="tab" data-tab="tab-fit" aria-controls="tab-fit" aria-selected="true" tabindex="0">1. 공간 진단</button>
+        <button id="tabBtnScale" class="tab-btn" type="button" role="tab" data-tab="tab-scale" aria-controls="tab-scale" aria-selected="false" tabindex="-1">2. 도면·전기요금</button>
+        <button id="tabBtnPlanner" class="tab-btn" type="button" role="tab" data-tab="tab-planner" aria-controls="tab-planner" aria-selected="false" tabindex="-1"><span>3. 패키지 체크</span><span class="tab-count" id="tabBundleCount" aria-hidden="true" hidden>0</span></button>
+      </nav>
+    </div>
+
     <!-- Tab 1: Curated Hot Deals + 3D House-Fit Diagnostic -->
-    <section id="tab-fit" class="panel active" aria-label="공식가 및 10초 3D 공간 진단">
+    <section id="tab-fit" class="panel active" role="tabpanel" aria-labelledby="tabBtnFit">
       <div class="hot-section">
         <div class="hot-head">
           <div>
@@ -187,14 +195,6 @@
           </div>
         </div>
         <div id="winterHotStrip" class="hot-grid"></div>
-      </div>
-
-      <div class="tabs-wrap u-mb22">
-        <nav class="tabs" aria-label="사기 전 노트 작업 모드">
-          <button class="tab-btn active" type="button" data-tab="tab-fit">1. 공간 진단</button>
-          <button class="tab-btn" type="button" data-tab="tab-scale">2. 도면·전기요금</button>
-          <button class="tab-btn" type="button" data-tab="tab-planner">3. 패키지 체크</button>
-        </nav>
       </div>
 
       <aside class="finder-panel finder-panel-below" aria-label="상황별 3초 맞춤 추천">
@@ -343,7 +343,7 @@
     </section>
 
     <!-- Tab 2: 3-View Architectural CAD Studio & Electricity Simulator -->
-    <section id="tab-scale" class="panel" aria-label="3면 규격 도면 비교">
+    <section id="tab-scale" class="panel" role="tabpanel" aria-labelledby="tabBtnScale" hidden>
       <div class="planner-topbar">
         <button id="scaleBackToFitBtn" class="btn btn-secondary btn-sm" type="button">← 공간 진단으로 돌아가기</button>
       </div>
@@ -402,7 +402,7 @@
     </section>
 
     <!-- Tab 3: Bundle Planner -->
-    <section id="tab-planner" class="panel" aria-label="혼수 이사 패키지 및 실측 체크">
+    <section id="tab-planner" class="panel" role="tabpanel" aria-labelledby="tabBtnPlanner" hidden>
       <div class="planner-topbar">
         <button id="plannerBackToFitBtn" class="btn btn-secondary btn-sm" type="button">← 공간 진단으로 돌아가기</button>
         <button id="plannerClearBtn" class="btn btn-ghost btn-sm" type="button" hidden>패키지 비우기</button>

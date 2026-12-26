@@ -98,17 +98,20 @@ select:focus-visible {
   outline-offset: 2px;
 }
 
+.tabs-wrap {
+  scroll-margin-top: calc(var(--topnav-h, 63px) + 10px);
+}
+
 #favModeBanner,
 #fitResults,
 .fav-empty-card,
-.tabs-wrap,
 #winterHotStrip,
 #fitDiagCard,
 #tab-scale,
 #cmpTitle,
 #tab-planner,
 #plannerHeading {
-  scroll-margin-top: 76px;
+  scroll-margin-top: calc(var(--topnav-h, 63px) + 56px);
 }
 
 #plannerHeading:focus-visible,
@@ -133,8 +136,8 @@ html, body {
   font-variant-numeric: tabular-nums;
 }
 
-.panel, section[id], h1, h2, .tabs-wrap {
-  scroll-margin-top: 84px;
+.panel, section[id], h1, h2 {
+  scroll-margin-top: calc(var(--topnav-h, 63px) + 56px);
 }
 
 .wrap {
@@ -866,7 +869,11 @@ body.home-page .hero-cta-box .btn {
 
 /* Editorial Hairline Underline Primary Tabs (DESIGN.md Lane A, PIN-130) */
 .tabs-wrap {
-  margin-top: 34px;
+  position: sticky;
+  top: var(--topnav-h, 63px);
+  z-index: 50;
+  background: var(--bg);
+  margin-top: 0;
   display: flex;
   align-items: center;
   justify-content: flex-start;
@@ -887,6 +894,7 @@ body.home-page .hero-cta-box .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 6px;
   min-height: 44px;
   border: 0;
   border-bottom: 2px solid transparent;
@@ -918,6 +926,28 @@ body.home-page .hero-cta-box .btn {
   font-weight: 800;
   border-bottom-color: var(--ink);
   box-shadow: none;
+}
+.tab-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.tab-count[hidden] {
+  display: none;
+}
+.tab-btn.active .tab-count {
+  background: var(--accent);
+  color: var(--surface);
 }
 
 main { padding: 32px 0 96px; }
@@ -2840,7 +2870,7 @@ dialog.inplace-dialog :focus-visible {
 @media (max-width: 960px) {
   .hero { padding: 24px 0 20px; }
   .hero-grid { grid-template-columns: 1fr; gap: 20px; }
-  .tabs-wrap { margin-top: 20px; }
+  .tabs-wrap { margin-top: 0; }
   .hot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .control-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .results-grid { grid-template-columns: 1fr; }
@@ -2941,7 +2971,8 @@ dialog.inplace-dialog :focus-visible {
   .recall-notice { margin: 6px 0 8px; padding: 7px 10px; font-size: 13px; line-height: 1.35; }
   .recall-notice p { margin: 0 0 2px; }
   .recall-notice-sources { margin-top: 4px; gap: 4px 10px; font-size: 12px; }
-  #favModeBanner, #fitResults, .fav-empty-card, .tabs-wrap, #winterHotStrip, #fitDiagCard, #tab-scale, #cmpTitle, #tab-planner, #plannerHeading { scroll-margin-top: 116px; }
+  .tabs-wrap { top: var(--topnav-h, 106px); scroll-margin-top: calc(var(--topnav-h, 106px) + 10px); }
+  #favModeBanner, #fitResults, .fav-empty-card, #winterHotStrip, #fitDiagCard, #tab-scale, #cmpTitle, #tab-planner, #plannerHeading { scroll-margin-top: calc(var(--topnav-h, 106px) + 56px); }
   .planner-topbar .btn { min-height: 44px; }
   .bundle-item { flex-direction: column; align-items: stretch; gap: 8px; padding: 12px; }
   .bundle-price { text-align: left; padding-left: 28px; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
@@ -3042,17 +3073,23 @@ dialog.inplace-dialog :focus-visible {
   .situation-btn .sit-tag { font-size: 10px; }
   .situation-btn strong { font-size: 12px; line-height: 1.28; }
   .situation-btn span { font-size: 10.5px; line-height: 1.28; }
-  .tabs-wrap { margin-top: 12px; }
+  .tabs-wrap { margin-top: 0; }
   .cmp-quick-picks { display: none; }
   .hot-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; }
   .hot-links .btn-sm { min-height: 44px; padding: 8px 10px; font-size: 12px; text-align: center; }
   #compareChips { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
   #compareChips .chip { flex-shrink: 0; white-space: nowrap; }
+  #tab-scale .u-cmp-title { font-size: 19px; line-height: 1.28; margin: 4px 0 4px; }
+  #tab-scale .u-cmp-sub { font-size: 13px; line-height: 1.45; margin: 0 0 10px; }
+  #tab-scale .verdict-banner { padding: 10px 12px; margin-bottom: 10px; font-size: 13px; line-height: 1.45; }
+  #tab-scale .cad-bar { gap: 8px; margin-bottom: 10px; }
+  #tab-scale .svg-wrap { padding: 10px; }
   .hot-grid { grid-template-columns: 1fr; }
   .control-grid { grid-template-columns: 1fr; }
   .card { padding: 18px 16px; }
   .tabs { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
-  .tab-btn { min-height: 44px; padding: 10px 2px; font-size: 11.5px; text-align: center; }
+  .tab-btn { min-height: 44px; padding: 10px 2px; font-size: 11.5px; gap: 4px; text-align: center; }
+  .tab-count { min-width: 17px; height: 17px; padding: 0 4px; font-size: 10.5px; }
   .floating-dock {
     left: 12px;
     right: 12px;
