@@ -17,7 +17,7 @@
       "subtitle": "할인가 차이는 1,000원(13.8만 vs 13.9만)인데 출력(2,000W vs 1,800W)·무게(1.77kg vs 2.2kg)·생활방수 등급 표기가 갈립니다",
       "leftId": "batum-heater-4",
       "rightId": "shinil-bath-heater",
-      "youtubeLong": "https://youtu.be/5dQAJynO2V0",
+      "youtubeLong": "https://youtu.be/W2howxc1OjA",
       "youtubeShort": "https://youtube.com/shorts/L0pMtENNmpw",
       "verdict": "가격 차 1천 원(12-04 기준)·사양 기준 2026-12-26 대조 · 2,000W·1.77kg·방수 등급 공식 미표기(물 직접 접촉 주의)는 바툼 4.0(13.8만), 벽걸이 IPX4 명시(욕조·샤워기 0.6m 이상 이격·물 직접 분사 금지)·신일 A/S는 신일(13.9만), 원룸 발밑 6만 원대는 한일 미니 PTC(6.39만)",
       "tcoNote": "가격 기준일 2026-12-04(변동 가능) · 사양 기준 2026-12-26 공식몰·사용설명서 대조. 욕실 온풍기는 목욕 전후 하루 30분(0.5h)×30일 가동 가정 시 2,000W 기준 월 약 30.0kWh(약 6,450원 · 215원/kWh 추정 참고치) 수준입니다. 바툼 4.0은 방수 등급(IPX) 공식 미표기로 욕실 사용 시 물 직접 접촉·분사와 욕조 내 사용을 피해야 하며, 신일 SEH-BH18EIV도 벽걸이 IPX4 기준 욕조·샤워기 0.6m 이상·지상 1.5m 이상 이격과 본체 물 직접 분사 금지 조건을 지켜야 합니다. 단순변심 왕복 반품비는 바툼 1.2만 원, 신일 1만 원 고시이며 출고 일정은 구매 시점 스토어에서 확인하세요.",
@@ -75,6 +75,16 @@
       ],
       "altIds": [
         "hanil-mini-ptc"
+      ],
+      "heroChoices": [
+        {
+          "for": "1.77kg으로 더 가벼운 쪽",
+          "id": "batum-heater-4"
+        },
+        {
+          "for": "방수 등급(IPX4)이 적힌 쪽",
+          "id": "shinil-bath-heater"
+        }
       ]
     },
     {
@@ -86,7 +96,7 @@
       "subtitle": "만 원 차이(45.9만 vs 44.9만)인데 미닉스가 폭은 더 좁고(19.5 vs 19.9cm) 용량은 3L로 1.5배 큽니다 (+미생물 상시투입 린클 이지 49.8만)",
       "leftId": "minix-max-3l",
       "rightId": "cuckoo-ecowhale-2l",
-      "youtubeLong": "https://youtu.be/P6GFllzu_Nk",
+      "youtubeLong": "https://youtu.be/y9P0sExju30",
       "youtubeShort": "https://youtube.com/shorts/3YOJWMCBYpc",
       "verdict": "좁은 싱크대 폭 19.5cm + 3L 대용량이면 미닉스 MAX(45.9만 · 리뷰 26,926), 650W 전력 부담 절감·쿠쿠 A/S면 쿠쿠 에코웨일 2L(44.9만 · 리뷰 10,936), 수시 상시 투입·평균 40W면 린클 이지(49.8만 · 폭 30.4cm)",
       "tcoNote": "건조분쇄 2종은 가로폭 19.5~19.9cm로 슬림하지만 깊이 42.2~44.3cm 상판 여유가 필요하며, 미생물 방식 린클 이지(498,000원)는 평균 40W 초저전력 대신 폭 30.4cm·뚜껑 개방 높이 66.6cm 공간을 확인해야 합니다.",
@@ -134,6 +144,16 @@
       ],
       "altIds": [
         "reencle-easy"
+      ],
+      "heroChoices": [
+        {
+          "for": "한 번에 많이 넣는 3L",
+          "id": "minix-max-3l"
+        },
+        {
+          "for": "소비전력이 낮은 650W",
+          "id": "cuckoo-ecowhale-2l"
+        }
       ]
     },
     {
@@ -259,7 +279,7 @@
           "a": "바람에 민감한 11kg 이하 소형견은 안면 무풍과 1m 이내 실측 37~42dB가 표기된 페페 DR-100PRO를 대조할 수 있으며, 드라이 모드별 최대 풍량 소음과 디클펫 2종 소음·모델별 적응 안내는 구매 전 판매처 상세를 확인하세요. 적응 실패 시 단순변심 왕복 반품비는 2026-12-04 기준 디클펫 8,000원, 페페 34,000원이며 개봉·사용 후 반품 제한 조건을 미리 확인해야 합니다."
         }
       ],
-      "youtubeLong": "https://youtu.be/Uj99raXk9eU",
+      "youtubeLong": "https://youtu.be/NAzAqUFH14s",
       "youtubeShort": "https://youtube.com/shorts/LOMLsbw63fM",
       "seoTitle": "펫드라이룸 비교 · 디클펫 19.9만·33.9만 vs 페페 47.9만 반품비 4.25배",
       "seoDescription": "펫드라이룸 3종 비교. 디클펫 입문 19.9만·프로 33.9만(62L·1,100W) vs 페페 47.9만(960W·내부 430×500×450mm), 반품비 8천 vs 3.4만 대조 (2026-12-04 확인·변동 가능).",
@@ -300,6 +320,16 @@
           ],
           "copyText": "펫드라이룸 반품비 메모(2026-12-04 기준·변동 가능): 디클펫 199,000원·339,000원 왕복 8,000원 vs 페페 479,000원 왕복 34,000원(4.25배)",
           "buttonLabel": "3단계 메모 복사"
+        }
+      ],
+      "heroChoices": [
+        {
+          "for": "값과 반품비를 아끼려면",
+          "id": "dclpet-loveair"
+        },
+        {
+          "for": "11kg 이하, 얼굴에 바람이 닿는 게 싫다면",
+          "id": "pepe-dr100-pro"
         }
       ]
     },
@@ -1456,6 +1486,21 @@
           ],
           "copyText": "자동급식기 구매 전 체크(2026-12-04~07 확인·변동 가능): 3종 모두 사료 투입·개봉 시 단순변심 반품 제한 · 습식·동결건조 대알갱이 권장 규격 먼저 대조",
           "buttonLabel": "3단계 메모 복사"
+        }
+      ],
+      "youtubeLong": "https://youtu.be/r7KE0getZIw",
+      "heroChoices": [
+        {
+          "for": "폭 19.2cm, 한 가지 사료 6L",
+          "id": "nello-cam-feeder-b0610w"
+        },
+        {
+          "for": "사료 두 가지, 건전지 백업",
+          "id": "petkit-yumshare-dual-cam"
+        },
+        {
+          "for": "카메라 없이 앱 예약만",
+          "id": "hejhome-pet-feeder"
         }
       ]
     },
