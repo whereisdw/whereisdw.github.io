@@ -206,46 +206,46 @@
           <button class="situation-btn" type="button" data-situation="bathroom">
             <span class="sit-head"><span class="sit-tag">욕실 난방 비교</span></span>
             <strong>화장실이 추워요</strong>
-            <span>바툼 vs 신일 온풍기</span>
+            <span class="sit-sub">욕실 온풍기 공식 비교</span>
           </button>
           <button class="situation-btn" type="button" data-situation="humidifier">
             <span class="sit-head"><span class="sit-tag">가습기 3종 비교</span></span>
             <strong>가열식 가습기 고민</strong>
-            <span>끌리젠·에어메이드·주코</span>
+            <span class="sit-sub">가열식 가습기 공식 비교</span>
           </button>
           <button class="situation-btn" type="button" data-situation="disposer">
             <span class="sit-head"><span class="sit-tag">음식물처리기 비교</span></span>
             <strong>음식물 냄새 고민</strong>
-            <span>미닉스·쿠쿠·린클 3종</span>
+            <span class="sit-sub">음식물처리기 공식 비교</span>
           </button>
           <button class="situation-btn" type="button" data-situation="mat">
             <span class="sit-head"><span class="sit-tag">겨울 매트 비교</span></span>
             <strong>겨울 매트 고민</strong>
-            <span>한일 6.9만 vs 쿠쿠 20만</span>
+            <span class="sit-sub">카본매트 공식 비교</span>
           </button>
           <button class="situation-btn" type="button" data-situation="kitchen">
             <span class="sit-head"><span class="sit-tag">주방 치수 비교</span></span>
-            <strong>식세기·김치장 치수</strong>
-            <span>높이·폭 규격 비교</span>
+            <strong>식세기 치수</strong>
+            <span class="sit-sub">높이·폭 규격 비교</span>
           </button>
           <button class="situation-btn" type="button" data-situation="moving">
             <span class="sit-head"><span class="sit-tag">묶음·패키지 비교</span></span>
             <strong>이사·혼수 여러 대</strong>
-            <span>합산가·A4 실측 체크</span>
+            <span class="sit-sub">합산가·A4 실측 체크</span>
           </button>
         </div>
         <div class="hero-metrics u-mt16" role="group" aria-label="핵심 대조 지표 바로가기">
           <button class="hero-metric" type="button" data-metric-jump="catalog">
             <strong><em data-count="products" class="u-normal">55</em>종</strong>
-            <span>공식 스토어 고시 대조</span>
+            <span data-metric-sub="catalog">공식 스토어 고시 대조</span>
           </button>
           <button class="hero-metric" type="button" data-metric-jump="comparisons">
             <strong><em data-count="comparisons" class="u-normal">22</em>개 비교</strong>
-            <span>79개 도면·안내</span>
+            <span data-metric-sub="comparisons">3면 CAD 도면·차이표</span>
           </button>
           <button class="hero-metric" type="button" data-metric-jump="reviews">
             <strong>17.8만+</strong>
-            <span>기준일 집계 스토어 리뷰</span>
+            <span data-metric-sub="reviews">기준일 스토어 리뷰순</span>
           </button>
         </div>
       </aside>
@@ -338,7 +338,7 @@
         </div>
       </section>
 
-      <div id="fitResults" class="results-grid"></div>
+      <div id="fitResults" class="results-grid" tabindex="-1"></div>
       <div id="fitLoadMore" class="load-more-wrap"></div>
     </section>
 
@@ -362,7 +362,7 @@
           </div>
           <label class="overlay-check">
             <input id="overlayRoomToggle" type="checkbox" checked>
-            <span>내 공간 경계선 겹쳐보기 (<span id="overlayRoomDimLabel">105×95×205cm</span>)</span>
+            <span><span id="overlayRoomLabelPrefix">예시 공간(입력 전) 경계선 겹쳐보기</span> (<span id="overlayRoomDimLabel">105×95×205cm</span>)</span>
           </label>
         </div>
 

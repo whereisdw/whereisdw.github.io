@@ -1,5 +1,10 @@
 const fmtWon = (n) => Number(n).toLocaleString('ko-KR') + '원';
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function formatKcLabel(kc) {
+  const text = String(kc ?? '').trim();
+  if (!text) return '';
+  return /\bkc\b|kc/i.test(text) ? text : `KC ${text}`;
+}
 const PRICE_STALE_DAYS = 14;
 const AFFILIATE_REL = 'noopener noreferrer sponsored';
 
@@ -95,13 +100,24 @@ const ROOM_PRESETS = {
 
 let APP_DATA = null;
 let explicitViewOverride = false;
+const SITUATION_CONFIG = {
+  bathroom: { tab: 'tab-scale', cmp: 'w8-bathroom-heater', subMode: 'vs-suffix', suffix: '온풍기' },
+  humidifier: { tab: 'tab-scale', cmp: 'w7-heated-humidifier', subMode: 'list-count' },
+  disposer: { tab: 'tab-scale', cmp: 'w9-food-waste-disposer', subMode: 'list-count' },
+  mat: { tab: 'tab-scale', cmp: 'w10-carbon-mat', subMode: 'price-vs' },
+  kitchen: { tab: 'tab-fit', preset: 'sink-dw' },
+  moving: { tab: 'tab-planner' }
+};
+
 let state = {
   tab: 'tab-fit',
   prevTabBeforePlanner: 'tab-fit',
+  lastSituationReturnKey: null,
   cat: 'all',
   preset: 'free',
   search: '',
   favOnly: false,
+  sortMode: 'fit',
   favIds: new Set(),
   dailyHours: 8,
   housing: 'renter',
@@ -111,6 +127,10 @@ let state = {
   maxHeightCm: 205,
   budgetWan: 350,
   hasSavedRoom: false,
+  hasRoomDims: false,
+  hasUrlDims: false,
+  hasInstallConfig: false,
+  hasUrlInstall: false,
   compareId: 'w8-bathroom-heater',
   viewMode: 'front',
   overlayRoom: true,
@@ -135,11 +155,11 @@ const ELEC_PROFILES = {
     rightLabel: '에어메이드 2.0 (정격 462W / TURBO 418W)'
   },
   'w9-food-waste-disposer': {
-    defaultHours: 3,
+    defaultHours: 2,
     leftW: 900,
     leftLabel: '미닉스 MAX 3L (900W 가동 기준)',
     rightW: 650,
-    rightLabel: '쿠쿠 에코웨일 2L (650W · 린클 평균 40W)'
+    rightLabel: '쿠쿠 에코웨일 2L (650W 가동 기준)'
   }
 };
 
@@ -178,6 +198,14 @@ function loadRoom() {
     if (typeof raw.preset === 'string' && (raw.preset === '' || Object.prototype.hasOwnProperty.call(ROOM_PRESETS, raw.preset))) {
       state.preset = raw.preset;
     }
+    const base = ROOM_PRESETS.free;
+    const isCustomPreset = Boolean(state.preset && state.preset !== 'free');
+    state.hasRoomDims = typeof raw.hasRoomDims === 'boolean'
+      ? raw.hasRoomDims
+      : (isCustomPreset || state.maxWidthCm !== base.w || state.maxDepthCm !== base.d || state.maxHeightCm !== base.h);
+    state.hasInstallConfig = typeof raw.hasInstallConfig === 'boolean'
+      ? raw.hasInstallConfig
+      : (isCustomPreset || state.housing !== base.housing || state.plumbing !== base.plumbing);
     state.hasSavedRoom = true;
   } catch {}
 }
@@ -223,7 +251,9 @@ function saveRoom() {
         housing: state.housing,
         plumbing: state.plumbing,
         budgetWan: state.budgetWan,
-        preset: state.preset
+        preset: state.preset,
+        hasRoomDims: state.hasRoomDims,
+        hasInstallConfig: state.hasInstallConfig
       })
     );
     return true;
@@ -260,11 +290,15 @@ function renderReturnResumeBar() {
   if (state.hasSavedRoom) {
     const housingLabel = state.housing === 'owner' ? '자가' : '전월세';
     const plumbingLabel = state.plumbing === 'none' ? '수전 없음' : `수전 ${state.plumbing}m 이내`;
-    const fitOkCount = APP_DATA
-      ? APP_DATA.products.filter((p) => evaluateFit(p).level === 'ok').length
-      : null;
-    const fitCountPart = fitOkCount !== null ? ` · 맞는 가전 ${fitOkCount}종` : '';
-    parts.push(`치수 ${state.maxWidthCm}×${state.maxDepthCm}×${state.maxHeightCm}cm (${housingLabel} · ${plumbingLabel} · 예산 ${state.budgetWan}만 원)${fitCountPart}`);
+    if (hasRoomDimensions()) {
+      const fitOkCount = APP_DATA
+        ? APP_DATA.products.filter((p) => evaluateFit(p).level === 'ok').length
+        : null;
+      const fitCountPart = fitOkCount !== null ? ` · 맞는 가전 ${fitOkCount}종` : '';
+      parts.push(`치수 ${state.maxWidthCm}×${state.maxDepthCm}×${state.maxHeightCm}cm (${housingLabel} · ${plumbingLabel} · 예산 ${state.budgetWan}만 원)${fitCountPart}`);
+    } else {
+      parts.push(`예시 공간 기준(치수 입력 전 · ${housingLabel} · ${plumbingLabel} · 예산 ${state.budgetWan}만 원)`);
+    }
   }
   if (state.favIds.size > 0) parts.push(`찜 ${state.favIds.size}종`);
   if (state.bundleIds.size > 0) parts.push(`패키지 ${state.bundleIds.size}종`);
@@ -288,9 +322,21 @@ function renderReturnResumeBar() {
   }
 }
 
+function hasRoomDimensions() {
+  return Boolean(state.hasRoomDims || state.hasUrlDims);
+}
+
+function hasInstallConditions() {
+  return Boolean(state.hasInstallConfig || state.hasUrlInstall);
+}
+
 function clearSavedState() {
   const prevSnapshot = {
     hasSavedRoom: state.hasSavedRoom,
+    hasRoomDims: state.hasRoomDims,
+    hasUrlDims: state.hasUrlDims,
+    hasInstallConfig: state.hasInstallConfig,
+    hasUrlInstall: state.hasUrlInstall,
     preset: state.preset,
     cat: state.cat,
     maxWidthCm: state.maxWidthCm,
@@ -307,7 +353,12 @@ function clearSavedState() {
   state.favIds.clear();
   state.bundleIds.clear();
   state.favOnly = false;
+  state.sortMode = 'fit';
   state.hasSavedRoom = false;
+  state.hasRoomDims = false;
+  state.hasUrlDims = false;
+  state.hasInstallConfig = false;
+  state.hasUrlInstall = false;
   state.preset = 'free';
   state.cat = base.cat;
   state.maxWidthCm = base.w;
@@ -335,7 +386,7 @@ function clearSavedState() {
     onAction: () => {
       prevSnapshot.favIds.forEach((id) => state.favIds.add(id));
       prevSnapshot.bundleIds.forEach((id) => state.bundleIds.add(id));
-      if (prevSnapshot.hasSavedRoom) {
+      if (prevSnapshot.hasSavedRoom || prevSnapshot.hasUrlDims || prevSnapshot.hasUrlInstall) {
         state.preset = prevSnapshot.preset;
         state.cat = prevSnapshot.cat;
         state.maxWidthCm = prevSnapshot.maxWidthCm;
@@ -344,7 +395,11 @@ function clearSavedState() {
         state.housing = prevSnapshot.housing;
         state.plumbing = prevSnapshot.plumbing;
         state.budgetWan = prevSnapshot.budgetWan;
-        saveRoom();
+        state.hasRoomDims = prevSnapshot.hasRoomDims;
+        state.hasUrlDims = prevSnapshot.hasUrlDims;
+        state.hasInstallConfig = prevSnapshot.hasInstallConfig;
+        state.hasUrlInstall = prevSnapshot.hasUrlInstall;
+        if (prevSnapshot.hasSavedRoom) saveRoom();
       }
       if (state.favIds.size > 0) saveFavs();
       if (state.bundleIds.size > 0) {
@@ -416,7 +471,9 @@ function renderFavModeBanner(visibleCount = null) {
     if (shownCount < totalFavs) {
       sub.textContent = `찜한 ${totalFavs}종 중 현재 필터에 맞는 ${shownCount}종을 표시하고 있습니다.`;
     } else {
-      sub.textContent = `내 집 치수(${state.maxWidthCm}×${state.maxDepthCm}×${state.maxHeightCm}cm) 기준으로 찜한 ${totalFavs}종을 비교 중입니다.`;
+      sub.textContent = hasRoomDimensions()
+        ? `내 집 치수(${state.maxWidthCm}×${state.maxDepthCm}×${state.maxHeightCm}cm) 기준으로 찜한 ${totalFavs}종을 비교 중입니다.`
+        : `예시 공간(${state.maxWidthCm}×${state.maxDepthCm}×${state.maxHeightCm}cm · 우리 집 치수 입력 전) 기준으로 찜한 ${totalFavs}종을 비교 중입니다.`;
     }
   }
   if (batchBtn) {
@@ -432,6 +489,7 @@ function renderFavModeBanner(visibleCount = null) {
 
 function enterFavMode() {
   state.favOnly = true;
+  state.sortMode = 'fit';
   state.cat = 'all';
   state.search = '';
   state.visibleCount = 8;
@@ -459,6 +517,7 @@ function enterFavMode() {
 
 function exitFavMode(opts = {}) {
   state.favOnly = false;
+  state.sortMode = 'fit';
   state.cat = 'all';
   state.search = '';
   state.visibleCount = 8;
@@ -531,6 +590,7 @@ function updateNavAndDock() {
   if (dock && dockTitle && dockSub) {
     const showDock = picked.length > 0 && state.tab !== 'tab-planner' && !state.dockDismissed;
     dock.classList.toggle('is-visible', showDock);
+    document.body.classList.toggle('dock-visible', showDock);
     if (picked.length > 0) {
       dockTitle.textContent = `패키지 ${picked.length}종 · ${fmtWon(total)}`;
       dockSub.textContent = `정가 대비 ${fmtWon(saved)} 절약 · 찜 ${state.favIds.size}개 저장됨`;
@@ -571,14 +631,14 @@ function applyUrlParams() {
   const validCats = new Set(['all', ...APP_DATA.products.map((p) => p.category)]);
   if (cat && validCats.has(cat)) state.cat = cat;
   const h = qs.get('housing');
-  if (h && ['renter', 'owner'].includes(h)) state.housing = h;
+  if (h && ['renter', 'owner'].includes(h)) { state.housing = h; state.hasUrlInstall = true; }
   const pl = qs.get('plumbing');
-  if (pl && ['none', '1.5', '6.0'].includes(pl)) state.plumbing = pl;
+  if (pl && ['none', '1.5', '6.0'].includes(pl)) { state.plumbing = pl; state.hasUrlInstall = true; }
 
-  if (qs.has('w')) state.maxWidthCm = clampInt(qs.get('w'), 30, 150, state.maxWidthCm);
-  if (qs.has('d')) state.maxDepthCm = clampInt(qs.get('d'), 30, 120, state.maxDepthCm);
-  if (qs.has('h')) state.maxHeightCm = clampInt(qs.get('h'), 25, 220, state.maxHeightCm);
-  if (qs.has('budget')) state.budgetWan = clampInt(qs.get('budget'), 30, 360, state.budgetWan);
+  if (qs.has('w')) { state.maxWidthCm = clampInt(qs.get('w'), 20, 150, state.maxWidthCm); state.hasUrlDims = true; }
+  if (qs.has('d')) { state.maxDepthCm = clampInt(qs.get('d'), 20, 120, state.maxDepthCm); state.hasUrlDims = true; }
+  if (qs.has('h')) { state.maxHeightCm = clampInt(qs.get('h'), 25, 220, state.maxHeightCm); state.hasUrlDims = true; }
+  if (qs.has('budget')) { state.budgetWan = clampInt(qs.get('budget'), 10, 360, state.budgetWan); }
 
   const q = qs.get('q');
   if (q && q.trim()) state.search = q.trim().slice(0, 80);
@@ -633,12 +693,18 @@ function buildShareUrl(tabOverride) {
   const activeTab = tabOverride || state.tab;
   qs.set('tab', activeTab.replace(/^tab-/, ''));
   qs.set('cat', state.cat);
-  qs.set('w', String(state.maxWidthCm));
-  qs.set('d', String(state.maxDepthCm));
-  qs.set('h', String(state.maxHeightCm));
-  qs.set('housing', state.housing);
-  qs.set('plumbing', state.plumbing);
-  qs.set('budget', String(state.budgetWan));
+  if (hasRoomDimensions()) {
+    qs.set('w', String(state.maxWidthCm));
+    qs.set('d', String(state.maxDepthCm));
+    qs.set('h', String(state.maxHeightCm));
+  }
+  if (hasInstallConditions()) {
+    qs.set('housing', state.housing);
+    qs.set('plumbing', state.plumbing);
+  }
+  if (state.budgetWan !== ROOM_PRESETS.free.budget) {
+    qs.set('budget', String(state.budgetWan));
+  }
   if (activeTab === 'tab-scale') {
     qs.set('cmp', state.compareId);
     qs.set('view', state.viewMode);
@@ -690,30 +756,38 @@ function evaluateFit(p) {
   const reasons = [];
   const checks = [];
   let level = 'ok'; // ok | warn | bad
+  const dimsEntered = hasRoomDimensions();
+  const installEntered = hasInstallConditions();
 
   const clearW = state.maxWidthCm * 10 - p.widthMm;
   const clearD = state.maxDepthCm * 10 - p.depthMm;
   const clearH = state.maxHeightCm * 10 - p.heightMm;
+  const dimExceeds = clearW < 0 || clearD < 0 || clearH < 0;
 
   if (p.price > state.budgetWan * 10000) {
     level = 'bad';
     reasons.push(`예산 ${state.budgetWan}만 원 초과 (현재가 ${fmtWon(p.price)})`);
   }
 
-  if (clearW < 0) {
-    level = 'bad';
-    reasons.push(`가로 폭 초과 (제품 ${(p.widthMm / 10).toFixed(1)}cm > 허용 ${state.maxWidthCm}cm, ${clearW}mm)`);
-  }
-  if (clearD < 0) {
-    level = 'bad';
-    reasons.push(`깊이 초과 (제품 ${(p.depthMm / 10).toFixed(1)}cm > 허용 ${state.maxDepthCm}cm, ${clearD}mm)`);
-  }
-  if (clearH < 0) {
-    level = 'bad';
-    reasons.push(`높이 초과 (제품 ${(p.heightMm / 10).toFixed(1)}cm > 허용 ${state.maxHeightCm}cm, ${clearH}mm)`);
+  if (dimsEntered) {
+    if (clearW < 0) {
+      level = 'bad';
+      reasons.push(`가로 폭 초과 (제품 ${(p.widthMm / 10).toFixed(1)}cm > 허용 ${state.maxWidthCm}cm, ${clearW}mm)`);
+    }
+    if (clearD < 0) {
+      level = 'bad';
+      reasons.push(`깊이 초과 (제품 ${(p.depthMm / 10).toFixed(1)}cm > 허용 ${state.maxDepthCm}cm, ${clearD}mm)`);
+    }
+    if (clearH < 0) {
+      level = 'bad';
+      reasons.push(`높이 초과 (제품 ${(p.heightMm / 10).toFixed(1)}cm > 허용 ${state.maxHeightCm}cm, ${clearH}mm)`);
+    }
+  } else if (dimExceeds) {
+    if (level === 'ok') level = 'warn';
+    checks.push(`우리 집 치수 입력 전 · 규격 ${(p.widthMm / 10).toFixed(1)}×${(p.depthMm / 10).toFixed(1)}×${(p.heightMm / 10).toFixed(1)}cm 설치 공간 확인 필요`);
   }
 
-  if (level !== 'bad') {
+  if (level !== 'bad' && dimsEntered) {
     if (clearW >= 0 && clearW < 10 && (p.category === 'dishwasher' || p.category === 'kimchi')) {
       level = 'warn';
       checks.push(`좌우 여유 ${clearW}mm로 매우 빡빡함 (걸레받이/몰딩 확인)`);
@@ -729,15 +803,20 @@ function evaluateFit(p) {
   }
 
   if (p.category === 'robot' && p.requiresDrilling) {
-    if (state.housing === 'renter') {
-      level = 'bad';
-      reasons.push('전월세·타공 불가 환경에서는 직배수 시공이 어렵습니다');
-    } else if (state.plumbing === 'none') {
-      level = 'bad';
-      reasons.push('수전·배수관이 없는 위치에는 직배수형을 설치할 수 없습니다');
-    } else if (state.plumbing === '6.0' && p.plumbingMaxM && p.plumbingMaxM < 6.0) {
+    if (installEntered) {
+      if (state.housing === 'renter') {
+        level = 'bad';
+        reasons.push('전월세·타공 불가 환경에서는 직배수 시공이 어렵습니다');
+      } else if (state.plumbing === 'none') {
+        level = 'bad';
+        reasons.push('수전·배수관이 없는 위치에는 직배수형을 설치할 수 없습니다');
+      } else if (state.plumbing === '6.0' && p.plumbingMaxM && p.plumbingMaxM < 6.0) {
+        if (level === 'ok') level = 'warn';
+        checks.push(`수전 권장 거리(${p.plumbingMaxM}m 이내) 초과 가능 · 호스 위치 확인`);
+      }
+    } else {
       if (level === 'ok') level = 'warn';
-      checks.push(`수전 권장 거리(${p.plumbingMaxM}m 이내) 초과 가능 · 호스 위치 확인`);
+      checks.push('우리 집 주거·수전 조건 입력 전 · 직배수 타공·수전 거리 확인 필요');
     }
   }
 
@@ -746,13 +825,37 @@ function evaluateFit(p) {
   }
 
   if (reasons.length === 0) {
-    const dimMargin = `폭 +${clearW}mm · 깊이 +${clearD}mm · 높이 +${clearH}mm 여유`;
-    if (checks.length > 0) reasons.push(`${dimMargin} (${checks.join(' / ')})`);
-    else reasons.push(`설치 적합 · ${dimMargin}`);
+    if (dimExceeds) {
+      reasons.push(checks.join(' / '));
+    } else {
+      const dimMargin = `폭 +${clearW}mm · 깊이 +${clearD}mm · 높이 +${clearH}mm 여유`;
+      if (!dimsEntered) {
+        const exampleBase = `예시 공간(${state.maxWidthCm}×${state.maxDepthCm}×${state.maxHeightCm}cm) 기준 · ${dimMargin} (우리 집 치수 입력 전)`;
+        if (checks.length > 0) reasons.push(`${exampleBase} (${checks.join(' / ')})`);
+        else reasons.push(exampleBase);
+      } else if (checks.length > 0) {
+        reasons.push(`${dimMargin} (${checks.join(' / ')})`);
+      } else {
+        reasons.push(`설치 적합 · ${dimMargin}`);
+      }
+    }
   }
 
-  const label = level === 'ok' ? '설치 적합' : level === 'warn' ? '조건 확인 필요' : '조건 부적합';
+  const label = level === 'ok'
+    ? (dimsEntered ? '설치 적합' : '예시 공간 기준')
+    : level === 'warn' ? '조건 확인 필요' : '조건 부적합';
   return { level, label, reason: reasons.join(' · '), clearW, clearD, clearH };
+}
+
+function syncOverlayRoomLabel() {
+  const dimEl = document.getElementById('overlayRoomDimLabel');
+  if (dimEl) dimEl.textContent = `${state.maxWidthCm}×${state.maxDepthCm}×${state.maxHeightCm}cm`;
+  const prefixEl = document.getElementById('overlayRoomLabelPrefix');
+  if (prefixEl) {
+    prefixEl.textContent = hasRoomDimensions()
+      ? '내 공간 경계선 겹쳐보기'
+      : '예시 공간(입력 전) 경계선 겹쳐보기';
+  }
 }
 
 function syncControlsFromState() {
@@ -768,7 +871,7 @@ function syncControlsFromState() {
   document.getElementById('plumbingDist').value = state.plumbing;
   document.querySelectorAll('#catChips .chip').forEach((x) => x.classList.toggle('active', x.getAttribute('data-cat') === state.cat));
   document.querySelectorAll('#presetChips .chip').forEach((x) => x.classList.toggle('active', x.getAttribute('data-preset') === state.preset));
-  document.getElementById('overlayRoomDimLabel').textContent = `${state.maxWidthCm}×${state.maxDepthCm}×${state.maxHeightCm}cm`;
+  syncOverlayRoomLabel();
   const sInputSync = document.getElementById('globalSearchInput');
   if (sInputSync && sInputSync.value !== state.search) sInputSync.value = state.search;
   document.getElementById('clearSearchBtn')?.classList.toggle('show', state.search.trim().length > 0);
@@ -815,6 +918,7 @@ let suggestActiveIndex = -1;
 let suggestItems = [];
 let lastRenderedSuggestQuery = null;
 let emptySuggestTimer = null;
+let searchDebounce = null;
 
 function closeSearchSuggest() {
   clearTimeout(emptySuggestTimer);
@@ -845,6 +949,7 @@ function clearSearchQueryParam() {
 function renderFitCards() {
   if (!APP_DATA) return 0;
   const wrap = document.getElementById('fitResults');
+  if (wrap) wrap.setAttribute('data-sort-mode', state.sortMode);
   const items = APP_DATA.products
     .filter((p) => state.cat === 'all' || p.category === state.cat)
     .filter((p) => !state.favOnly || state.favIds.has(p.id))
@@ -852,6 +957,9 @@ function renderFitCards() {
     .map((p) => ({ p, fit: evaluateFit(p) }))
     .sort((a, b) => {
       const rank = { ok: 0, warn: 1, bad: 2 };
+      if (state.sortMode === 'reviews') {
+        return (Number(b.p.reviews) || 0) - (Number(a.p.reviews) || 0) || rank[a.fit.level] - rank[b.fit.level];
+      }
       return rank[a.fit.level] - rank[b.fit.level] || b.p.reviews - a.p.reviews;
     });
 
@@ -861,11 +969,11 @@ function renderFitCards() {
   const cWarn = items.filter((x) => x.fit.level === 'warn').length;
   const cBad = items.filter((x) => x.fit.level === 'bad').length;
   document.getElementById('fitSummaryCounts').innerHTML = `
-    <span class="status-pill pill-ok">설치 적합 ${cOk}</span>
+    <span class="status-pill pill-ok">${hasRoomDimensions() ? '설치 적합' : '예시 기준 적합'} ${cOk}</span>
     <span class="status-pill pill-warn">조건 확인 ${cWarn}</span>
     <span class="status-pill pill-bad">부적합 ${cBad}</span>
   `;
-  document.getElementById('overlayRoomDimLabel').textContent = `${state.maxWidthCm}×${state.maxDepthCm}×${state.maxHeightCm}cm`;
+  syncOverlayRoomLabel();
 
   if (items.length === 0) {
     const lmEmpty = document.getElementById('fitLoadMore');
@@ -916,6 +1024,7 @@ function renderFitCards() {
     if (rb) rb.addEventListener('click', () => {
       state.search = '';
       state.favOnly = false;
+      state.sortMode = 'fit';
       state.cat = 'all';
       state.visibleCount = 8;
       const inp = document.getElementById('globalSearchInput');
@@ -945,7 +1054,7 @@ function renderFitCards() {
               <div class="cat-tag">${esc(p.categoryLabel)} · ${esc(revText)}</div>
               <h3 class="product-title">${esc(p.name)}</h3>
               ${recallCardLine(p)}
-              <div class="product-brand">${esc(p.brand)} · KC ${esc(p.kc)}</div>
+              <div class="product-brand">${esc(p.brand)} · ${esc(formatKcLabel(p.kc))}</div>
             </div>
             <div style="display:flex; align-items:center; gap:6px;">
               <button class="fav-icon-btn ${isFav ? 'is-fav' : ''}" type="button" data-fav-id="${esc(p.id)}" aria-label="찜하기">${isFav ? '★' : '☆'}</button>
@@ -996,10 +1105,12 @@ function renderFitCards() {
 
   wrap.querySelectorAll('[data-open-cmp]').forEach((btn) => {
     btn.addEventListener('click', () => {
+      state.lastSituationReturnKey = null;
       state.compareId = btn.getAttribute('data-open-cmp');
       explicitViewOverride = false;
+      const nextCmp = APP_DATA && APP_DATA.comparisons.find((c) => c.id === state.compareId);
+      if (nextCmp && nextCmp.defaultView) state.viewMode = nextCmp.defaultView;
       switchTab('tab-scale');
-      renderScaleComparator();
       scrollToElement(document.getElementById('tab-scale'), 10);
     });
   });
@@ -1137,21 +1248,24 @@ function renderScaleComparator() {
       ? `깊이 차: ${(primaryDiffMm / 10).toFixed(1)}cm (${primaryDiffMm}mm)`
       : `높이 차: ${(primaryDiffMm / 10).toFixed(1)}cm (${primaryDiffMm}mm)`;
 
+  syncOverlayRoomLabel();
   let roomOverlaySvg = '';
   if (state.overlayRoom) {
+    const dimsEntered = hasRoomDimensions();
     const rwPx = Math.round(room.w * scale);
     const rhPx = Math.round(room.h * scale);
     const drawRoomBox = (x, modelW, modelH, wAxisName, hAxisName) => {
       const fits = modelW <= room.w && modelH <= room.h;
-      const stroke = fits ? '#059669' : '#dc2626';
+      const stroke = dimsEntered ? (fits ? '#059669' : '#dc2626') : '#6b655c';
       const wDiff = room.w - modelW;
       const hDiff = room.h - modelH;
-      const badge = fits
+      const rawBadge = fits
         ? `여유 ${wDiff >= 0 ? '+' : ''}${wDiff}×${hDiff >= 0 ? '+' : ''}${hDiff}mm`
         : `초과 ${wDiff < 0 ? `${wAxisName} ${wDiff}mm` : ''} ${hDiff < 0 ? `${hAxisName} ${hDiff}mm` : ''}`.trim();
+      const badge = dimsEntered ? rawBadge : `예시 기준 ${rawBadge}`;
       return `
         <rect x="${x - 4}" y="${floorY - rhPx}" width="${rwPx + 8}" height="${rhPx}" fill="none" stroke="${stroke}" stroke-dasharray="6,4" stroke-width="2" rx="4"/>
-        <text x="${x + rwPx / 2}" y="${floorY + 38}" text-anchor="middle" font-size="11.5" font-weight="800" fill="${stroke}">${esc(badge)}</text>
+        <text class="scale-room-badge" data-room-basis="${dimsEntered ? 'user' : 'example'}" x="${x + rwPx / 2}" y="${floorY + 38}" text-anchor="middle" font-size="11.5" font-weight="800" fill="${stroke}">${esc(badge)}</text>
       `;
     };
     roomOverlaySvg = drawRoomBox(lX, ld.w, ld.h, ld.wLabel, ld.hLabel) + drawRoomBox(rX, rd.w, rd.h, rd.wLabel, rd.hLabel);
@@ -1301,8 +1415,13 @@ function renderPlannerSummary() {
     riskBox.className = 'risk-summary-box';
     riskBox.innerHTML = '<strong>품목을 선택하면 현재 집 치수 기준 설치 리스크를 자동 계산합니다.</strong>';
   } else if (risks.length === 0) {
-    riskBox.className = 'risk-summary-box clean';
-    riskBox.innerHTML = `<strong>감지된 치수·타공 리스크 0건</strong> (${state.maxWidthCm}×${state.maxDepthCm}×${state.maxHeightCm}cm 기준)`;
+    if (!hasRoomDimensions()) {
+      riskBox.className = 'risk-summary-box';
+      riskBox.innerHTML = `<strong>예시 공간 기준(우리 집 치수 입력 전)</strong> · 예시 치수(${state.maxWidthCm}×${state.maxDepthCm}×${state.maxHeightCm}cm) 기준 리스크 미감지 · 정확한 설치 판정은 우리 집 치수를 입력해 주세요.`;
+    } else {
+      riskBox.className = 'risk-summary-box clean';
+      riskBox.innerHTML = `<strong>감지된 치수·타공 리스크 0건</strong> (${state.maxWidthCm}×${state.maxDepthCm}×${state.maxHeightCm}cm 기준)`;
+    }
   } else {
     riskBox.className = 'risk-summary-box has-risk';
     riskBox.innerHTML = `<strong>설치 전 반드시 점검할 항목 (${risks.length}건)</strong><ul>${risks.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>`;
@@ -1398,7 +1517,7 @@ function renderPrintReport() {
     const f = evaluateFit(p);
     return `
       <tr>
-        <td><strong>${esc(p.name)}</strong><br><small>${esc(p.brand)} · KC ${esc(p.kc)}</small></td>
+        <td><strong>${esc(p.name)}</strong><br><small>${esc(p.brand)} · ${esc(formatKcLabel(p.kc))}</small></td>
         <td>${p.widthMm}×${p.depthMm}×${p.heightMm} mm</td>
         <td>${fmtWon(p.price)}</td>
         <td><strong>${esc(f.label)}</strong><br><small>${esc(f.reason)}</small></td>
@@ -1413,7 +1532,7 @@ function renderPrintReport() {
       <div>기준일: ${esc(APP_DATA.meta.updatedAt)} | 크리에이터 샵: ${esc(APP_DATA.meta.creatorShopUrl)}</div>
     </div>
     <div class="print-box">
-      <strong>우리 집 입력 조건:</strong>
+      <strong>${hasRoomDimensions() ? '우리 집 입력 조건:' : '예시 공간(입력 전):'}</strong>
       가로 ${state.maxWidthCm}cm × 깊이 ${state.maxDepthCm}cm × 높이 ${state.maxHeightCm}cm |
       주거: ${state.housing === 'owner' ? '자가(타공 검토 가능)' : '전월세(타공 불가)'} |
       수전 거리: ${state.plumbing === 'none' ? '없음' : state.plumbing + 'm 이내'} |
@@ -1526,6 +1645,7 @@ function wireEvents() {
     const hadChanges = Boolean(
       state.search.trim() ||
       state.favOnly ||
+      state.sortMode !== 'fit' ||
       state.cat !== 'all' ||
       state.tab !== 'tab-fit' ||
       window.location.search ||
@@ -1537,6 +1657,7 @@ function wireEvents() {
     });
     state.search = '';
     state.favOnly = false;
+    state.sortMode = 'fit';
     state.cat = 'all';
     state.visibleCount = 8;
     const searchEl = document.getElementById('globalSearchInput');
@@ -1562,7 +1683,10 @@ function wireEvents() {
   });
 
   const tabButtons = Array.from(document.querySelectorAll('nav.tabs .tab-btn'));
-  tabButtons.forEach((b) => b.addEventListener('click', () => switchTab(b.getAttribute('data-tab'))));
+  tabButtons.forEach((b) => b.addEventListener('click', () => {
+    state.lastSituationReturnKey = null;
+    switchTab(b.getAttribute('data-tab'));
+  }));
   document.querySelector('nav.tabs')?.addEventListener('keydown', (e) => {
     if (!tabButtons.length) return;
     const curIdx = tabButtons.indexOf(e.target.closest('.tab-btn'));
@@ -1575,15 +1699,20 @@ function wireEvents() {
     if (nextIdx < 0) return;
     e.preventDefault();
     const nextTab = tabButtons[nextIdx].getAttribute('data-tab');
-    if (nextTab) switchTab(nextTab, { focusTab: true });
+    if (nextTab) {
+      state.lastSituationReturnKey = null;
+      switchTab(nextTab, { focusTab: true });
+    }
   });
   window.addEventListener('popstate', () => {
+    state.lastSituationReturnKey = null;
     const nextTab = resolveTabFromSearch(window.location.search);
     switchTab(nextTab, { syncUrl: false });
   });
   window.addEventListener('resize', syncStickyOffsets);
   document.querySelectorAll('[data-jump]').forEach((b) => b.addEventListener('click', () => {
     const targetTab = b.getAttribute('data-jump');
+    state.lastSituationReturnKey = null;
     closeOpenDialogs();
     closeSearchSuggest();
     switchTab(targetTab);
@@ -1594,6 +1723,7 @@ function wireEvents() {
   }));
 
   document.querySelectorAll('#catChips .chip').forEach((c) => c.addEventListener('click', () => {
+    state.sortMode = 'fit';
     state.cat = c.getAttribute('data-cat');
     state.visibleCount = 8;
     document.querySelectorAll('#catChips .chip').forEach((x) => x.classList.toggle('active', x === c));
@@ -1604,6 +1734,7 @@ function wireEvents() {
     const key = c.getAttribute('data-preset');
     const p = ROOM_PRESETS[key];
     if (!p) return;
+    state.sortMode = 'fit';
     state.preset = key;
     state.cat = p.cat;
     state.visibleCount = 8;
@@ -1613,6 +1744,11 @@ function wireEvents() {
     state.housing = p.housing;
     state.plumbing = p.plumbing;
     state.budgetWan = p.budget;
+    const isCustomPreset = key !== 'free';
+    state.hasRoomDims = isCustomPreset;
+    state.hasInstallConfig = isCustomPreset;
+    state.hasUrlDims = false;
+    state.hasUrlInstall = false;
     saveRoom();
     syncControlsFromState();
     renderWinterStrip();
@@ -1634,6 +1770,7 @@ function wireEvents() {
   });
 
   const onRoomChange = (batched = false) => {
+    state.sortMode = 'fit';
     state.preset = '';
     document.querySelectorAll('#presetChips .chip').forEach((x) => x.classList.remove('active'));
     saveRoom();
@@ -1644,20 +1781,23 @@ function wireEvents() {
     }
   };
 
-  document.getElementById('housingType').addEventListener('change', (e) => { state.housing = e.target.value; onRoomChange(false); });
-  document.getElementById('plumbingDist').addEventListener('change', (e) => { state.plumbing = e.target.value; onRoomChange(false); });
+  document.getElementById('housingType').addEventListener('change', (e) => { state.housing = e.target.value; state.hasInstallConfig = true; onRoomChange(false); });
+  document.getElementById('plumbingDist').addEventListener('change', (e) => { state.plumbing = e.target.value; state.hasInstallConfig = true; onRoomChange(false); });
   document.getElementById('maxWidthRange').addEventListener('input', (e) => {
     state.maxWidthCm = Number(e.target.value);
+    state.hasRoomDims = true;
     document.getElementById('maxWidthVal').textContent = `${state.maxWidthCm} cm`;
     onRoomChange(true);
   });
   document.getElementById('maxDepthRange').addEventListener('input', (e) => {
     state.maxDepthCm = Number(e.target.value);
+    state.hasRoomDims = true;
     document.getElementById('maxDepthVal').textContent = `${state.maxDepthCm} cm`;
     onRoomChange(true);
   });
   document.getElementById('maxHeightRange').addEventListener('input', (e) => {
     state.maxHeightCm = Number(e.target.value);
+    state.hasRoomDims = true;
     document.getElementById('maxHeightVal').textContent = `${state.maxHeightCm} cm`;
     onRoomChange(true);
   });
@@ -1686,7 +1826,7 @@ function wireEvents() {
     const total = picked.reduce((a, b) => a + b.price, 0);
     const lines = [
       `[사기 전 노트(Picknote) 가전 패키지 실측 체크리스트 · ${APP_DATA.meta.updatedAt}]`,
-      `입력 공간: 가로 ${state.maxWidthCm}cm × 깊이 ${state.maxDepthCm}cm × 높이 ${state.maxHeightCm}cm`,
+      `${hasRoomDimensions() ? '입력 공간' : '예시 공간(입력 전)'}: 가로 ${state.maxWidthCm}cm × 깊이 ${state.maxDepthCm}cm × 높이 ${state.maxHeightCm}cm`,
       `합산 공식 스토어가: ${fmtWon(total)} (${picked.length}종)`,
       ...picked.map((p) => `- ${p.name} (${fmtWon(p.price)}) | ${p.widthMm}×${p.depthMm}×${p.heightMm}mm | ${p.installNote} | ${p.recall ? `${recallLabel(p)} | ` : ''}${p.url}`),
       `크리에이터 샵 모음: ${APP_DATA.meta.creatorShopUrl}`
@@ -1730,6 +1870,7 @@ function wireEvents() {
   const submitSearchToGrid = () => {
     if (!sInput) return;
     closeSearchSuggest();
+    state.sortMode = 'fit';
     state.search = sInput.value;
     state.visibleCount = 8;
     const q = state.search.trim();
@@ -1817,7 +1958,6 @@ function wireEvents() {
   };
 
   let suppressNextFocusSuggest = false;
-  let searchDebounce = null;
 
   if (sBox) {
     sBox.addEventListener('mousedown', (e) => {
@@ -1876,6 +2016,7 @@ function wireEvents() {
     if (!sInput) return;
     const allowComposingEmpty = Boolean(opts && opts.allowComposingEmpty);
     const composing = Boolean(opts && opts.composing !== undefined ? opts.composing : isImeComposing);
+    state.sortMode = 'fit';
     state.search = sInput.value;
     state.visibleCount = 8;
     const trimmed = state.search.trim();
@@ -2024,6 +2165,7 @@ function wireEvents() {
   if (sClear) {
     sClear.addEventListener('click', () => {
       clearTimeout(searchDebounce);
+      state.sortMode = 'fit';
       state.search = '';
       state.visibleCount = 8;
       if (sInput) sInput.value = '';
@@ -2102,6 +2244,10 @@ function wireEvents() {
     if (!e.key || e.key === STORAGE_KEYS.room) {
       const base = ROOM_PRESETS.free;
       state.hasSavedRoom = false;
+      state.hasRoomDims = false;
+      state.hasInstallConfig = false;
+      state.hasUrlDims = false;
+      state.hasUrlInstall = false;
       state.preset = 'free';
       state.maxWidthCm = base.w;
       state.maxDepthCm = base.d;
@@ -2124,14 +2270,17 @@ function wireEvents() {
       if (p) renderProductModalBody(p);
     }
   });
-  const openPlanner = () => {
+  const openPlanner = (opts = {}) => {
+    if (!opts.fromSituation) {
+      state.lastSituationReturnKey = null;
+    }
     if (state.tab !== 'tab-planner') {
       state.prevTabBeforePlanner = state.tab || 'tab-fit';
     }
     closeOpenDialogs();
     closeSearchSuggest();
     switchTab('tab-planner');
-    scrollToElement(document.getElementById('tab-planner'), 10);
+    scrollToElement(document.querySelector('.tabs-wrap') || document.getElementById('tab-planner'), 10);
     const heading = document.getElementById('plannerHeading');
     if (heading && typeof heading.focus === 'function') {
       heading.focus({ preventScroll: true });
@@ -2154,33 +2303,48 @@ function wireEvents() {
         : '공간 진단 화면으로 돌아왔습니다.'
     );
   };
+  const returnToSituationOrFallback = (fallbackScrollEl, fallbackFocusTarget) => {
+    closeOpenDialogs();
+    closeSearchSuggest();
+    switchTab('tab-fit');
+    const sitKey = state.lastSituationReturnKey;
+    state.lastSituationReturnKey = null;
+    const sitBtn = sitKey
+      ? document.querySelector(`#situationGrid [data-situation="${sitKey}"]`)
+      : null;
+    if (sitBtn) {
+      scrollToElement(sitBtn, 16);
+      sitBtn.focus({ preventScroll: true });
+    } else {
+      scrollToElement(fallbackScrollEl, 10);
+      const target = typeof fallbackFocusTarget === 'function'
+        ? fallbackFocusTarget()
+        : document.querySelector(fallbackFocusTarget);
+      target?.focus({ preventScroll: true });
+    }
+    showToast('공간 진단 화면으로 돌아왔습니다.');
+  };
   document.getElementById('navBundleBtn')?.addEventListener('click', () => {
     if (state.tab === 'tab-planner') closePlannerToPrevious();
     else openPlanner();
   });
-  document.getElementById('dockOpenPlannerBtn')?.addEventListener('click', openPlanner);
+  document.getElementById('dockOpenPlannerBtn')?.addEventListener('click', () => openPlanner());
   document.getElementById('resumeBundleBtn')?.addEventListener('click', () => {
     if (state.tab === 'tab-planner') closePlannerToPrevious();
     else openPlanner();
   });
   document.getElementById('plannerBackToFitBtn')?.addEventListener('click', () => {
-    closeOpenDialogs();
-    closeSearchSuggest();
-    switchTab('tab-fit');
-    scrollToElement(document.getElementById('fitDiagCard'), 10);
-    const fitFocusTarget =
-      document.querySelector('#fitDiagCard #catChips .chip.active') ||
-      document.querySelector('#fitDiagCard button, #fitDiagCard input, #fitDiagCard select');
-    fitFocusTarget?.focus({ preventScroll: true });
-    showToast('공간 진단 화면으로 돌아왔습니다.');
+    returnToSituationOrFallback(
+      document.getElementById('fitDiagCard'),
+      () => document.querySelector('#fitDiagCard #catChips .chip.active') ||
+        document.querySelector('#fitDiagCard button, #fitDiagCard input, #fitDiagCard select')
+    );
   });
   document.getElementById('scaleBackToFitBtn')?.addEventListener('click', () => {
-    closeOpenDialogs();
-    closeSearchSuggest();
-    switchTab('tab-fit');
-    scrollToElement(document.getElementById('winterHotStrip'), 10);
-    document.querySelector('.hot-links [data-jump="tab-scale"]')?.focus({ preventScroll: true });
-    showToast('공간 진단 화면으로 돌아왔습니다.');
+    returnToSituationOrFallback(
+      document.getElementById('winterHotStrip'),
+      '.hot-links [data-jump="tab-scale"]'
+    );
   });
   document.getElementById('plannerClearBtn')?.addEventListener('click', () => {
     if (state.bundleIds.size === 0) return;
@@ -2219,6 +2383,7 @@ function wireEvents() {
   document.getElementById('resumeFitBtn')?.addEventListener('click', () => {
     closeOpenDialogs();
     closeSearchSuggest();
+    state.sortMode = 'fit';
     state.favOnly = false;
     switchTab('tab-fit');
     updateNavAndDock();
@@ -2228,7 +2393,11 @@ function wireEvents() {
       document.querySelector('#fitDiagCard #catChips .chip.active') ||
       document.querySelector('#fitDiagCard button, #fitDiagCard input, #fitDiagCard select');
     fitFocusTarget?.focus({ preventScroll: true });
-    showToast(`저장된 내 집 조건(${state.maxWidthCm}×${state.maxDepthCm}×${state.maxHeightCm}cm)으로 공간 진단을 이어 봅니다.`);
+    showToast(
+      hasRoomDimensions()
+        ? `저장된 내 집 조건(${state.maxWidthCm}×${state.maxDepthCm}×${state.maxHeightCm}cm)으로 공간 진단을 이어 봅니다.`
+        : `예시 공간 기준(우리 집 치수 입력 전 · 예산 ${state.budgetWan}만 원)으로 공간 진단을 이어 봅니다.`
+    );
   });
   document.getElementById('resumeFavBtn')?.addEventListener('click', () => {
     closeOpenDialogs();
@@ -2251,48 +2420,120 @@ function wireEvents() {
 
   document.querySelectorAll('[data-metric-jump]').forEach((btn) => {
     btn.addEventListener('click', () => {
+      if (!APP_DATA) return;
       const kind = btn.getAttribute('data-metric-jump');
+      clearTimeout(searchDebounce);
+      searchDebounce = null;
+      closeOpenDialogs();
+      closeSearchSuggest();
+      const resetSearchControls = () => {
+        state.search = '';
+        const sEl = document.getElementById('globalSearchInput');
+        if (sEl) sEl.value = '';
+        document.getElementById('clearSearchBtn')?.classList.remove('show');
+        clearSearchQueryParam();
+      };
+      resetSearchControls();
+      const focusFitResults = () => {
+        const fitWrap = document.getElementById('fitResults');
+        const target =
+          fitWrap?.querySelector('a, button, [tabindex]:not([tabindex="-1"])') ||
+          fitWrap;
+        target?.focus({ preventScroll: true });
+      };
       if (kind === 'catalog') {
+        state.sortMode = 'fit';
         state.cat = 'all';
         state.favOnly = false;
-        state.search = '';
         state.visibleCount = 8;
         switchTab('tab-fit');
         syncControlsFromState();
         updateNavAndDock();
         renderFitCards();
-        document.getElementById('fitResults')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        scrollToElement(document.getElementById('fitResults'), 10);
+        focusFitResults();
         showToast(`공식 제공고시 대조 ${APP_DATA.products.length}종 전체를 표시합니다.`);
       } else if (kind === 'comparisons') {
+        state.lastSituationReturnKey = null;
+        renderFitCards();
         switchTab('tab-scale');
-        scrollToElement(document.getElementById('tab-scale'), 10);
+        scrollToElement(document.querySelector('.tabs-wrap') || document.getElementById('tab-scale'), 10);
+        document.getElementById('cmpTitle')?.focus({ preventScroll: true });
         showToast(`${APP_DATA.comparisons.length}개 핵심 비교와 3면 규격 CAD 도면을 열었습니다.`);
       } else if (kind === 'reviews') {
+        state.sortMode = 'reviews';
+        state.cat = 'all';
+        state.favOnly = false;
+        state.visibleCount = 8;
         switchTab('tab-fit');
-        document.getElementById('winterHotStrip')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        showToast('기준일 스토어 리뷰 기준 대표 비교 6종으로 이동했습니다.');
+        syncControlsFromState();
+        updateNavAndDock();
+        renderFitCards();
+        scrollToElement(document.getElementById('fitResults'), 10);
+        focusFitResults();
+        const totalReviews = getTotalStoreReviews();
+        showToast(`기준일 집계 스토어 리뷰 ${totalReviews.toLocaleString('ko-KR')}건 기준 리뷰 많은 순으로 정렬했습니다.`);
       }
     });
   });
 
-  const sitMap = {
-    bathroom: { tab: 'tab-scale', cmp: 'w8-bathroom-heater' },
-    humidifier: { tab: 'tab-scale', cmp: 'w7-heated-humidifier' },
-    disposer: { tab: 'tab-scale', cmp: 'w9-food-waste-disposer' },
-    mat: { tab: 'tab-scale', cmp: 'w10-carbon-mat' },
-    kitchen: { tab: 'tab-fit', preset: 'sink-dw' },
-    moving: { tab: 'tab-planner' }
-  };
   document.querySelectorAll('#situationGrid [data-situation]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const cfg = sitMap[btn.getAttribute('data-situation')];
+      const sitKey = btn.getAttribute('data-situation');
+      const cfg = SITUATION_CONFIG[sitKey];
       if (!cfg) return;
-      if (cfg.cmp) {
+      clearTimeout(searchDebounce);
+      searchDebounce = null;
+      closeOpenDialogs();
+      closeSearchSuggest();
+
+      if (cfg.tab === 'tab-planner') {
+        state.lastSituationReturnKey = sitKey;
+        openPlanner({ fromSituation: true });
+        return;
+      }
+
+      if (cfg.tab === 'tab-scale' && cfg.cmp) {
+        state.lastSituationReturnKey = sitKey;
         state.compareId = cfg.cmp;
         explicitViewOverride = false;
+        const cmp = APP_DATA && APP_DATA.comparisons.find((c) => c.id === cfg.cmp);
+        if (cmp && cmp.defaultView) {
+          state.viewMode = cmp.defaultView;
+        }
+        switchTab('tab-scale');
+        scrollToElement(document.querySelector('.tabs-wrap') || document.getElementById('tab-scale'), 10);
+        document.getElementById('cmpTitle')?.focus({ preventScroll: true });
+        return;
       }
+
       if (cfg.preset && ROOM_PRESETS[cfg.preset]) {
+        const prevSnapshot = {
+          hasSavedRoom: state.hasSavedRoom,
+          hasRoomDims: state.hasRoomDims,
+          hasUrlDims: state.hasUrlDims,
+          hasInstallConfig: state.hasInstallConfig,
+          hasUrlInstall: state.hasUrlInstall,
+          preset: state.preset,
+          cat: state.cat,
+          search: state.search,
+          favOnly: state.favOnly,
+          maxWidthCm: state.maxWidthCm,
+          maxDepthCm: state.maxDepthCm,
+          maxHeightCm: state.maxHeightCm,
+          housing: state.housing,
+          plumbing: state.plumbing,
+          budgetWan: state.budgetWan
+        };
         const pr = ROOM_PRESETS[cfg.preset];
+        state.sortMode = 'fit';
+        state.favOnly = false;
+        state.search = '';
+        state.visibleCount = 8;
+        const sEl = document.getElementById('globalSearchInput');
+        if (sEl) sEl.value = '';
+        document.getElementById('clearSearchBtn')?.classList.remove('show');
+        clearSearchQueryParam();
         state.preset = cfg.preset;
         state.cat = pr.cat;
         state.maxWidthCm = pr.w;
@@ -2301,18 +2542,61 @@ function wireEvents() {
         state.housing = pr.housing;
         state.plumbing = pr.plumbing;
         state.budgetWan = pr.budget;
+        state.hasRoomDims = true;
+        state.hasInstallConfig = true;
         saveRoom();
+        if (state.tab !== 'tab-fit') switchTab('tab-fit');
         syncControlsFromState();
+        updateNavAndDock();
         renderWinterStrip();
         renderFitCards();
         renderReturnResumeBar();
-      }
-      if (cfg.tab === 'tab-planner') {
-        openPlanner();
-      } else {
-        switchTab(cfg.tab);
-        if (cfg.tab === 'tab-scale') renderScaleComparator();
-        scrollToElement(cfg.tab === 'tab-scale' ? document.getElementById('tab-scale') : document.querySelector('.tabs-wrap'), 10);
+        const fitWrap = document.getElementById('fitResults');
+        scrollToElement(fitWrap, 10);
+        const fitFocusTarget =
+          fitWrap?.querySelector('a, button, [tabindex]:not([tabindex="-1"])') ||
+          fitWrap;
+        fitFocusTarget?.focus({ preventScroll: true });
+        showToast(`주방 식기세척기 기본 치수(${pr.w}×${pr.d}×${pr.h}cm)를 적용했습니다.`, {
+          actionLabel: '되돌리기',
+          duration: 7000,
+          onAction: () => {
+            state.preset = prevSnapshot.preset;
+            state.cat = prevSnapshot.cat;
+            state.search = prevSnapshot.search;
+            state.favOnly = prevSnapshot.favOnly;
+            state.maxWidthCm = prevSnapshot.maxWidthCm;
+            state.maxDepthCm = prevSnapshot.maxDepthCm;
+            state.maxHeightCm = prevSnapshot.maxHeightCm;
+            state.housing = prevSnapshot.housing;
+            state.plumbing = prevSnapshot.plumbing;
+            state.budgetWan = prevSnapshot.budgetWan;
+            state.hasRoomDims = prevSnapshot.hasRoomDims;
+            state.hasUrlDims = prevSnapshot.hasUrlDims;
+            state.hasInstallConfig = prevSnapshot.hasInstallConfig;
+            state.hasUrlInstall = prevSnapshot.hasUrlInstall;
+            state.visibleCount = 8;
+            if (prevSnapshot.hasSavedRoom) {
+              saveRoom();
+            } else {
+              state.hasSavedRoom = false;
+              try {
+                localStorage.removeItem(STORAGE_KEYS.room);
+              } catch {}
+            }
+            syncControlsFromState();
+            updateNavAndDock();
+            renderWinterStrip();
+            renderFitCards();
+            renderReturnResumeBar();
+            showToast('이전 공간 조건으로 되돌렸습니다.');
+            const returnBtn = document.querySelector(`#situationGrid [data-situation="${sitKey}"]`);
+            if (returnBtn) {
+              scrollToElement(returnBtn, 16);
+              returnBtn.focus({ preventScroll: true });
+            }
+          }
+        });
       }
     });
   });
@@ -2430,7 +2714,7 @@ function renderProductModalBody(p) {
   const icReturn = '<svg class="dialog-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>';
   const icStar = '<svg class="dialog-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
   titleEl.textContent = p.name;
-  subEl.innerHTML = `${esc(p.brand)} · ${esc(p.categoryLabel)} · <span style="white-space:nowrap;">KC ${esc(p.kc)}</span>`;
+  subEl.innerHTML = `${esc(p.brand)} · ${esc(p.categoryLabel)} · <span style="white-space:nowrap;">${esc(formatKcLabel(p.kc))}</span>`;
   body.innerHTML = `
     <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px;">
       <div class="price-row" style="margin:0; gap:6px;">
@@ -2491,6 +2775,7 @@ function renderProductModalBody(p) {
   `;
 
   const syncFromModal = (batched = false) => {
+    state.sortMode = 'fit';
     state.preset = '';
     saveRoom();
     if (batched) {
@@ -2503,21 +2788,25 @@ function renderProductModalBody(p) {
   };
   document.getElementById('mWidthRange')?.addEventListener('input', (e) => {
     state.maxWidthCm = Number(e.target.value);
+    state.hasRoomDims = true;
     document.getElementById('mWidthVal').textContent = `${state.maxWidthCm} cm`;
     syncFromModal(true);
   });
   document.getElementById('mDepthRange')?.addEventListener('input', (e) => {
     state.maxDepthCm = Number(e.target.value);
+    state.hasRoomDims = true;
     document.getElementById('mDepthVal').textContent = `${state.maxDepthCm} cm`;
     syncFromModal(true);
   });
   document.getElementById('mHeightRange')?.addEventListener('input', (e) => {
     state.maxHeightCm = Number(e.target.value);
+    state.hasRoomDims = true;
     document.getElementById('mHeightVal').textContent = `${state.maxHeightCm} cm`;
     syncFromModal(true);
   });
   document.getElementById('mHousingType')?.addEventListener('change', (e) => {
     state.housing = e.target.value;
+    state.hasInstallConfig = true;
     syncFromModal(false);
   });
   document.getElementById('modalFavBtn')?.addEventListener('click', () => {
@@ -2539,11 +2828,12 @@ function renderProductModalBody(p) {
     if (!cmpMatch) return;
     lastDetailTrigger = null;
     lastDetailTriggerSelector = null;
+    state.lastSituationReturnKey = null;
     document.getElementById('detailModal')?.close();
     state.compareId = cmpMatch.id;
     explicitViewOverride = false;
+    if (cmpMatch.defaultView) state.viewMode = cmpMatch.defaultView;
     switchTab('tab-scale');
-    renderScaleComparator();
     scrollToElement(document.getElementById('tab-scale'), 10);
     document.getElementById('cmpTitle')?.focus({ preventScroll: true });
   });
@@ -2743,6 +3033,97 @@ function renderHeroCtas() {
   }
 }
 
+function shortBrandName(p) {
+  if (!p) return '';
+  const rawBrand = String(p.brand || '').trim();
+  const firstBrandToken = rawBrand.split(/\s+/)[0] || '';
+  const isDistributor = /코퍼레이션|유통|상사|커머스|트레이딩/.test(firstBrandToken);
+  const rawNameToken = String(p.name || '').trim().split(/\s+/)[0] || '';
+  const token = (!firstBrandToken || isDistributor) ? rawNameToken : firstBrandToken;
+  return token.replace(/(전자|전기|코리아|홈|생활가전)$/, '') || token;
+}
+
+function syncSituationGridFromData() {
+  if (!APP_DATA) return;
+  const prodById = new Map((APP_DATA.products || []).map((p) => [p.id, p]));
+  const cmpById = new Map((APP_DATA.comparisons || []).map((c) => [c.id, c]));
+  document.querySelectorAll('#situationGrid [data-situation]').forEach((btn) => {
+    const key = btn.getAttribute('data-situation');
+    const cfg = SITUATION_CONFIG[key];
+    if (!cfg || !cfg.cmp) return;
+    const cmp = cmpById.get(cfg.cmp);
+    if (!cmp) return;
+    const ids = [cmp.leftId, cmp.rightId, ...(Array.isArray(cmp.altIds) ? cmp.altIds : [])];
+    const items = ids
+      .map((id) => prodById.get(id))
+      .filter((p) => Boolean(p) && !p.recall);
+    if (!items.length) return;
+    const subEl = btn.querySelector('.sit-sub') || btn.querySelector('span:last-of-type');
+    if (!subEl) return;
+    if (cfg.subMode === 'price-vs' && items.length >= 2) {
+      const pair = items.slice(0, 2).sort((a, b) => Number(a.price) - Number(b.price));
+      subEl.textContent = `${shortBrandName(pair[0])} ${formatManFromWon(pair[0].price)} vs ${shortBrandName(pair[1])} ${formatManFromWon(pair[1].price)}`;
+    } else if (cfg.subMode === 'vs-suffix' && items.length >= 2) {
+      subEl.textContent = `${shortBrandName(items[0])} vs ${shortBrandName(items[1])} ${cfg.suffix || ''}`.trim();
+    } else if (cfg.subMode === 'list-count') {
+      const names = items.slice(0, 3).map(shortBrandName).filter(Boolean);
+      subEl.textContent = `${names.join('·')} ${items.length}종`;
+    }
+  });
+}
+
+function getTotalStoreReviews() {
+  if (!APP_DATA || !Array.isArray(APP_DATA.products)) return 0;
+  return APP_DATA.products.reduce((acc, p) => acc + Math.max(0, Math.round(Number(p.reviews) || 0)), 0);
+}
+
+function formatReviewsCompact(total) {
+  const n = Math.max(0, Math.round(Number(total) || 0));
+  if (n >= 10000) {
+    const manFloor = Math.floor(n / 1000) / 10;
+    return `${manFloor.toFixed(1)}만+`;
+  }
+  return `${n.toLocaleString('ko-KR')}건`;
+}
+
+function syncHeroMetricsFromData() {
+  if (!APP_DATA) return;
+  const products = Array.isArray(APP_DATA.products) ? APP_DATA.products : [];
+  const comparisons = Array.isArray(APP_DATA.comparisons) ? APP_DATA.comparisons : [];
+  const totalReviews = getTotalStoreReviews();
+  const reviewedCount = products.filter((p) => (Number(p.reviews) || 0) > 0).length;
+  const compactReviews = formatReviewsCompact(totalReviews);
+
+  document.querySelectorAll('[data-count="products"]').forEach((el) => {
+    el.textContent = String(products.length);
+  });
+  document.querySelectorAll('[data-count="comparisons"]').forEach((el) => {
+    el.textContent = String(comparisons.length);
+  });
+  document.querySelectorAll('[data-count="reviews"]').forEach((el) => {
+    el.textContent = compactReviews;
+  });
+
+  const catalogBtn = document.querySelector('[data-metric-jump="catalog"]');
+  if (catalogBtn) {
+    catalogBtn.setAttribute('data-count-value', String(products.length));
+    catalogBtn.setAttribute('aria-label', `공식 스토어 고시 대조 ${products.length}종 전체 목록으로 이동`);
+  }
+  const cmpBtn = document.querySelector('[data-metric-jump="comparisons"]');
+  if (cmpBtn) {
+    cmpBtn.setAttribute('data-count-value', String(comparisons.length));
+    cmpBtn.setAttribute('aria-label', `${comparisons.length}개 핵심 비교와 3면 CAD 도면·차이표로 이동`);
+  }
+  const revBtn = document.querySelector('[data-metric-jump="reviews"]');
+  if (revBtn) {
+    const revStrong = revBtn.querySelector('strong');
+    if (revStrong) revStrong.textContent = compactReviews;
+    revBtn.setAttribute('data-total-reviews', String(totalReviews));
+    revBtn.setAttribute('data-reviewed-count', String(reviewedCount));
+    revBtn.setAttribute('aria-label', `기준일 집계 스토어 리뷰 ${totalReviews.toLocaleString('ko-KR')}건 기준 리뷰 많은 순으로 보기`);
+  }
+}
+
 async function init() {
   loadFavs();
   loadBundle();
@@ -2790,6 +3171,8 @@ async function init() {
     }
   }
   renderHeroCtas();
+  syncSituationGridFromData();
+  syncHeroMetricsFromData();
   wireEvents();
   wireDialogs();
   syncStickyOffsets();
