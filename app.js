@@ -1046,6 +1046,7 @@ function renderFitCards() {
     const isFav = state.favIds.has(p.id);
     const cmpMatch = APP_DATA.comparisons.find((c) => c.leftId === p.id || c.rightId === p.id);
     const freshness = getPriceFreshness(p);
+    const showFitBadge = hasRoomDimensions() || fit.level !== 'ok';
     return `
       <article class="product-card status-${fit.level}">
         <div>
@@ -1058,7 +1059,7 @@ function renderFitCards() {
             </div>
             <div style="display:flex; align-items:center; gap:6px;">
               <button class="fav-icon-btn ${isFav ? 'is-fav' : ''}" type="button" data-fav-id="${esc(p.id)}" aria-label="찜하기">${isFav ? '★' : '☆'}</button>
-              <span class="status-pill pill-${fit.level}">${esc(fit.label)}</span>
+              ${showFitBadge ? `<span class="status-pill pill-${fit.level}">${esc(fit.label)}</span>` : ''}
             </div>
           </div>
 
@@ -2634,6 +2635,7 @@ function renderWinterStrip() {
     const inBun = state.bundleIds.has(p.id);
     const freshness = getPriceFreshness(p);
     const fit = evaluateFit(p);
+    const showFitBadge = hasRoomDimensions() || fit.level !== 'ok';
     const shortName = p.name.split('(')[0].trim();
     return `
       <div class="hot-card">
@@ -2641,7 +2643,7 @@ function renderWinterStrip() {
           <div class="hot-card-top">
             <div class="hot-card-tags">
               <span class="hot-card-tag">${esc(tag)}</span>
-              <span class="status-pill pill-${fit.level} hot-card-fit" data-hot-fit="${fit.level}">${esc(fit.label)}</span>
+              ${showFitBadge ? `<span class="status-pill pill-${fit.level} hot-card-fit" data-hot-fit="${fit.level}">${esc(fit.label)}</span>` : ''}
             </div>
             <button class="fav-icon-btn ${isFav ? 'is-fav' : ''}" type="button" data-hot-fav="${esc(p.id)}" aria-pressed="${isFav ? 'true' : 'false'}" aria-label="${esc(shortName)} ${isFav ? '찜 해제' : '찜하기'}">${isFav ? '★' : '☆'}</button>
           </div>
@@ -2987,9 +2989,9 @@ function renderHeroCtas() {
       anchor.setAttribute('data-total-count', String(totalCount));
       anchor.setAttribute(
         'aria-label',
-        `네이버 크리에이터 샵 새 창으로 열기 (네이버 연결 ${naverCount}종 · 전체 ${totalCount}종)`
+        `네이버 크리에이터 샵 새 창으로 열기 (네이버 연결 ${naverCount}종 모음)`
       );
-      anchor.textContent = `네이버 크리에이터 샵 · ${naverCount}/${totalCount}종 (새 창)\u00A0↗`;
+      anchor.textContent = `네이버 크리에이터 샵 · ${naverCount}종 모음 (새 창)\u00A0↗`;
       return;
     }
 
