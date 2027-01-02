@@ -6,16 +6,72 @@ function formatKcLabel(kc) {
   return /\bkc\b|kc/i.test(text) ? text : `KC ${text}`;
 }
 const PRICE_STALE_DAYS = 14;
+const PRICE_EXPIRED_DAYS = 30;
+const PRICE_EXPIRED_TEXT = '판매처에서 확인';
 const AFFILIATE_REL = 'noopener noreferrer sponsored';
 
 function getPriceFreshness(p, now = new Date()) {
-  const rawDate = (p && p.priceDate) || (APP_DATA && APP_DATA.meta && APP_DATA.meta.updatedAt) || '';
-  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(rawDate).trim());
-  if (!m) return { dateStr: '', ageDays: null, isStale: false };
+  const rawDate = (p && (p.priceDate || p.priceAsOf)) || (APP_DATA && APP_DATA.meta && APP_DATA.meta.updatedAt) || '';
+  const trimmed = String(rawDate).trim();
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(trimmed);
+  if (!m) return { dateStr: '', ageDays: null, isStale: false, isExpired: true };
   const priceUtc = Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
   const todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
   const ageDays = Math.floor((todayUtc - priceUtc) / 86400000);
-  return { dateStr: rawDate, ageDays, isStale: ageDays > PRICE_STALE_DAYS };
+  const isExpired = ageDays > PRICE_EXPIRED_DAYS;
+  return { dateStr: trimmed, ageDays, isStale: ageDays > PRICE_STALE_DAYS, isExpired };
+}
+
+function expiredDateNotice(info) {
+  return info && info.dateStr ? `기준일 ${info.dateStr} · 변동 가능` : '변동 가능';
+}
+
+function renderExpiredBadge(info, extraClass = '') {
+  const cls = extraClass ? `${extraClass} stale-price-badge` : 'stale-price-badge';
+  const ageAttr = info && info.ageDays !== null ? ` data-price-age-days="${info.ageDays}"` : '';
+  return `<span class="${cls}" data-price-stale="true" data-price-expired="true"${ageAttr}>${esc(expiredDateNotice(info))}</span>`;
+}
+
+function sanitizeExpiredText(text, products) {
+  let out = String(text ?? '');
+  const list = Array.isArray(products) ? products : [products];
+  for (const p of list) {
+    if (!p || !getPriceFreshness(p).isExpired) continue;
+    const nums = [p.price, p.originalPrice]
+      .map((n) => Number(n))
+      .filter((n) => Number.isFinite(n) && n > 0);
+    for (const n of nums) {
+      const formatted = fmtWon(n);
+      if (out.includes(`${formatted} · `)) out = out.split(`${formatted} · `).join('');
+      if (out.includes(`${formatted}, `)) out = out.split(`${formatted}, `).join('');
+      if (out.includes(formatted)) out = out.split(formatted).join('판매처 확인');
+      const raw = `${n}원`;
+      if (out.includes(raw)) out = out.split(raw).join('판매처 확인');
+    }
+    if (Number.isFinite(Number(p.discountPct)) && Number(p.discountPct) > 0) {
+      const pct = `-${Number(p.discountPct)}%`;
+      if (out.includes(pct)) out = out.split(pct).join('');
+    }
+  }
+  return out.replace(/\s{2,}/g, ' ').trim();
+}
+
+function summarizeBundlePricing(picked) {
+  const valid = [];
+  const expired = [];
+  for (const p of picked) {
+    if (getPriceFreshness(p).isExpired) expired.push(p);
+    else valid.push(p);
+  }
+  const validTotal = valid.reduce((acc, p) => acc + p.price, 0);
+  const validOrig = valid.reduce((acc, p) => acc + p.originalPrice, 0);
+  const validSaved = Math.max(0, validOrig - validTotal);
+  return {
+    validCount: valid.length,
+    expiredCount: expired.length,
+    validTotal,
+    validSaved
+  };
 }
 
 function recallLabel(p) {
@@ -32,16 +88,22 @@ function withRecallLabel(p, linkHtml) {
 
 function renderStaleBadge(p) {
   const info = getPriceFreshness(p);
+  if (info.isExpired) return renderExpiredBadge(info);
   if (!info.isStale) return '';
   return `<span class="stale-price-badge" data-price-stale="true" data-price-age-days="${info.ageDays}">참고가 · ${info.ageDays}일 경과</span>`;
 }
 
 function productCtaLabel(p) {
-  return getPriceFreshness(p).isStale ? '최신가 확인 ↗' : '공식 스토어 특가 ↗';
+  const info = getPriceFreshness(p);
+  return (info.isStale || info.isExpired) ? '최신가 확인 ↗' : '공식 스토어 특가 ↗';
 }
 
 function compareCtaLabel(p) {
-  return getPriceFreshness(p).isStale
+  const info = getPriceFreshness(p);
+  if (info.isExpired) {
+    return `${p.name} (${PRICE_EXPIRED_TEXT}) · 최신가 확인 ↗`;
+  }
+  return info.isStale
     ? `${p.name} (${fmtWon(p.price)}) · 최신가 확인 ↗`
     : `${p.name} (${fmtWon(p.price)}) ↗`;
 }
@@ -263,6 +325,60 @@ function saveRoom() {
   }
 }
 
+function ensureReturnResumeMetaEl(bar, summary) {
+  let metaEl = document.getElementById('returnResumeMeta');
+  if (metaEl) return metaEl;
+  const host = (summary && summary.parentElement) || bar.querySelector('.return-resume-info') || bar;
+  metaEl = document.createElement('p');
+  metaEl.id = 'returnResumeMeta';
+  metaEl.className = 'return-resume-meta';
+  metaEl.style.margin = '2px 0 0';
+  metaEl.style.fontSize = '12px';
+  metaEl.style.color = 'var(--ink-2)';
+  metaEl.style.lineHeight = '1.45';
+  metaEl.hidden = true;
+  host.appendChild(metaEl);
+  return metaEl;
+}
+
+function buildFavPriceDateNotice() {
+  if (state.favIds.size === 0 || !APP_DATA || !Array.isArray(APP_DATA.products)) return '';
+  const dated = [];
+  state.favIds.forEach((id) => {
+    const prod = APP_DATA.products.find((p) => p.id === id);
+    if (!prod) return;
+    const info = getPriceFreshness(prod);
+    if (info.dateStr && Number.isFinite(info.ageDays)) {
+      dated.push(info);
+    }
+  });
+  if (dated.length === 0) return '';
+  dated.sort((a, b) => b.ageDays - a.ageDays);
+  const oldest = dated[0];
+  if (oldest.isExpired) {
+    return `찜 기준일 ${oldest.dateStr} (${oldest.ageDays}일 경과 · 공식 스토어 최신가 재확인 필요)`;
+  }
+  if (oldest.isStale) {
+    return `찜 기준일 ${oldest.dateStr} (${oldest.ageDays}일 경과 · 공식 스토어 가격 재확인 권장)`;
+  }
+  return `찜 기준일 ${oldest.dateStr} (${Math.max(0, oldest.ageDays)}일 전 확인 · 구매 전 스토어 최신가 재확인)`;
+}
+
+function buildLatestRecentUpdateLine() {
+  const updates = APP_DATA && APP_DATA.meta && Array.isArray(APP_DATA.meta.recentUpdates)
+    ? APP_DATA.meta.recentUpdates
+    : [];
+  for (const item of updates) {
+    if (!item || typeof item !== 'object') continue;
+    const dateStr = String(item.date || '').trim();
+    const text = String(item.summary || '').trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(dateStr) && text) {
+      return `최근 갱신 ${dateStr} · ${text}`;
+    }
+  }
+  return '';
+}
+
 function renderReturnResumeBar() {
   const bar = document.getElementById('returnResumeBar');
   const summary = document.getElementById('returnResumeSummary');
@@ -270,9 +386,12 @@ function renderReturnResumeBar() {
   const favBtn = document.getElementById('resumeFavBtn');
   const bunBtn = document.getElementById('resumeBundleBtn');
   if (!bar || !summary) return;
+  const metaEl = ensureReturnResumeMetaEl(bar, summary);
   const hasAny = state.hasSavedRoom || state.favIds.size > 0 || state.bundleIds.size > 0;
   bar.hidden = !hasAny;
   if (!hasAny) {
+    metaEl.hidden = true;
+    metaEl.textContent = '';
     if (fitBtn) fitBtn.hidden = true;
     if (favBtn) {
       favBtn.hidden = true;
@@ -303,6 +422,22 @@ function renderReturnResumeBar() {
   if (state.favIds.size > 0) parts.push(`찜 ${state.favIds.size}종`);
   if (state.bundleIds.size > 0) parts.push(`패키지 ${state.bundleIds.size}종`);
   summary.textContent = parts.join(' · ');
+
+  const metaLines = [];
+  const favNotice = buildFavPriceDateNotice();
+  if (favNotice) metaLines.push(favNotice);
+  const updateLine = buildLatestRecentUpdateLine();
+  if (updateLine) metaLines.push(updateLine);
+  if (metaLines.length > 0) {
+    metaEl.innerHTML = metaLines
+      .map((line) => `<span style="display:block">${esc(line)}</span>`)
+      .join('');
+    metaEl.hidden = false;
+  } else {
+    metaEl.textContent = '';
+    metaEl.hidden = true;
+  }
+
   if (fitBtn) {
     fitBtn.hidden = !state.hasSavedRoom;
   }
@@ -581,9 +716,7 @@ function updateNavAndDock() {
   renderReturnResumeBar();
   if (!APP_DATA) return;
   const picked = APP_DATA.products.filter((p) => state.bundleIds.has(p.id));
-  const total = picked.reduce((a, b) => a + b.price, 0);
-  const orig = picked.reduce((a, b) => a + b.originalPrice, 0);
-  const saved = Math.max(0, orig - total);
+  const pricing = summarizeBundlePricing(picked);
   const dock = document.getElementById('floatingDock');
   const dockTitle = document.getElementById('dockTitle');
   const dockSub = document.getElementById('dockSub');
@@ -592,8 +725,16 @@ function updateNavAndDock() {
     dock.classList.toggle('is-visible', showDock);
     document.body.classList.toggle('dock-visible', showDock);
     if (picked.length > 0) {
-      dockTitle.textContent = `패키지 ${picked.length}종 · ${fmtWon(total)}`;
-      dockSub.textContent = `정가 대비 ${fmtWon(saved)} 절약 · 찜 ${state.favIds.size}개 저장됨`;
+      if (pricing.expiredCount === 0) {
+        dockTitle.textContent = `패키지 ${picked.length}종 · ${fmtWon(pricing.validTotal)}`;
+        dockSub.textContent = `정가 대비 ${fmtWon(pricing.validSaved)} 절약 · 찜 ${state.favIds.size}개 저장됨`;
+      } else if (pricing.validCount === 0) {
+        dockTitle.textContent = `패키지 ${picked.length}종 · ${PRICE_EXPIRED_TEXT}`;
+        dockSub.textContent = `가격 만료 ${pricing.expiredCount}종 포함 · 찜 ${state.favIds.size}개 저장됨`;
+      } else {
+        dockTitle.textContent = `패키지 ${picked.length}종 · ${fmtWon(pricing.validTotal)} 외 ${pricing.expiredCount}종 확인`;
+        dockSub.textContent = `유효 ${pricing.validCount}종 정가 대비 ${fmtWon(pricing.validSaved)} 절약 · 만료 ${pricing.expiredCount}종 제외`;
+      }
     } else {
       dockTitle.textContent = `${APP_DATA.products.length}종 공식 제공고시 비교`;
       dockSub.textContent = `원하는 모델을 담아 합산 할인가·설치 리스크 확인`;
@@ -764,7 +905,8 @@ function evaluateFit(p) {
   const clearH = state.maxHeightCm * 10 - p.heightMm;
   const dimExceeds = clearW < 0 || clearD < 0 || clearH < 0;
 
-  if (p.price > state.budgetWan * 10000) {
+  const freshness = getPriceFreshness(p);
+  if (!freshness.isExpired && p.price > state.budgetWan * 10000) {
     level = 'bad';
     reasons.push(`예산 ${state.budgetWan}만 원 초과 (현재가 ${fmtWon(p.price)})`);
   }
@@ -1047,8 +1189,20 @@ function renderFitCards() {
     const cmpMatch = APP_DATA.comparisons.find((c) => c.leftId === p.id || c.rightId === p.id);
     const freshness = getPriceFreshness(p);
     const showFitBadge = hasRoomDimensions() || fit.level !== 'ok';
+    const priceRowHtml = freshness.isExpired
+      ? `
+            <span class="price-now" data-price-expired="true">${PRICE_EXPIRED_TEXT}</span>
+            ${renderExpiredBadge(freshness, 'dialog-meta-date')}
+          `
+      : `
+            <span class="price-now">${fmtWon(p.price)}</span>
+            <span class="price-orig">${fmtWon(p.originalPrice)}</span>
+            <span class="discount-badge">-${p.discountPct}%</span>
+            ${freshness.dateStr ? `<span class="dialog-meta-date">기준일 ${esc(freshness.dateStr)}</span>` : ''}
+            ${renderStaleBadge(p)}
+          `;
     return `
-      <article class="product-card status-${fit.level}">
+      <article class="product-card status-${fit.level}" data-product-id="${esc(p.id)}">
         <div>
           <div class="card-head">
             <div>
@@ -1063,13 +1217,7 @@ function renderFitCards() {
             </div>
           </div>
 
-          <div class="price-row" style="margin: 12px 0;">
-            <span class="price-now">${fmtWon(p.price)}</span>
-            <span class="price-orig">${fmtWon(p.originalPrice)}</span>
-            <span class="discount-badge">-${p.discountPct}%</span>
-            ${freshness.dateStr ? `<span class="dialog-meta-date">기준일 ${esc(freshness.dateStr)}</span>` : ''}
-            ${renderStaleBadge(p)}
-          </div>
+          <div class="price-row" style="margin: 12px 0;">${priceRowHtml}</div>
 
           <div class="spec-pills" style="margin-bottom: 12px;">
             <span class="spec-pill">규격 ${esc(dimText)}</span>
@@ -1081,8 +1229,8 @@ function renderFitCards() {
 
           <div class="fit-box">
             <strong>진단 결과: ${esc(fit.reason)}</strong>
-            <p class="fit-note">추천 대상: ${esc(p.bestFor)}</p>
-            <p class="fit-note">트레이드오프: ${esc(p.tradeoff)}</p>
+            <p class="fit-note">추천 대상: ${esc(sanitizeExpiredText(p.bestFor, p))}</p>
+            <p class="fit-note">트레이드오프: ${esc(sanitizeExpiredText(p.tradeoff, p))}</p>
           </div>
         </div>
 
@@ -1185,13 +1333,13 @@ function renderScaleComparator() {
   });
 
   document.getElementById('cmpTitle').textContent = cmp.title;
-  document.getElementById('cmpSubtitle').textContent = cmp.subtitle;
-  document.getElementById('cmpVerdict').textContent = '결정 요약: ' + cmp.verdict;
+  document.getElementById('cmpSubtitle').textContent = sanitizeExpiredText(cmp.subtitle, [left, right]);
+  document.getElementById('cmpVerdict').textContent = '결정 요약: ' + sanitizeExpiredText(cmp.verdict, [left, right]);
   document.getElementById('cmpColLeft').textContent = left.name;
   document.getElementById('cmpColRight').textContent = right.name;
 
   document.getElementById('cmpTableBody').innerHTML = cmp.diffRows.map(([k, a, b, isDiff]) =>
-    `<tr class="${isDiff ? 'is-diff' : ''}"><td>${esc(k)}</td><td>${esc(a)}</td><td>${esc(b)}</td></tr>`
+    `<tr class="${isDiff ? 'is-diff' : ''}"><td>${esc(k)}</td><td>${esc(sanitizeExpiredText(a, left))}</td><td>${esc(sanitizeExpiredText(b, right))}</td></tr>`
   ).join('');
 
   // TCO & Hidden risk summary
@@ -1201,7 +1349,7 @@ function renderScaleComparator() {
     const elec5y = Math.round(kwhDiff * 60 * 215);
     tcoExtra = ` (월 ${kwhDiff.toFixed(1)}kWh 차이 × 60개월 × 215원/kWh 주택용 2단계 추정 참고치 = 약 ${fmtWon(elec5y)})`;
   }
-  document.getElementById('cmpTcoBox').innerHTML = `<strong>5년 총비용 · 숨은 리스크 체크</strong>${esc(cmp.tcoNote || '')}${esc(tcoExtra)}`;
+  document.getElementById('cmpTcoBox').innerHTML = `<strong>5년 총비용 · 숨은 리스크 체크</strong>${esc(sanitizeExpiredText(cmp.tcoNote || '', [left, right]))}${esc(tcoExtra)}`;
 
   const ytBtn = cmp.youtubeLong
     ? `<a class="btn btn-secondary" href="${esc(cmp.youtubeLong)}" target="_blank" rel="noopener noreferrer">유튜브 비교 영상 보기 ▶</a>`
@@ -1385,25 +1533,39 @@ function renderPlannerSummary() {
     clearBtn.textContent = `패키지 비우기 (${picked.length})`;
   }
 
-  const total = picked.reduce((acc, p) => acc + p.price, 0);
-  const origTotal = picked.reduce((acc, p) => acc + p.originalPrice, 0);
+  const pricing = summarizeBundlePricing(picked);
   document.getElementById('bundleCount').textContent = picked.length + '개';
-  document.getElementById('bundleTotal').textContent = fmtWon(total);
-  document.getElementById('bundleSaved').textContent = fmtWon(origTotal - total);
+  if (picked.length === 0) {
+    document.getElementById('bundleTotal').textContent = fmtWon(0);
+    document.getElementById('bundleSaved').textContent = fmtWon(0);
+  } else if (pricing.expiredCount === 0) {
+    document.getElementById('bundleTotal').textContent = fmtWon(pricing.validTotal);
+    document.getElementById('bundleSaved').textContent = fmtWon(pricing.validSaved);
+  } else if (pricing.validCount === 0) {
+    document.getElementById('bundleTotal').textContent = PRICE_EXPIRED_TEXT;
+    document.getElementById('bundleSaved').textContent = '변동 가능';
+  } else {
+    document.getElementById('bundleTotal').textContent = `${fmtWon(pricing.validTotal)} (+${pricing.expiredCount}종 ${PRICE_EXPIRED_TEXT})`;
+    document.getElementById('bundleSaved').textContent = `${fmtWon(pricing.validSaved)} (만료 ${pricing.expiredCount}종 제외)`;
+  }
 
   const priceMetaEl = document.getElementById('bundlePriceMeta');
   if (priceMetaEl) {
     const targetForMeta = picked.length > 0 ? picked : [null];
     const freshList = targetForMeta.map((p) => getPriceFreshness(p));
     const dates = Array.from(new Set(freshList.map((f) => f.dateStr).filter(Boolean))).sort();
+    const expiredItems = freshList.filter((f) => f.isExpired);
     const staleItems = freshList.filter((f) => f.isStale);
     const dateLabel = dates.length === 0
       ? ''
       : (dates.length === 1 ? `가격 기준일 ${dates[0]}` : `가격 기준일 ${dates[0]} ~ ${dates[dates.length - 1]}`);
     const maxAge = staleItems.length > 0 ? Math.max(...staleItems.map((f) => f.ageDays)) : null;
-    const staleBadgeHtml = staleItems.length > 0
-      ? `<span class="stale-price-badge" data-price-stale="true" data-price-age-days="${maxAge}">참고가 · ${maxAge}일 경과</span>`
-      : '<span class="bundle-ref-note">공식 기준일 참고가</span>';
+    let staleBadgeHtml = '<span class="bundle-ref-note">공식 기준일 참고가</span>';
+    if (expiredItems.length > 0) {
+      staleBadgeHtml = `<span class="stale-price-badge" data-price-stale="true" data-price-expired="true"${maxAge !== null ? ` data-price-age-days="${maxAge}"` : ''}>만료 ${expiredItems.length}종 포함 · 변동 가능</span>`;
+    } else if (staleItems.length > 0) {
+      staleBadgeHtml = `<span class="stale-price-badge" data-price-stale="true" data-price-age-days="${maxAge}">참고가 · ${maxAge}일 경과</span>`;
+    }
     priceMetaEl.innerHTML = `
       ${dateLabel ? `<span class="dialog-meta-date">${esc(dateLabel)}</span>` : ''}
       ${staleBadgeHtml}
@@ -1446,6 +1608,12 @@ function renderPlanner() {
   const renderBundleItem = (p, sel) => {
     const freshness = getPriceFreshness(p);
     const staleHtml = renderStaleBadge(p);
+    const metaHtml = freshness.isExpired
+      ? renderExpiredBadge(freshness, 'dialog-meta-date')
+      : `${freshness.dateStr ? `<span class="dialog-meta-date">기준일 ${esc(freshness.dateStr)}</span>` : ''}${staleHtml || '<span class="bundle-ref-note">공식 참고가</span>'}`;
+    const priceHtml = freshness.isExpired
+      ? `<div class="bundle-price-now" data-price-expired="true">${PRICE_EXPIRED_TEXT}</div>`
+      : `<div class="bundle-price-now">${fmtWon(p.price)}</div><div class="bundle-price-save">정가 대비 -${fmtWon(p.originalPrice - p.price)}</div>`;
     return `
       <label class="bundle-item ${sel ? 'checked' : ''}" data-bundle-selected="${sel ? 'true' : 'false'}">
         <div class="bundle-left">
@@ -1453,16 +1621,10 @@ function renderPlanner() {
           <div class="bundle-item-body">
             <div class="bundle-item-name">${esc(p.name)}</div>
             <div class="bundle-item-spec">${esc(p.categoryLabel)} · 규격 ${p.widthMm}×${p.depthMm}×${p.heightMm}mm</div>
-            <div class="bundle-item-meta">
-              ${freshness.dateStr ? `<span class="dialog-meta-date">기준일 ${esc(freshness.dateStr)}</span>` : ''}
-              ${staleHtml || '<span class="bundle-ref-note">공식 참고가</span>'}
-            </div>
+            <div class="bundle-item-meta">${metaHtml}</div>
           </div>
         </div>
-        <div class="bundle-price">
-          <div class="bundle-price-now">${fmtWon(p.price)}</div>
-          <div class="bundle-price-save">정가 대비 -${fmtWon(p.originalPrice - p.price)}</div>
-        </div>
+        <div class="bundle-price">${priceHtml}</div>
       </label>
     `;
   };
@@ -1516,11 +1678,12 @@ function renderPrintReport() {
   const targetItems = picked.length > 0 ? picked : APP_DATA.products.filter((p) => evaluateFit(p).level !== 'bad').slice(0, 6);
   const rows = targetItems.map((p) => {
     const f = evaluateFit(p);
+    const priceCell = getPriceFreshness(p).isExpired ? PRICE_EXPIRED_TEXT : fmtWon(p.price);
     return `
       <tr>
         <td><strong>${esc(p.name)}</strong><br><small>${esc(p.brand)} · ${esc(formatKcLabel(p.kc))}</small></td>
         <td>${p.widthMm}×${p.depthMm}×${p.heightMm} mm</td>
-        <td>${fmtWon(p.price)}</td>
+        <td>${priceCell}</td>
         <td><strong>${esc(f.label)}</strong><br><small>${esc(f.reason)}</small></td>
         <td>${recallCardLine(p)}<small>${esc(p.url)}</small></td>
       </tr>
@@ -1824,12 +1987,20 @@ function wireEvents() {
   document.getElementById('copyChecklistBtn').addEventListener('click', async () => {
     const picked = APP_DATA.products.filter((p) => state.bundleIds.has(p.id));
     if (!picked.length) return showToast('먼저 가전을 1개 이상 선택해 주세요.');
-    const total = picked.reduce((a, b) => a + b.price, 0);
+    const pricing = summarizeBundlePricing(picked);
+    const totalLine = pricing.expiredCount === 0
+      ? `합산 공식 스토어가: ${fmtWon(pricing.validTotal)} (${picked.length}종)`
+      : (pricing.validCount === 0
+        ? `합산 공식 스토어가: ${PRICE_EXPIRED_TEXT} (${picked.length}종)`
+        : `합산 공식 스토어가: ${fmtWon(pricing.validTotal)} (+만료 ${pricing.expiredCount}종 ${PRICE_EXPIRED_TEXT}, 총 ${picked.length}종)`);
     const lines = [
       `[사기 전 노트(Picknote) 가전 패키지 실측 체크리스트 · ${APP_DATA.meta.updatedAt}]`,
       `${hasRoomDimensions() ? '입력 공간' : '예시 공간(입력 전)'}: 가로 ${state.maxWidthCm}cm × 깊이 ${state.maxDepthCm}cm × 높이 ${state.maxHeightCm}cm`,
-      `합산 공식 스토어가: ${fmtWon(total)} (${picked.length}종)`,
-      ...picked.map((p) => `- ${p.name} (${fmtWon(p.price)}) | ${p.widthMm}×${p.depthMm}×${p.heightMm}mm | ${p.installNote} | ${p.recall ? `${recallLabel(p)} | ` : ''}${p.url}`),
+      totalLine,
+      ...picked.map((p) => {
+        const priceLabel = getPriceFreshness(p).isExpired ? PRICE_EXPIRED_TEXT : fmtWon(p.price);
+        return `- ${p.name} (${priceLabel}) | ${p.widthMm}×${p.depthMm}×${p.heightMm}mm | ${sanitizeExpiredText(p.installNote, p)} | ${p.recall ? `${recallLabel(p)} | ` : ''}${p.url}`;
+      }),
       `크리에이터 샵 모음: ${APP_DATA.meta.creatorShopUrl}`
     ];
     try { await navigator.clipboard.writeText(lines.join('\n')); showToast('체크리스트와 공식 링크를 복사했습니다.'); }
@@ -1929,6 +2100,7 @@ function wireEvents() {
         const freshness = getPriceFreshness(p);
         const staleHtml = renderStaleBadge(p);
         const priceMetaHtml = staleHtml || (freshness.dateStr ? `<span class="nav-search-opt-date">기준일 ${esc(freshness.dateStr)}</span>` : '');
+        const optPriceText = freshness.isExpired ? PRICE_EXPIRED_TEXT : fmtWon(p.price);
         return `
         <button type="button" class="nav-search-opt" role="option" id="searchSuggestOpt-${idx}" aria-selected="false" data-suggest-id="${esc(p.id)}" data-suggest-idx="${idx}">
           <span class="nav-search-opt-main">
@@ -1936,7 +2108,7 @@ function wireEvents() {
             <span class="nav-search-opt-meta">${esc(p.brand)} · ${esc(p.categoryLabel)}</span>
           </span>
           <span class="nav-search-opt-right">
-            <span class="nav-search-opt-price">${fmtWon(p.price)}</span>
+            <span class="nav-search-opt-price"${freshness.isExpired ? ' data-price-expired="true"' : ''}>${optPriceText}</span>
             <span class="nav-search-opt-badges">
               ${priceMetaHtml}
               <span class="nav-search-opt-pill pill-${fit.level}">${esc(fit.label)}</span>
@@ -2344,7 +2516,20 @@ function wireEvents() {
   document.getElementById('scaleBackToFitBtn')?.addEventListener('click', () => {
     returnToSituationOrFallback(
       document.getElementById('winterHotStrip'),
-      '.hot-links [data-jump="tab-scale"]'
+      () => {
+        const moreDetails = document.querySelector('.hot-links details.hot-links-more');
+        if (moreDetails && !moreDetails.open) {
+          return (
+            moreDetails.querySelector('summary') ||
+            document.querySelector('.hot-links a, .hot-links button')
+          );
+        }
+        return (
+          document.querySelector('.hot-links [data-jump="tab-scale"]') ||
+          document.querySelector('.hot-links details.hot-links-more > summary') ||
+          document.querySelector('.hot-links a, .hot-links button')
+        );
+      }
     );
   });
   document.getElementById('plannerClearBtn')?.addEventListener('click', () => {
@@ -2648,13 +2833,16 @@ function renderWinterStrip() {
             <button class="fav-icon-btn ${isFav ? 'is-fav' : ''}" type="button" data-hot-fav="${esc(p.id)}" aria-pressed="${isFav ? 'true' : 'false'}" aria-label="${esc(shortName)} ${isFav ? '찜 해제' : '찜하기'}">${isFav ? '★' : '☆'}</button>
           </div>
           <button class="hot-card-title-btn hot-card-title" type="button" data-hot-detail="${esc(p.id)}">${esc(shortName)}</button>
-          <div class="hot-card-price-row">
+          <div class="hot-card-price-row">${freshness.isExpired ? `
+            <span class="hot-card-price" data-price-expired="true">${PRICE_EXPIRED_TEXT}</span>
+            ${renderExpiredBadge(freshness, 'dialog-meta-date')}
+          ` : `
             <span class="hot-card-price">${fmtWon(p.price)}</span>
             <span class="hot-card-orig">${fmtWon(p.originalPrice)}</span>
             <span class="discount-badge">-${p.discountPct}%</span>
             ${freshness.dateStr ? `<span class="dialog-meta-date">기준일 ${esc(freshness.dateStr)}</span>` : ''}
             ${renderStaleBadge(p)}
-          </div>
+          `}</div>
           ${recallCardLine(p)}
           <div class="hot-card-meta">리뷰 ${p.reviews.toLocaleString()}건 · ★${p.rating}</div>
         </div>
@@ -2719,20 +2907,23 @@ function renderProductModalBody(p) {
   subEl.innerHTML = `${esc(p.brand)} · ${esc(p.categoryLabel)} · <span style="white-space:nowrap;">${esc(formatKcLabel(p.kc))}</span>`;
   body.innerHTML = `
     <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px;">
-      <div class="price-row" style="margin:0; gap:6px;">
+      <div class="price-row" style="margin:0; gap:6px;">${freshness.isExpired ? `
+        <span class="price-now" data-price-expired="true">${PRICE_EXPIRED_TEXT}</span>
+        ${renderExpiredBadge(freshness, 'dialog-meta-date')}
+      ` : `
         <span class="price-now">${fmtWon(p.price)}</span>
         <span class="price-orig">${fmtWon(p.originalPrice)}</span>
         <span class="discount-badge">-${p.discountPct}%</span>
         ${freshness.dateStr ? `<span class="dialog-meta-date">기준일 ${esc(freshness.dateStr)}</span>` : ''}
         ${renderStaleBadge(p)}
-      </div>
+      `}</div>
       <span class="status-pill pill-${fit.level}" id="modalFitBadge">${esc(fit.label)}</span>
     </div>
     <div class="fit-box" style="margin:0;">
       <strong id="modalFitReason">진단 결과: ${esc(fit.reason)}</strong>
-      <p class="fit-note">추천 대상: ${esc(p.bestFor)}</p>
-      <p class="fit-note">주의할 점: ${esc(p.tradeoff)}</p>
-      <p class="fit-note">설치 메모: ${esc(p.installNote)}</p>
+      <p class="fit-note">추천 대상: ${esc(sanitizeExpiredText(p.bestFor, p))}</p>
+      <p class="fit-note">주의할 점: ${esc(sanitizeExpiredText(p.tradeoff, p))}</p>
+      <p class="fit-note">설치 메모: ${esc(sanitizeExpiredText(p.installNote, p))}</p>
     </div>
     <div class="dialog-spec-grid">
       <div class="dialog-spec-item"><small>${icRuler}공식 외형 치수</small><strong>${p.widthMm}×${p.depthMm}×${p.heightMm}mm</strong></div>
@@ -3002,7 +3193,10 @@ function renderHeroCtas() {
     if (!items.length) return;
     heroProducts.push(...items);
 
-    const prices = items.map((p) => Number(p.price)).filter((n) => Number.isFinite(n) && n > 0);
+    const prices = items
+      .filter((p) => !getPriceFreshness(p).isExpired)
+      .map((p) => Number(p.price))
+      .filter((n) => Number.isFinite(n) && n > 0);
     const minPrice = prices.length ? Math.min(...prices) : null;
     const label = anchor.getAttribute('data-hero-label') || cmp.badge || key;
     const pricePart = minPrice ? ` (${formatManFromWon(minPrice)}~)` : '';
@@ -3063,8 +3257,13 @@ function syncSituationGridFromData() {
     const subEl = btn.querySelector('.sit-sub') || btn.querySelector('span:last-of-type');
     if (!subEl) return;
     if (cfg.subMode === 'price-vs' && items.length >= 2) {
-      const pair = items.slice(0, 2).sort((a, b) => Number(a.price) - Number(b.price));
-      subEl.textContent = `${shortBrandName(pair[0])} ${formatManFromWon(pair[0].price)} vs ${shortBrandName(pair[1])} ${formatManFromWon(pair[1].price)}`;
+      const pair = items.slice(0, 2);
+      if (pair.some((p) => getPriceFreshness(p).isExpired)) {
+        subEl.textContent = `${shortBrandName(pair[0])} vs ${shortBrandName(pair[1])}`;
+      } else {
+        pair.sort((a, b) => Number(a.price) - Number(b.price));
+        subEl.textContent = `${shortBrandName(pair[0])} ${formatManFromWon(pair[0].price)} vs ${shortBrandName(pair[1])} ${formatManFromWon(pair[1].price)}`;
+      }
     } else if (cfg.subMode === 'vs-suffix' && items.length >= 2) {
       subEl.textContent = `${shortBrandName(items[0])} vs ${shortBrandName(items[1])} ${cfg.suffix || ''}`.trim();
     } else if (cfg.subMode === 'list-count') {
