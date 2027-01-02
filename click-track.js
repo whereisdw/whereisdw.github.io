@@ -58,11 +58,22 @@
     function (ev) {
       var target = ev.target;
       var anchor = target && target.closest ? target.closest("a[data-affiliate], a[data-hero-cta][data-aff-slug]") : null;
-      if (!anchor) return;
-      var slug = pageSlug || anchor.getAttribute("data-aff-slug") || "";
-      var prod = anchor.getAttribute("data-aff-prod") || "";
-      var slot = anchor.getAttribute("data-aff-slot") || "";
-      send("aff_click", slug, prod, slot);
+      if (anchor) {
+        var slug = pageSlug || anchor.getAttribute("data-aff-slug") || "";
+        var prod = anchor.getAttribute("data-aff-prod") || "";
+        var slot = anchor.getAttribute("data-aff-slot") || "";
+        send("aff_click", slug, prod, slot);
+        return;
+      }
+      var sitBtn = target && target.closest ? target.closest("button[data-situation]") : null;
+      if (sitBtn && (!sitBtn.closest || sitBtn.closest("#situationGrid"))) {
+        var sitKey = cleanSlug(sitBtn.getAttribute("data-situation"));
+        if (!sitKey) return;
+        var sitSlug = sitBtn.getAttribute("data-aff-slug") || ("situation-" + sitKey);
+        var sitProd = sitBtn.getAttribute("data-aff-prod") || "situation";
+        var sitSlot = sitBtn.getAttribute("data-aff-slot") || "situation_grid";
+        send("aff_click", sitSlug, sitProd, sitSlot);
+      }
     },
     { passive: true }
   );
