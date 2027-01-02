@@ -63,7 +63,7 @@
     <section class="elec-sim" aria-label="우리 집 공간 진입 3초 판정">
       <div class="elec-sim-head">
         <h2>우리 집 자리에 들어갈까? (3축 즉시 판정)</h2>
-        <span class="chip" id="fitVerdictChip">실측 cm를 입력하면 바로 계산됩니다</span>
+        <span class="chip" id="fitVerdictChip">치수 입력 대기</span>
       </div>
       <div class="u-fit-grid">
         <label class="u-fit-label">가로(cm)<input id="fitW" class="u-fit-input" type="number" value="" placeholder="예: 54" min="5" max="400"></label>
@@ -83,9 +83,9 @@
           var msg = document.getElementById('fitDetailMsg');
           var vw = parseFloat(rawW), vd = parseFloat(rawD), vh = parseFloat(rawH);
           if (!rawW || !rawD || !rawH || isNaN(vw) || isNaN(vd) || isNaN(vh)) {
-            chip.textContent = '실측 cm를 입력하면 바로 계산됩니다';
+            chip.textContent = '치수 입력 대기';
             msg.style.color = 'var(--muted)';
-            msg.textContent = '가로·깊이·높이(cm)를 모두 입력하면 여유 공간을 계산합니다 (제품 ' + pw + '×' + pd + '×' + ph + 'mm 기준)';
+            msg.textContent = '가로·깊이·높이(cm)를 입력하면 여유 공간을 계산합니다 (제품 ' + pw + '×' + pd + '×' + ph + 'mm 기준)';
             return;
           }
           var w = vw * 10, d = vd * 10, h = vh * 10;

@@ -9,7 +9,7 @@
     "recentUpdates": [
       {
         "date": "2027-01-02",
-        "summary": "공식몰 11종 가격·기준일 갱신 및 만료 가격·전기세 계산기 정합"
+        "summary": "공식몰 11종 가격·기준일 갱신, 지난 가격 표시와 전기세 계산기 정리"
       },
       {
         "date": "2026-12-31",
@@ -2333,8 +2333,8 @@
       "requiresPlumbing": false,
       "requiresDrilling": false,
       "plumbingMaxM": null,
-      "installNote": "싱글 950×1,800×15mm · DC 어댑터 저전력 설계 · 약 2.6kg · 52% 할인 · 리뷰 3,068건",
-      "bestFor": "DC 저전압 카본매트 · 쿠쿠 A/S · 52% 할인 20만 원대 프리미엄 수면 매트",
+      "installNote": "싱글 950×1,800×15mm · DC 어댑터 저전력 설계 · 약 2.6kg · 리뷰 3,068건",
+      "bestFor": "DC 저전압 카본매트 · 쿠쿠 A/S · 프리미엄 수면 매트",
       "tradeoff": "6만 원대 일반 탄소매트 대비 초기 구매가 +13.1만 원"
     },
     {
