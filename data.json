@@ -8,6 +8,10 @@
     "countUrl": "https://picknote-count.lidawake.workers.dev/c",
     "recentUpdates": [
       {
+        "date": "2027-01-02",
+        "summary": "공식몰 11종 가격·기준일 갱신 및 만료 가격·전기세 계산기 정합"
+      },
+      {
         "date": "2026-12-31",
         "summary": "페페 펫드라이룸·쿠쿠 넬로·펫킷·헤이홈 자동급식기 4종 공식몰 가격·기준일 갱신"
       },
@@ -1051,7 +1055,7 @@
       "defaultView": "side",
       "badge": "삼성 AI콤보 vs 2단 세트",
       "title": "삼성 비스포크 AI콤보 WD80H25BHY vs 2단 세트 WF80H2422ACHS",
-      "subtitle": "같은 330만 원대인데 높이 1,110mm vs 1,968mm(직렬) · 건조 1,000W vs 2,300W 차이",
+      "subtitle": "높이 1,110mm vs 1,968mm(직렬) · 건조 1,000W vs 2,300W 차이",
       "leftId": "samsung-combo-bhy",
       "rightId": "samsung-2tier",
       "youtubeLong": "https://youtu.be/gru1h1VG-z8",
@@ -1855,7 +1859,7 @@
       "requiresDrilling": false,
       "plumbingMaxM": null,
       "installNote": "도크 13×30×80cm · 250W · 맥스 10분/완충 4시간 · 더스트백 6매(1년치) 29,900원 별매",
-      "bestFor": "20만 원대 예산으로 자동 먼지비움·도크 폭 13cm 틈새 배치를 원하면 → 에어르 슬릭 26년형 (243,000원 · 리뷰 5,494건, 2026-12-01 확인)",
+      "bestFor": "자동 먼지비움·도크 폭 13cm 틈새 배치를 원하면 → 에어르 슬릭 26년형 (리뷰 5,494건 · 최신가 판매처에서 확인)",
       "tradeoff": "검색 800g 표기와 달리 공식 사양표 기준 청소기 무게 1.6kg · 연 더스트백 유지비 약 3만 원"
     },
     {

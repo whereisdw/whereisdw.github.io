@@ -1149,12 +1149,16 @@ main { padding: 32px 0 96px; }
   margin-bottom: 28px;
 }
 .hot-head {
+  position: relative;
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
   gap: 14px;
   flex-wrap: wrap;
   margin-bottom: 16px;
+}
+.hot-head:has(.hot-links-more[open]) {
+  padding-bottom: 52px;
 }
 .hot-kicker {
   font-size: 12px;
@@ -1180,7 +1184,6 @@ main { padding: 32px 0 96px; }
   min-height: 44px;
 }
 .hot-links-more {
-  position: relative;
   max-width: 100%;
   min-width: 0;
 }
@@ -1211,20 +1214,13 @@ main { padding: 32px 0 96px; }
 }
 .hot-links-more[open] > .hot-links-more-panel {
   position: absolute;
-  top: calc(100% + 6px);
+  left: 0;
   right: 0;
-  z-index: 30;
+  bottom: 0;
   display: grid;
-  grid-template-columns: repeat(2, minmax(170px, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
-  width: max-content;
-  max-width: min(420px, calc(100vw - 48px));
-  padding: 10px;
   margin-top: 0;
-  background: var(--surface);
-  border: 1px solid var(--line-strong);
-  border-radius: 12px;
-  box-shadow: 0 12px 32px rgba(23, 22, 20, 0.14);
 }
 .hot-links-more[open] > .hot-links-more-panel .btn-sm {
   width: 100%;
@@ -2966,6 +2962,9 @@ dialog.inplace-dialog :focus-visible {
   .hero { padding: 24px 0 20px; }
   .hero-grid { grid-template-columns: 1fr; gap: 20px; }
   .tabs-wrap { margin-top: 0; }
+  .hot-head:has(.hot-links-more[open]) { padding-bottom: 104px; }
+  .hot-links-more[open] > .hot-links-more-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hot-links-more[open] > .hot-links-more-panel .btn-sm { white-space: normal; }
   .hot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .control-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .results-grid { grid-template-columns: minmax(0, 1fr); }
@@ -3173,9 +3172,10 @@ dialog.inplace-dialog :focus-visible {
   .cmp-quick-picks { display: none; }
   .hot-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; }
   .hot-links .btn-sm { min-height: 44px; min-width: 0; padding: 8px 10px; font-size: 12px; line-height: 1.3; text-align: center; white-space: normal; }
+  .hot-head:has(.hot-links-more[open]) { padding-bottom: 0; }
   .hot-links-more { grid-column: 1 / -1; width: 100%; min-width: 0; }
   .hot-links-more-summary { display: flex; width: 100%; min-height: 44px; }
-  .hot-links-more[open] > .hot-links-more-panel { position: static; top: auto; right: auto; z-index: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; max-width: none; padding: 0; margin-top: 8px; background: transparent; border: 0; border-radius: 0; box-shadow: none; }
+  .hot-links-more[open] > .hot-links-more-panel { position: static; left: auto; right: auto; bottom: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; margin-top: 8px; }
   .hot-links-more[open] > .hot-links-more-panel .btn-sm { white-space: normal; }
   #compareChips { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
   #compareChips .chip { flex-shrink: 0; white-space: nowrap; }

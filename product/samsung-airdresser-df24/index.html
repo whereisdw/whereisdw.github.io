@@ -66,9 +66,9 @@
         <span class="chip" id="fitVerdictChip">실측 cm를 입력하면 바로 계산됩니다</span>
       </div>
       <div class="u-fit-grid">
-        <label class="u-fit-label">가로(cm)<input id="fitW" class="u-fit-input" type="number" value="70" min="5" max="400"></label>
-        <label class="u-fit-label">깊이(cm)<input id="fitD" class="u-fit-input" type="number" value="70" min="5" max="400"></label>
-        <label class="u-fit-label">높이(cm)<input id="fitH" class="u-fit-input" type="number" value="211" min="5" max="400"></label>
+        <label class="u-fit-label">가로(cm)<input id="fitW" class="u-fit-input" type="number" value="" placeholder="예: 70" min="5" max="400"></label>
+        <label class="u-fit-label">깊이(cm)<input id="fitD" class="u-fit-input" type="number" value="" placeholder="예: 70" min="5" max="400"></label>
+        <label class="u-fit-label">높이(cm)<input id="fitH" class="u-fit-input" type="number" value="" placeholder="예: 211" min="5" max="400"></label>
       </div>
       <p id="fitDetailMsg" class="u-fit-msg"></p>
     </section>
@@ -76,13 +76,21 @@
       (function(){
         var pw = 595, pd = 595, ph = 1960;
         function checkFit() {
-          var w = (parseFloat(document.getElementById('fitW').value) || 0) * 10;
-          var d = (parseFloat(document.getElementById('fitD').value) || 0) * 10;
-          var h = (parseFloat(document.getElementById('fitH').value) || 0) * 10;
-          var dw = Math.round(w - pw), dd = Math.round(d - pd), dh = Math.round(h - ph);
-          var ok = dw >= 0 && dd >= 0 && dh >= 0;
+          var rawW = document.getElementById('fitW').value.trim();
+          var rawD = document.getElementById('fitD').value.trim();
+          var rawH = document.getElementById('fitH').value.trim();
           var chip = document.getElementById('fitVerdictChip');
           var msg = document.getElementById('fitDetailMsg');
+          var vw = parseFloat(rawW), vd = parseFloat(rawD), vh = parseFloat(rawH);
+          if (!rawW || !rawD || !rawH || isNaN(vw) || isNaN(vd) || isNaN(vh)) {
+            chip.textContent = '실측 cm를 입력하면 바로 계산됩니다';
+            msg.style.color = 'var(--muted)';
+            msg.textContent = '가로·깊이·높이(cm)를 모두 입력하면 여유 공간을 계산합니다 (제품 ' + pw + '×' + pd + '×' + ph + 'mm 기준)';
+            return;
+          }
+          var w = vw * 10, d = vd * 10, h = vh * 10;
+          var dw = Math.round(w - pw), dd = Math.round(d - pd), dh = Math.round(h - ph);
+          var ok = dw >= 0 && dd >= 0 && dh >= 0;
           chip.textContent = ok ? '설치 공간 진입 가능' : '공간 간섭 주의';
           msg.style.color = ok ? 'var(--ok)' : 'var(--bad)';
           msg.textContent = (ok ? '여유 공간: ' : '부족/여유: ') + '가로 ' + (dw>=0?'+':'') + dw + 'mm · 깊이 ' + (dd>=0?'+':'') + dd + 'mm · 높이 ' + (dh>=0?'+':'') + dh + 'mm (제품 ' + pw + '×' + pd + '×' + ph + 'mm 기준)';
